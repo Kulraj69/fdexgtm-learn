@@ -1,4 +1,4 @@
-// Next Wave Learning: progress, exercise check-offs, continue-learning, search, resource filter, gamification.
+// Frontier Fieldwork: progress, exercise check-offs, continue-learning, search, resource filter, gamification.
 // All state lives in this browser's localStorage only. No account, no tracking.
 (function () {
   var KEY = 'learninglab-progress';

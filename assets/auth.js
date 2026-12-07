@@ -1,4 +1,4 @@
-/* Next Wave Learning auth + progress sync.
+/* Frontier Fieldwork auth + progress sync.
    Optional email-link sign-in (Firebase Auth) with per-user sync (Firestore).
    Site works fully logged out; without config this file renders nothing
    and progress stays browser-local. */

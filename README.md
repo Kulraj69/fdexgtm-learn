@@ -1,4 +1,4 @@
-# Next Wave Learning
+# Frontier Fieldwork
 
 Free, hands-on courses for people who want to build with AI. Short lessons, each with a video, a transcript and a build task.
 
