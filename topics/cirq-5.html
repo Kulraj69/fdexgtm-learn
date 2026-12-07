@@ -86,6 +86,7 @@ for p in [0.0, 0.05, 0.2]:
     disagree = h.get(1, 0) + h.get(2, 0)
     print(f'p={p}: disagreeing outcomes = {disagree} of 1000')</code></pre>
       <p>At p=0 the disagreement count is zero - the Bell pair holds. At p=0.05 a few dozen runs show 01 or 10. At p=0.2 hundreds do, and the histogram drifts toward four roughly equal outcomes: the state is becoming classical noise. That drift, seen in your own terminal, is the entire NISQ problem in three lines of output.</p>
+      <p>How fast does this kill a real algorithm? A companion benchmark repo built for this course (quantum-noise-bench, exact density-matrix simulation, depolarizing noise after every gate) ran Grover search and QAOA MaxCut through this exact machinery. Grover on 4 qubits finds the marked string with probability 0.961 at p=0, but 0.116 at p=0.003 and 0.063 at p=0.01 - random guessing scores 0.0625, so the quantum advantage is gone within one percent noise per gate. QAOA on a 4-node ring keeps its edge longer: depth 2 beats depth 1 at every noise level tested, but the gap closes from 0.23 of the best cut at p=0 to 0.02 at p=0.03. Extra layers only pay off while the hardware is clean enough. One graph and one marked string, so treat the numbers as indicative - the shape of the decay is the lesson.</p>
       <h3 style="display:none">Rotting a Bell pair on purpose</h3>
     </div>
   </section>
