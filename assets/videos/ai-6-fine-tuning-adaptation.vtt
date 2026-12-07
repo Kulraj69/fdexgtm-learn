@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00.000 --> 00:05.820
+Fine-tuning teaches a model your format, tone, or domain behavior by training on examples.
+
+00:05.920 --> 00:07.440
+It is sometimes the right tool.
+
+00:07.540 --> 00:10.559
+It can cost real time, data, and compute,
+
+00:10.659 --> 00:14.834
+and it may be unnecessary when a better prompt or retrieval would do the job.
+
+00:14.934 --> 00:19.588
+Teams often reach for fine-tuning too early because it feels like the real solution.
+
+00:19.688 --> 00:26.428
+A sensible order is prompt engineering first, retrieval second, and fine-tuning when both demonstrably fall short.
+
+00:26.528 --> 00:30.444
+That usually means a consistent output format, a specific style,
+
+00:30.544 --> 00:33.764
+or a behavior that examples in the prompt cannot hold.
+
+00:33.864 --> 00:36.961
+For knowledge that changes, use retrieval instead.
+
+00:37.061 --> 00:40.264
+The skill in this stage is proving which lever you need.
+
+00:40.364 --> 00:41.464
+Here is the loop.
+
+00:41.564 --> 00:43.032
+Run a baseline eval.
+
+00:43.132 --> 00:44.464
+Curate a dataset.
+
+00:44.564 --> 00:45.912
+Train an adapter.
+
+00:46.012 --> 00:47.339
+Rerun the same eval.
+
+00:47.439 --> 00:49.323
+Ship it or revert.
+
+00:49.423 --> 00:51.498
+Low-rank adapter methods, such as LoRA,
+
+00:51.598 --> 00:54.418
+train a small fraction of the weights while the base model stays frozen,
+
+00:54.518 --> 00:58.078
+and a quantized variant fits smaller GPUs.
+
+00:58.178 --> 01:01.718
+The scarce resource is a clean, representative training set.
+
+01:01.819 --> 01:08.360
+A few hundred good examples can beat thousands of scraped ones, because every example teaches, including the bad ones.
+
+01:08.460 --> 01:14.030
+Grade on held-out cases the model never trained on, with the same suite and grader the prompted baseline faced.
+
+01:14.130 --> 01:16.290
+Otherwise the comparison means nothing.
+
+01:16.390 --> 01:20.010
+Watch for forgetting, since narrow training can weaken general ability.
+
+01:20.110 --> 01:22.370
+And check the base model's actual license,
+
+01:22.470 --> 01:28.209
+because the obligations that apply to an adapter depend on those terms and on how you use and distribute it.
+
+01:28.309 --> 01:31.280
+Here is a hypothetical worked example with made-up numbers.
+
+01:31.380 --> 01:33.900
+A team wants release notes in a strict format.
+
+01:34.000 --> 01:37.340
+Their instinct is to fine-tune on five thousand scraped notes.
+
+01:37.440 --> 01:42.244
+Instead, they grade a prompted baseline on twenty held-out cases and score sixty-five percent,
+
+01:42.344 --> 01:44.530
+with failures mostly format drift.
+
+01:44.630 --> 01:49.934
+They hand-write fifty examples covering the drift cases and train an adapter on a free GPU tier.
+
+01:50.034 --> 01:53.028
+The adapter scores ninety-five percent on the held-out set.
+
+01:53.128 --> 02:00.273
+A parallel run on a thousand unfiltered examples scores seventy, because the scraped notes mixed styles.
+
+02:00.373 --> 02:05.851
+In this made-up case, curation beat volume, and the eval comparison proved it.
+
+02:05.951 --> 02:11.599
+For the exercises, prove the need first with a prompted baseline on twenty held-out cases.
+
+02:11.699 --> 02:15.220
+Curate fifty hand-checked pairs plus ten held out.
+
+02:15.320 --> 02:21.670
+Then train an adapter and write the verdict with numbers: ship, improve the data, or revert to prompting.

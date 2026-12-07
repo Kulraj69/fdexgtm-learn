@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00.000 --> 00:03.800
+Before an AI agent answers a single question inside a company,
+
+00:04.040 --> 00:06.500
+the system has to establish who is asking.
+
+00:06.820 --> 00:08.300
+That is identity.
+
+00:08.820 --> 00:12.620
+In this lesson: how employees sign in with their existing company account
+
+00:12.620 --> 00:15.100
+through SAML or OpenID Connect federation,
+
+00:15.620 --> 00:19.320
+so this application hands authentication to the company's identity provider
+
+00:19.320 --> 00:22.100
+instead of managing employee passwords itself.
+
+00:22.380 --> 00:27.700
+We use Keycloak, a public identity and access management project, as the working example.
+
+00:28.500 --> 00:30.900
+How directory sync keeps the user list current,
+
+00:31.160 --> 00:35.000
+and why deprovisioning is not finished when the directory entry disappears.
+
+00:35.500 --> 00:39.300
+Sessions, tokens, and caches issued earlier still have to be checked.
+
+00:40.000 --> 00:42.900
+And how every request carries a signed, scoped token.
+
+00:43.300 --> 00:45.900
+Its signature, issuer, audience, and expiry
+
+00:46.160 --> 00:49.000
+let the system verify it is genuine and unexpired.
+
+00:49.420 --> 00:52.540
+The system still has to check that this user is authorized right now,
+
+00:52.640 --> 00:56.100
+because a valid token alone does not prove access is still granted.
+
+00:56.640 --> 01:00.300
+In the exercise, a synthetic user is deactivated at nine o'clock.
+
+01:00.680 --> 01:03.300
+Your job is to map every path they could still use,
+
+01:03.300 --> 01:05.200
+from cached sessions to agent tokens,
+
+01:05.580 --> 01:08.100
+and show what makes each path gone by nine-oh-one.
+
+01:08.780 --> 01:13.800
+Next: private deployments, when the software has to run inside the customer's own walls.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fdexgtm-learn.vercel.app/sitemap.xml

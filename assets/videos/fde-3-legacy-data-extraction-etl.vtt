@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00.000 --> 00:02.400
+Demos import clean JSON.
+
+00:02.500 --> 00:13.480
+Real deployments may ingest a folder of forty thousand scanned contracts, a nightly mainframe dump in fixed-width format, and a CSV whose column meanings changed years ago.
+
+00:13.580 --> 00:17.080
+The AI part waits until this part works.
+
+00:17.180 --> 00:20.520
+Extraction quality should be checkable, not vibes.
+
+00:20.620 --> 00:27.800
+Record counts reconcile to the source, every rejected row has a reason, and re-running the pipeline gives the same answer.
+
+00:27.900 --> 00:32.480
+If you cannot reconcile, completeness is unverified, and you should not claim it.
+
+00:32.580 --> 00:36.940
+Scans need OCR, and engines like Tesseract turn them into text.
+
+00:37.040 --> 00:43.000
+OCR is imperfect, so track confidence rather than assuming every extracted row matches the scan.
+
+00:43.100 --> 00:46.520
+Extracting layout and tables is a separate problem.
+
+00:46.620 --> 00:53.020
+Scan resolution and the tilt of a scanned page both affect how usable the output is.
+
+00:53.120 --> 00:58.050
+Unstructured PDF parsing needs structure-aware tooling, not regex.
+
+00:58.150 --> 01:04.150
+Legacy sources bring fixed-width records, EBCDIC encodings, and COBOL copybooks.
+
+01:04.250 --> 01:08.397
+CSVs bring encoding, delimiters, and schema drift.
+
+01:08.497 --> 01:16.400
+Airflow schedules and retries tasks as visible DAGs, and dbt owns tested SQL transformations in the warehouse.
+
+01:16.450 --> 01:21.650
+Bad records go to a quarantine, with the raw payload and a reason, instead of being silently dropped.
+
+01:21.750 --> 01:24.150
+Dropping rows hides upstream breakage.
+
+01:24.300 --> 01:27.500
+Reconcile accepted plus quarantined records against the source.
+
+01:28.200 --> 01:31.280
+In the exercises, the goal is a three-source pipeline:
+
+01:31.380 --> 01:40.220
+a scanned PDF, a fixed-width export, and a drifting CSV, normalized into one table with counts reconciled to each source.
+
+01:40.320 --> 01:44.140
+Add a quarantine table and a weekly report a customer would review.
+
+01:44.240 --> 01:49.040
+Then run it twice over the same inputs and check that the warehouse state is identical.
+
+01:49.140 --> 01:49.779
+Next:
+
+01:49.879 --> 01:52.200
+permission-filtered RAG and GraphRAG.

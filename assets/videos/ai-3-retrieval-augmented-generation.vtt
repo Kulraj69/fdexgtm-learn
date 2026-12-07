@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00.850 --> 00:04.120
+Retrieval-augmented generation aims to ground a model's answers in your documents,
+
+00:04.220 --> 00:07.118
+rather than only in what it learned in training.
+
+00:07.218 --> 00:11.500
+The pipeline is easy to sketch and unforgiving in the details.
+
+00:11.600 --> 00:16.873
+Without retrieval, a model relies on what it learned in training, which can be out of date or generic.
+
+00:16.973 --> 00:23.185
+Retrieval can help with that, and it adds an engineering problem: the answer depends heavily on what you fetched.
+
+00:23.285 --> 00:26.585
+Retrieval does not guarantee that the model uses what it retrieved,
+
+00:26.685 --> 00:29.985
+so grounding is a design goal that you enforce with checks.
+
+00:30.085 --> 00:33.931
+Teams often find that failures blamed on the model are retrieval failures.
+
+00:34.031 --> 00:37.259
+The right paragraph existed but was never retrieved.
+
+00:37.359 --> 00:38.879
+Here is the pipeline.
+
+00:38.979 --> 00:41.271
+Documents are chunked and embedded.
+
+00:41.371 --> 00:42.911
+They go into an index.
+
+00:43.011 --> 00:45.271
+A question retrieves the top matches.
+
+00:45.371 --> 00:48.071
+The model answers with citations.
+
+00:48.171 --> 00:53.212
+Chunk boundaries decide what retrieval can ever find, so keep tables and headings intact.
+
+00:53.312 --> 00:59.420
+Vector search finds paraphrases, keyword search finds exact terms like part numbers and error codes,
+
+00:59.520 --> 01:01.880
+and production systems often need both.
+
+01:01.980 --> 01:04.740
+Retrieve wide, then rerank narrow.
+
+01:04.840 --> 01:06.986
+The trust mechanism is citation.
+
+01:07.086 --> 01:11.909
+Every claim should point to a passage, and uncited claims should be removed or flagged.
+
+01:12.009 --> 01:15.349
+Not in the documents should be a valid answer.
+
+01:15.449 --> 01:18.929
+Here is a hypothetical worked example, not a real system.
+
+01:19.029 --> 01:22.155
+A bot answers questions about a forty-page handbook.
+
+01:22.255 --> 01:27.343
+Asked how many parental leave weeks fathers get, it says six, which is the maternity number.
+
+01:27.443 --> 01:29.083
+The model is blamed.
+
+01:29.183 --> 01:33.643
+Inspecting retrieval shows the real cause: fixed chunks split the leave table,
+
+01:33.743 --> 01:37.386
+so the fathers' row sat in a chunk that matched the question poorly.
+
+01:37.486 --> 01:40.872
+The model answered faithfully from incomplete context.
+
+01:40.972 --> 01:45.692
+The fix is structure-aware chunking that keeps the table whole, plus a keyword pass.
+
+01:45.792 --> 01:46.772
+In this made-up case,
+
+01:46.872 --> 01:53.039
+the right passage appears in the top three results for nine of ten labeled questions instead of four, with no prompt change.
+
+01:53.139 --> 01:55.154
+So measure retrieval on its own.
+
+01:55.254 --> 02:00.940
+Label the correct passage for each test question, and compute recall at one, three,
+
+02:01.040 --> 02:04.100
+and five before you judge the answers.
+
+02:04.200 --> 02:05.373
+In the exercises,
+
+02:05.473 --> 02:12.657
+build the smallest real pipeline over ten short documents with two chunking methods and compare them on five questions.
+
+02:12.757 --> 02:19.431
+Add citations, strip uncited sentences, and make the system say when the answer is not in the documents.
+
+02:19.531 --> 02:24.350
+Then compute recall for both chunkings, and say which you would ship, with the evidence.

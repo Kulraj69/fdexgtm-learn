@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00.450 --> 00:05.740
+Usage-based pricing can align revenue with value, but only if the meter is trustworthy.
+
+00:05.840 --> 00:08.640
+Customers may reconcile your invoice against their own logs,
+
+00:08.740 --> 00:13.020
+and a meter that overcounts even once can turn into a procurement problem.
+
+00:13.120 --> 00:17.439
+A sound design is an append-only event ledger, rather than a mutable counter.
+
+00:17.539 --> 00:24.558
+Raw usage events are rated into billable units, aggregated into invoice lines, and reconcilable at every step.
+
+00:24.658 --> 00:31.609
+Credits are grants, burns, expiry, and adjustments on that same ledger, rather than a number you update in place.
+
+00:31.709 --> 00:38.684
+Start with the value metric: the unit that tracks customer value, such as seats, minutes, documents, or outcomes.
+
+00:38.784 --> 00:41.951
+Choosing it is strategy, and metering it is engineering.
+
+00:42.051 --> 00:46.144
+Usage events should be immutable, and invoices should be derived reports,
+
+00:46.244 --> 00:48.612
+so avoid billing from a counter that can be edited.
+
+00:48.712 --> 00:55.566
+Rating turns events into priced units, with tiers, minimums, and overage kept as versioned configuration,
+
+00:55.666 --> 00:58.038
+so past invoices stay explainable.
+
+00:58.138 --> 01:03.006
+For credits, record grants, burns, expiry, and adjustments as signed entries,
+
+01:03.106 --> 01:05.534
+so a balance can be recomputed as of any date.
+
+01:05.634 --> 01:12.523
+Expired grants and refunds need explicit entries or an explicit calculation, not a raw sum of every grant.
+
+01:12.623 --> 01:16.012
+Metering should be idempotent: retried events must not double-count,
+
+01:16.112 --> 01:21.692
+so deduplicate atomically at ingestion, on a stable event ID scoped to the tenant and the source,
+
+01:21.792 --> 01:24.136
+not on a global ID alone.
+
+01:24.236 --> 01:29.552
+Outcome-based pricing, such as per resolved ticket, needs a defensible, shared definition of the outcome.
+
+01:29.652 --> 01:35.292
+And reconciliation means invoice totals match the ledger, and the ledger matches the raw events.
+
+01:35.392 --> 01:38.174
+Three public repositories are worth studying.
+
+01:38.273 --> 01:41.327
+Lago is open-source metering and usage-based billing.
+
+01:41.427 --> 01:47.237
+Read its event ingestion, aggregation, and invoice models to see a ledger-style architecture in practice.
+
+01:47.337 --> 01:51.391
+OpenMeter is usage metering infrastructure for AI and API products.
+
+01:51.491 --> 01:56.171
+Study how it handles high-volume event streams and real-time balances.
+
+01:57.651 --> 02:02.495
+And Stripe's Node library is the client side of a production billing provider.
+
+02:02.595 --> 02:07.611
+Stripe's current usage-based billing is built on billing meters and meter events,
+
+02:07.711 --> 02:14.371
+and its older usage-records approach is deprecated, so read the SDK alongside Stripe's current docs.
+
+02:14.471 --> 02:20.718
+In the exercises, the goal is to design a usage ledger schema for an API product, with raw events,
+
+02:20.818 --> 02:26.169
+rated usage, and credit grants and burns, and to show that the balance, computed from signed entries,
+
+02:26.269 --> 02:29.010
+is correct at any point in time.
+
+02:29.109 --> 02:33.746
+Then simulate a retry storm, where the same usage batch arrives three times,
+
+02:33.846 --> 02:39.413
+and check that deduplication on a tenant- and source-scoped event ID keeps the bill stable.
+
+02:39.513 --> 02:45.026
+Finally, reconcile a month of synthetic events against a pricing configuration, including expiry,
+
+02:45.126 --> 02:46.726
+refunds, and corrections,
+
+02:46.826 --> 02:52.188
+and generate the invoice plus the per-line evidence a skeptical customer might ask for.
+
+02:52.288 --> 02:54.870
+Next: multi-touch attribution and RevOps.

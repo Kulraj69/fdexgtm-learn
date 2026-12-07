@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00.000 --> 00:05.120
+Banks, hospitals, and governments often will not send data to your SaaS.
+
+00:05.220 --> 00:08.718
+The deal may require shipping your stack into their VPC,
+
+00:08.768 --> 00:11.950
+or into an air-gapped site with no internet at all.
+
+00:12.100 --> 00:14.900
+Works on my cloud is worth little there.
+
+00:15.400 --> 00:18.220
+Air-gapped changes what you can assume.
+
+00:18.320 --> 00:22.795
+Container images come from a registry you mirror in, models ship as artifacts,
+
+00:22.845 --> 00:25.231
+and every outbound connection is reviewed.
+
+00:25.381 --> 00:31.540
+License checks and telemetry must be offline-compatible or disabled, not assumed to work unchanged.
+
+00:31.640 --> 00:34.500
+Egress filtering is typically the default.
+
+00:34.600 --> 00:36.072
+We look at four public projects:
+
+00:36.172 --> 00:41.700
+Terraform, for a reproducible network and compute skeleton a customer can review as a plan.
+
+00:41.800 --> 00:45.616
+Helm, so one values file can describe a customer installation.
+
+00:45.716 --> 00:49.160
+Zot, a lightweight registry that can run inside the perimeter.
+
+00:49.260 --> 00:54.100
+And the NVIDIA Kubernetes device plugin, which exposes GPUs to Kubernetes.
+
+00:54.680 --> 00:55.803
+Then there is trust.
+
+00:55.903 --> 01:01.020
+Identity-based service rules matter more than trusted because internal.
+
+01:01.120 --> 01:07.111
+Mutual TLS authenticates and encrypts connections, but you still need authorization and network policies,
+
+01:07.161 --> 01:09.470
+and none of it is a guarantee on its own.
+
+01:09.620 --> 01:11.820
+The offline lifecycle matters too:
+
+01:11.920 --> 01:15.500
+upgrades, logs, and support bundles have to work without phoning home.
+
+01:15.980 --> 01:20.832
+In the exercises, the goal is to package a small two-service app as a Helm chart,
+
+01:20.882 --> 01:26.400
+install it into a local k3s cluster, and document every external endpoint it tries to reach.
+
+01:26.550 --> 01:31.212
+Then simulate the air gap with a default-deny egress allowlist you wrote,
+
+01:31.262 --> 01:34.310
+and mirror the images into a local zot registry.
+
+01:34.460 --> 01:36.660
+Record exactly what breaks on the first attempt.
+
+01:36.760 --> 01:40.680
+That list of endpoints is what you could hand to a customer's security team.
+
+01:40.780 --> 01:41.548
+Next:
+
+01:41.648 --> 01:43.420
+legacy data extraction and ETL.

@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.924
+An assistant that chats with you for months has to remember a lot.
+
+00:00:04.024 --> 00:00:06.683
+What happened, when, and what is true now.
+
+00:00:06.783 --> 00:00:10.682
+A recent preprint says one kind of memory is not enough.
+
+00:00:10.782 --> 00:00:11.831
+It keeps two.
+
+00:00:11.931 --> 00:00:13.415
+An episodic store holds events as a timeline.
+
+00:00:13.515 --> 00:00:18.583
+A structured store holds facts as relationships between things.
+
+00:00:18.683 --> 00:00:24.459
+It also adds a tidy-up step that merges and trims, so the memory stays quick to search.
+
+00:00:24.559 --> 00:00:27.029
+Think of a diary and a contact book.
+
+00:00:27.129 --> 00:00:29.651
+The diary remembers what Priya said on Tuesday.
+
+00:00:29.751 --> 00:00:31.983
+The contact book remembers where she works.
+
+00:00:32.083 --> 00:00:33.164
+You need both.
+
+00:00:33.264 --> 00:00:36.033
+On a benchmark called LoCoMo, the authors report ninety point two percent
+
+00:00:36.033 --> 00:00:38.195
+with one model, but eighty-three point five with another.
+
+00:00:38.295 --> 00:00:43.163
+The ninety point two is slightly below putting the whole conversation in
+
+00:00:43.163 --> 00:00:45.935
+the prompt, though with far fewer tokens.
+
+00:00:46.035 --> 00:00:49.891
+On LongMemEval-S they report eighty-five point five.
+
+00:00:49.991 --> 00:00:54.315
+So results depend on the model behind it, some comparison numbers come from
+
+00:00:54.315 --> 00:00:56.564
+earlier papers, and this is a preprint.
+
+00:00:56.664 --> 00:01:00.883
+In the exercise, you build both memories by hand and see which questions
+
+00:01:00.883 --> 00:01:01.820
+each one misses.

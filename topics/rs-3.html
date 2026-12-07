@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 3: Running big mixture-of-experts models on a workstation - Research, Animated - Next Wave Learning</title>
+<meta name="description" content="A mixture-of-experts (MoE) model only uses some of its experts per token, but all of them must live somewhere. On a workstation, many sit in CPU memory. Ostinato is an inference engine designed for local coding agents that alternate short tool results with single-token decoding.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/rs-3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Paper 3: Running big mixture-of-experts models on a workstation - Research, Animated - Next Wave Learning">
+<meta property="og:description" content="A mixture-of-experts (MoE) model only uses some of its experts per token, but all of them must live somewhere. On a workstation, many sit in CPU memory. Ostinato is an inference engine designed for local coding agents that alternate short tool results with single-token decoding.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/rs-3.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paper 3: Running big mixture-of-experts models on a workstation - Research, Animated - Next Wave Learning">
+<meta name="twitter:description" content="A mixture-of-experts (MoE) model only uses some of its experts per token, but all of them must live somewhere. On a workstation, many sit in CPU memory. Ostinato is an inference engine designed for local coding agents that alternate short tool results with single-token decoding.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"}};</script>
+<script>window.LASTLESSON = {"track":"research","id":"rs-3","stage":3,"title":"Running big mixture-of-experts models on a workstation"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink" href="/fde/">FDE course</a>
+  <a class="navlink" href="/gtm/">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink is-active" href="/research/" aria-current="page">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/research/">Research, Animated</a> &rsaquo; Paper 3</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-research">Research, Animated</span>
+    <button class="mark-done" data-topic="rs-3">Mark lesson complete</button>
+    <h1>Paper 3: Running big mixture-of-experts models on a workstation</h1>
+    <p class="lede">A mixture-of-experts (MoE) model only uses some of its experts per token, but all of them must live somewhere. On a workstation, many sit in CPU memory. Ostinato is an inference engine designed for local coding agents that alternate short tool results with single-token decoding.</p>
+    <div class="note"><strong>Status:</strong> arXiv preprint. Checked against the arXiv abstract page on Nov 27, 2026. Not peer-reviewed as far as that page shows. Systems paper: speedups are hardware and workload dependent. Paper: <a href="https://arxiv.org/abs/2611.11533" rel="noopener">arXiv 2611.11533</a></div>
+    <div class="course-stats">3 min read &middot; 3 exercises &middot; Video lesson with captions</div>
+  </div>
+  
+  <div class="video-slot">
+      <video controls preload="none" poster="/assets/videos/rs-3-ostinato-big-moe-workstation.png" width="1280" height="720">
+        <source src="/assets/videos/rs-3-ostinato-big-moe-workstation.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/videos/rs-3-ostinato-big-moe-workstation.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+  <section class="block">
+    <h2>The idea in plain words</h2>
+    <p>A local coding agent runs a loop: decode a bit, call a tool, read a short result, decode again. Those short tool results touch more experts than a consumer GPU can hold. Common engines either copy tens of gigabytes across PCIe each turn, or push everything through the CPU while the GPU idles, according to the abstract.</p>
+    <p>Ostinato keeps one static pool of experts on the GPU across layers and, for each forward pass, computes resident experts on the GPU and the rare cold ones on the CPU. Short turns then copy no expert weights.</p>
+  </section>
+  <section class="block">
+    <h2>How it works</h2>
+    <div class="diagram"><svg viewBox="0 0 720 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Move the small computation to the data instead of moving the big weights to the computation."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Tool result</text><text x="64" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">arrives</text><line x1="133" y1="42" x2="291" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Router picks</text><text x="360" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">experts per token</text><line x1="429" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Resident experts</text><text x="656" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">run on the GPU</text><rect x="0" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Cold experts run</text><text x="64" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">on the CPU</text><line x1="133" y1="138" x2="587" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Merge, decode</text><text x="656" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">next token</text><path d="M 656 74 L 656 89 L 64 89 L 64 104" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/></svg><div class="cap">Move the small computation to the data instead of moving the big weights to the computation.</div></div>
+  </section>
+  <section class="block">
+    <h2>Key terms</h2>
+    <ul class="concepts">
+      <li>Mixture of experts: a router sends each token to a few expert sub-networks, so compute per token is a fraction of total parameters.</li>
+      <li>Prefill vs decode: reading a tool result is a short prefill; generating is single-token decode. The paper targets this alternating pattern.</li>
+      <li>PCIe copy cost: moving expert weights from CPU memory to GPU memory is slow compared with computing on resident weights.</li>
+      <li>Static cross-layer pool: one fixed block of GPU memory reused for the hottest experts across all layers, rather than whole-layer or uniform per-layer budgets.</li>
+      <li>CUDA graph: recording a GPU step once so multi-GPU decode launches with less overhead.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Explain it like a story</h2>
+    <div class="worked">
+      <div class="worked-kicker">Fun version (an analogy)</div>
+      <h3>The library with a tiny reading desk</h3>
+      <p>Analogy, not from the paper: a library has a huge archive in the basement and a small reading desk. Fetching a heavy box up the stairs for every question is slow. Asking the clerk downstairs to check one fact and call it up is faster when the question is short.</p>
+      <p>Ostinato makes that kind of choice per expert: popular experts sit on the desk (GPU), rare ones get answered in the basement (CPU). Because agent turns are short, the rare lookups are cheap and the weight copying disappears.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>What the paper does not show</h2>
+    <ul class="concepts">
+      <li>All experiments ran on one workstation: four 24 GB RTX 4090D GPUs over PCIe 4.0, two Xeon CPUs and 512 GB of DDR4. Ostinato is built in llama.cpp and compared with KTransformers, FreeToken, official llama.cpp, ik_llama.cpp and buun. Other hardware may behave differently.</li>
+      <li>Reported results: median tool-turn waits 2.5 to 6.6 times lower and sessions 1.36 to 3.83 times faster than default baselines on SWE and tau-squared-bench sessions with three MoE models, and 1.30 to 1.94 times faster when baselines aligned their upload threshold and weight loading. The paper tests five MoE models up to 335 GB.</li>
+      <li>It is an inference engine paper. The abstract makes no claim about answer quality, because the model outputs are not the thing being changed.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Code from the authors</h2>
+    <p style="color:#64748b">No code link was visible on the arXiv abstract page we checked. The exercises below are small toy versions you can run yourself.</p>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="rs-3"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="rs-3:0"> Done</label></div>
+      <div>Do the arithmetic. Suppose a tool turn needs 20 GB of expert weights that are not on the GPU. At an assumed 25 GB/s effective PCIe link, how long does copying take per turn? Look up your own GPU and PCIe generation and redo it with your numbers.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>20 GB divided by 25 GB/s is 0.8 seconds on every turn. Multiply by the number of tool turns in a session to see why this dominates agent latency.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="rs-3:1"> Done</label></div>
+      <div>Compare with computing on the CPU instead. Suppose the cold routes cover 5 percent of the tokens' expert work and your CPU does the expert math for a short turn in 150 ms. At what weight size does copying lose to computing in place?</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>The comparison depends on the assumed numbers. State them explicitly. The lesson is to make the crossover visible, not to match the paper's figures.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="rs-3:2"> Done</label></div>
+      <div>Write a one-page decision note: for a laptop with 16 GB of VRAM and 64 GB of RAM running a quantized MoE coding agent, which of the three strategies (copy, all-CPU, split like Ostinato) would you try first and what would you measure?</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>A good note names the metric (median wait per tool turn and total session time, the same two the paper reports), the workload, and the baseline setting. Do not claim speedups you did not measure.</p></details>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>Read the paper</h2>
+    <ul class="res-list">
+      <li><a href="https://arxiv.org/abs/2611.11533" rel="noopener">arXiv abstract: Ostinato</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/rs-2.html">&larr; Paper 2: Diffusion language models that think twice before committing</a>
+    <a href="/topics/rs-4.html">Paper 4: Sparse autoencoders that stop doing two jobs at once &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="research"></span></div>
+    <div class="curric-sub" data-course-progress="research"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">Training and decoding</div>
+    <a class="curric-item" data-node="rs-1" href="/topics/rs-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 1 &middot; 4 min</span><span class="ci-title">A theory of why RL-trained reasoners win at pass@1 and lose at pass@k</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-2" href="/topics/rs-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 2 &middot; 3 min</span><span class="ci-title">Diffusion language models that think twice before committing</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item is-current" data-node="rs-3" href="/topics/rs-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 3 &middot; 3 min</span><span class="ci-title">Running big mixture-of-experts models on a workstation</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Interpretability, evaluation and memory</div>
+    <a class="curric-item" data-node="rs-4" href="/topics/rs-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 4 &middot; 3 min</span><span class="ci-title">Sparse autoencoders that stop doing two jobs at once</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-5" href="/topics/rs-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 5 &middot; 3 min</span><span class="ci-title">When a benchmark score is really a memory test</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-6" href="/topics/rs-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 6 &middot; 3 min</span><span class="ci-title">Choosing which 2 percent of a long document to remember</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Agents, robots and video</div>
+    <a class="curric-item" data-node="rs-7" href="/topics/rs-7.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 7 &middot; 3 min</span><span class="ci-title">Many small AI teams versus one giant team or many loners</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-8" href="/topics/rs-8.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 8 &middot; 2 min</span><span class="ci-title">Giving chat agents two kinds of memory</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-9" href="/topics/rs-9.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 9 &middot; 2 min</span><span class="ci-title">One robot brain for many robot bodies</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-10" href="/topics/rs-10.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 10 &middot; 2 min</span><span class="ci-title">Steerable video generation, streamed frame by frame</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

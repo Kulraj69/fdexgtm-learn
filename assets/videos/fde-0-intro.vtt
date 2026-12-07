@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00.000 --> 00:02.600
+A demo runs in a controlled setting.
+
+00:03.000 --> 00:05.500
+A customer deployment has real constraints.
+
+00:05.880 --> 00:08.600
+Who can sign in, which documents they can access,
+
+00:08.980 --> 00:12.500
+where the software can run, and what happens when something fails.
+
+00:13.180 --> 00:17.300
+Forward Deployed Engineering brings software work into that customer setting.
+
+00:17.700 --> 00:20.900
+This learning path starts with six areas from the roadmap you shared.
+
+00:21.560 --> 00:26.200
+Identity and Permissions, Private Deployments, Legacy Data Extraction,
+
+00:26.540 --> 00:31.600
+Permission-Aware Retrieval, System Integration, and Personal Data Safeguards.
+
+00:31.960 --> 00:35.500
+Consider a document assistant used by two companies.
+
+00:35.880 --> 00:38.200
+Finding a relevant paragraph isn't enough.
+
+00:38.560 --> 00:41.500
+The system must first check whether this user can read it.
+
+00:41.860 --> 00:47.000
+When access is revoked, a cached answer must not quietly bypass that decision.
+
+00:47.580 --> 00:50.600
+As you study, connect each concept to a public repository,
+
+00:51.020 --> 00:53.400
+a workflow diagram, and a small exercise.
+
+00:53.940 --> 00:57.100
+A local exercise isn't a production security guarantee.
+
+00:57.380 --> 01:00.900
+It's a way to understand the failure modes before working on a real deployment.
+
+01:01.780 --> 01:02.800
+Start with identity.
+
+01:03.240 --> 01:05.700
+Who is asking, and what are they allowed to do?

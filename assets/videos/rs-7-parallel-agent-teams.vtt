@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.037
+You have a hundred AI agents to spend on one hard task, and a way to check each result.
+
+00:00:06.137 --> 00:00:07.493
+How do you use them?
+
+00:00:07.593 --> 00:00:10.770
+You could run a hundred separate agents and keep the best.
+
+00:00:10.870 --> 00:00:14.467
+That gives independent tries, but progress flattens fast.
+
+00:00:14.567 --> 00:00:16.684
+You could build one giant team.
+
+00:00:16.784 --> 00:00:20.030
+That helps, but it stops improving as the team grows.
+
+00:00:20.130 --> 00:00:25.514
+A new preprint tries a middle path: many small teams in parallel, then keep
+
+00:00:25.514 --> 00:00:27.165
+the best team's result.
+
+00:00:27.265 --> 00:00:29.888
+Think of a hackathon with a hundred people.
+
+00:00:29.988 --> 00:00:31.467
+Solo entries give you many independent tries.
+
+00:00:31.567 --> 00:00:35.996
+One giant team can spend a lot of effort coordinating.
+
+00:00:36.096 --> 00:00:40.722
+Ten teams of ten give you ten tries with some collaboration, and the judges
+
+00:00:40.722 --> 00:00:41.709
+pick the winner.
+
+00:00:41.809 --> 00:00:46.520
+On twelve long optimization tasks with a twenty-seven billion parameter
+
+00:00:46.520 --> 00:00:51.430
+open model, the authors report teams of ten beat independent agents on ten
+
+00:00:51.430 --> 00:00:52.492
+of twelve tasks.
+
+00:00:52.592 --> 00:00:56.844
+It needs a checker that can score every attempt, and it is a preprint.
+
+00:00:56.944 --> 00:01:01.054
+In the exercise, simulate the mean and variance argument and see which team
+
+00:01:01.054 --> 00:01:02.260
+size wins in your toy.

@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00.000 --> 00:06.620
+Model Context Protocol, or MCP, gives agents a standard way to discover and call tools.
+
+00:06.720 --> 00:11.800
+In enterprise work, the system behind the tool is often a wrapper around an old SOAP endpoint,
+
+00:11.900 --> 00:15.212
+a green-screen terminal, or a web app with no API at all.
+
+00:15.312 --> 00:18.829
+Reliability is usually decided at this layer.
+
+00:18.929 --> 00:22.849
+Rate limits may be undocumented, sessions can expire mid-task,
+
+00:22.949 --> 00:26.089
+and a successful response can still contain an error page.
+
+00:26.189 --> 00:31.929
+Every connector benefits from strict rate handling, response validation, and a fallback path.
+
+00:32.029 --> 00:39.394
+MCP servers expose tools, resources, and prompts over JSON RPC, and clients discover them at runtime.
+
+00:39.494 --> 00:44.989
+Tool names, descriptions, and typed schemas are a large part of the agent's documentation,
+
+00:45.089 --> 00:48.196
+so ambiguity there can turn into wrong calls.
+
+00:48.296 --> 00:52.547
+For legacy systems, map tool calls onto the old message formats,
+
+00:52.647 --> 00:55.421
+and translate legacy faults into structured errors.
+
+00:55.521 --> 01:02.190
+When no API exists, a headless browser can be a deliberate fallback, with explicit waits, state checks,
+
+01:02.290 --> 01:04.707
+and a path for a human to take over.
+
+01:04.807 --> 01:09.834
+On-premises systems often sit behind the customer's network, so depending on the architecture,
+
+01:09.934 --> 01:13.680
+a connector may run inside it, for example with an outbound-only tunnel.
+
+01:13.780 --> 01:18.754
+Give each system a request budget, use backoff with jitter, and queue work.
+
+01:18.854 --> 01:21.938
+And give write actions stable operation IDs.
+
+01:22.038 --> 01:24.745
+An ID alone does not prevent duplicates, though.
+
+01:24.845 --> 01:30.155
+The receiving side has to record it and enforce it atomically, so a retry does not double-book,
+
+01:30.255 --> 01:31.720
+double-pay, or double-send.
+
+01:31.820 --> 01:34.685
+Three public repositories are worth studying.
+
+01:34.785 --> 01:38.691
+The Model Context Protocol servers repository holds reference servers.
+
+01:38.791 --> 01:45.287
+Read two or three end to end: how tools are declared, how inputs are validated, and how errors come back.
+
+01:45.387 --> 01:48.647
+The MCP Python SDK is what the exercise uses.
+
+01:48.747 --> 01:52.638
+And Playwright is a headless-browser toolkit for the no-API fallback.
+
+01:52.738 --> 01:58.281
+Look at its auto-waiting and locators, since brittle selectors are a common reason UI automation breaks.
+
+01:58.380 --> 02:02.740
+In the exercises, the goal is an MCP server, built with the Python SDK,
+
+02:02.840 --> 02:10.362
+that wraps a fake legacy system you write: a SOAP-style XML endpoint limited to five requests a minute.
+
+02:10.462 --> 02:15.966
+The tool should validate inputs, respect the limit with queueing, and return structured errors.
+
+02:16.066 --> 02:23.606
+Then break the fake system three ways: a timeout, an error page with HTTP 200, and an expired session.
+
+02:23.706 --> 02:27.579
+The aim is for the MCP layer to report each one distinctly.
+
+02:27.679 --> 02:33.007
+Finally, add an operation ID to a write action, have the legacy side record it atomically,
+
+02:33.107 --> 02:36.287
+and test whether a retried call runs once.
+
+02:36.387 --> 02:39.230
+Next: PII redaction and guardrails.

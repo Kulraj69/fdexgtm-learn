@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00.000 --> 00:03.567
+Churn cannot be predicted until it is defined.
+
+00:03.667 --> 00:06.223
+Logo churn counts customers who leave.
+
+00:06.323 --> 00:08.742
+Revenue churn counts the money that leaves.
+
+00:08.842 --> 00:11.200
+A cancellation is voluntary churn.
+
+00:11.300 --> 00:16.793
+A failed card payment is not churn by itself, since a retry or recovery may succeed,
+
+00:16.893 --> 00:20.519
+but if it stays unresolved it can lead to involuntary churn.
+
+00:20.619 --> 00:24.099
+Churn at renewal and churn mid-term are different events too.
+
+00:24.199 --> 00:27.399
+Each definition can lead to a different model and a different playbook,
+
+00:27.499 --> 00:30.471
+so write the definitions down before any modeling.
+
+00:30.571 --> 00:33.062
+Net Revenue Retention is the second idea.
+
+00:33.162 --> 00:37.084
+Take a fixed cohort of customers and their starting monthly recurring revenue.
+
+00:37.184 --> 00:42.924
+Add expansion, subtract contraction, subtract churn, and divide by the starting revenue.
+
+00:43.024 --> 00:45.804
+Here is a small worked example with synthetic numbers.
+
+00:45.904 --> 00:48.644
+Say the cohort starts at ten thousand dollars a month.
+
+00:48.744 --> 00:50.291
+Upgrades add nine hundred.
+
+00:50.391 --> 00:52.088
+Downgrades remove three hundred.
+
+00:52.188 --> 00:54.251
+Churned customers remove seven hundred.
+
+00:54.351 --> 00:59.691
+Ten thousand plus nine hundred, minus three hundred, minus seven hundred, is nine thousand nine hundred.
+
+00:59.791 --> 01:02.816
+Divided by ten thousand, that is ninety-nine percent.
+
+01:02.916 --> 01:07.094
+The power of the number is that it summarizes the whole post-sale motion.
+
+01:07.194 --> 01:09.568
+The danger is sloppy cohort math.
+
+01:09.668 --> 01:15.388
+If a new customer slips into the cohort, or a churned one drops out, the number quietly lies.
+
+01:15.488 --> 01:16.788
+Now the workflow.
+
+01:16.888 --> 01:18.705
+Fix the cohort and the definitions.
+
+01:18.805 --> 01:20.447
+Track usage and health signals.
+
+01:20.547 --> 01:23.902
+Score renewal risk on a schedule relative to the renewal date.
+
+01:24.002 --> 01:25.263
+Trigger save plays.
+
+01:25.362 --> 01:26.523
+Measure expansion.
+
+01:26.623 --> 01:29.150
+Then compute the retention number every month.
+
+01:29.250 --> 01:34.763
+A health score can combine usage trend, seat utilization, support sentiment, and billing status.
+
+01:34.862 --> 01:38.313
+Keep it transparent, and let customer success managers review it.
+
+01:38.413 --> 01:41.795
+Usage-drop detection can compare trailing windows per account.
+
+01:41.895 --> 01:44.963
+A forty percent drop in weekly active use is a fact.
+
+01:45.063 --> 01:47.080
+What it means is a hypothesis.
+
+01:47.180 --> 01:49.581
+Likewise, a churn score ranks attention.
+
+01:49.681 --> 01:50.961
+It does not know why.
+
+01:51.061 --> 01:53.621
+The why comes from a conversation with the customer.
+
+01:53.721 --> 01:58.569
+Log every save play with its type, date, owner, and outcome,
+
+01:58.669 --> 02:03.187
+so that what works is measured instead of remembered as folklore.
+
+02:03.287 --> 02:05.347
+In the exercises, the goals are these.
+
+02:05.447 --> 02:10.948
+First, compute the retention number for a synthetic twenty-customer cohort across three months,
+
+02:11.048 --> 02:12.978
+showing the formula line by line.
+
+02:13.078 --> 02:20.856
+A good answer fixes the cohort membership and its starting monthly recurring revenue as the denominator for the chosen measurement period.
+
+02:20.956 --> 02:24.155
+The denominator is revenue, not a customer count.
+
+02:24.255 --> 02:30.490
+Pick one convention, either month over month or cumulative from the starting month, and use it consistently.
+
+02:30.590 --> 02:34.223
+Second, define a health score from four weighted signals,
+
+02:34.323 --> 02:40.087
+then find a customer your score marks healthy who churns anyway, and write the postmortem.
+
+02:40.187 --> 02:44.731
+A good postmortem asks which signal was missing, not who was wrong.
+
+02:44.831 --> 02:50.183
+Third, design the save-play log and show how you would measure which play retains revenue.
+
+02:50.282 --> 02:51.750
+More GTM stages follow.

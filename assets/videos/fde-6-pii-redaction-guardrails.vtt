@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00.000 --> 00:03.520
+Sensitive data should be minimized, and redacted where possible,
+
+00:03.620 --> 00:07.500
+before it is shared with a model or an external API.
+
+00:07.600 --> 00:13.608
+One unredacted national ID number in a prompt log can create a serious trust and compliance problem.
+
+00:13.708 --> 00:19.240
+Some approved workflows do need real values, so not every value has to be redacted,
+
+00:19.340 --> 00:22.580
+but unnecessary sensitive data should not travel.
+
+00:22.680 --> 00:27.600
+Where it meets the need, choose anonymization that cannot be reversed.
+
+00:27.700 --> 00:32.559
+Use reversible tokenization only when it is necessary and authorized,
+
+00:32.659 --> 00:37.777
+keep the mapping store separately protected, and make unmasking controlled and logged.
+
+00:37.877 --> 00:40.127
+Guardrails are broader than PII.
+
+00:40.227 --> 00:46.403
+They include output constraints, topic boundaries, resistance to jailbreaks, and a record of every decision.
+
+00:46.503 --> 00:50.825
+Testing here is adversarial: you try to make your own system leak.
+
+00:50.925 --> 00:57.095
+Deterministic tokens map the same person to the same placeholder, so analysis still works on masked data.
+
+00:57.195 --> 01:02.452
+Scope those tokens to a purpose and a tenant, so they cannot be used to link people across contexts.
+
+01:02.552 --> 01:09.724
+Named entity recognition, or NER, finds names, IDs, accounts, and addresses that regex alone can miss,
+
+01:09.824 --> 01:13.264
+and in this setting recall usually matters more than precision.
+
+01:13.364 --> 01:17.684
+Put the masking layer before the model call and the unmasking layer after it,
+
+01:17.784 --> 01:20.819
+enforced in infrastructure rather than in the prompt.
+
+01:20.919 --> 01:24.232
+Format-preserving masks keep a phone number looking like a phone number,
+
+01:24.332 --> 01:29.853
+but they do not guarantee that validation or check digits still pass, so test those constraints.
+
+01:29.953 --> 01:34.328
+Output guardrails apply to what the system says, not only to what it sees.
+
+01:34.428 --> 01:38.198
+Audit records should not contain raw PII or the secret mapping.
+
+01:38.298 --> 01:43.351
+Record the category or token reference, the actor, the purpose, and the policy version,
+
+01:43.451 --> 01:45.651
+and restrict access and retention.
+
+01:45.751 --> 01:52.231
+And prompt injection, encoded PII, and multi-turn extraction attempts belong in continuous integration,
+
+01:52.331 --> 01:54.263
+not in the incident report.
+
+01:54.363 --> 01:58.670
+Presidio, from Microsoft, is a PII detection and anonymization framework.
+
+01:58.770 --> 02:02.277
+Study its split between recognizers and anonymizers,
+
+02:02.377 --> 02:06.918
+and run it over messy text to see how much configuration good detection takes.
+
+02:07.018 --> 02:12.966
+Guardrails AI validates model output with schemas, validators, and re-ask logic.
+
+02:13.066 --> 02:16.674
+Read how a failing validator triggers a correction.
+
+02:16.774 --> 02:22.926
+And NVIDIA NeMo Guardrails expresses input, output, and dialog policies as configuration,
+
+02:23.026 --> 02:27.189
+which shows one way to structure topic boundaries and jailbreak defenses.
+
+02:27.289 --> 02:34.603
+In the exercises, the goal is a masking proxy with NER and regex detectors, deterministic token swaps,
+
+02:34.703 --> 02:36.814
+and a separately protected mapping store.
+
+02:36.914 --> 02:43.633
+Show that the model receives only masked text, while a downstream step can re-identify under policy.
+
+02:43.733 --> 02:51.503
+Then write an adversarial suite of ten extraction attempts: direct asks, encoding tricks, role-play, and multi-turn.
+
+02:51.603 --> 02:56.807
+Each failure leads to an investigated fix and a regression test, not just a new prompt rule.
+
+02:56.907 --> 03:03.483
+Finally, design the audit record for one unmasking event, with who, why, policy version, token reference,
+
+03:03.583 --> 03:07.587
+and correlation ID, and no raw values.
+
+03:07.687 --> 03:10.705
+Then test whether the log can be edited after the fact.
+
+03:10.805 --> 03:15.804
+That completes the introductory six-topic forward deployed engineer sequence on this site.
+
+03:15.904 --> 03:18.160
+It is a starting point, not mastery.

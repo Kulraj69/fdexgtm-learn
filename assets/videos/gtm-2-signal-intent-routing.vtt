@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00.000 --> 00:03.040
+Signals are evidence, not mind reading.
+
+00:03.140 --> 00:07.000
+A repeat visitor to the pricing page may justify attention.
+
+00:07.100 --> 00:09.920
+It proves neither budget nor consent.
+
+00:10.020 --> 00:19.540
+The engineering task is to rank signals by their link to a real buying job, attach expiry and confidence, and route them to an owner under a written contract.
+
+00:19.640 --> 00:30.260
+As an illustration, under one chosen policy, an explicit evaluation request might rank above a signed-in team crossing a threshold, which might rank above an anonymous page view.
+
+00:30.360 --> 00:33.511
+Your policy decides, and you can test it.
+
+00:33.611 --> 00:36.760
+Vendor intent scores are inputs with false-positive rates.
+
+00:36.860 --> 00:45.200
+The routing contract names the entity, trigger, expiry, confidence, owner, and allowed action, before the first alert ships.
+
+00:45.300 --> 00:48.040
+Signal systems are commonly built around webhooks.
+
+00:48.140 --> 00:55.928
+If yours is, verify vendor signatures against the raw body, enforce replay windows, and persist before acknowledging.
+
+00:56.028 --> 01:00.160
+Assume at-least-once delivery, so deduplicate by source event ID.
+
+01:00.260 --> 01:05.500
+Use event time for business windows, and never let a future-dated event activate a signal.
+
+01:05.600 --> 01:10.200
+Our working example is Rudder Server, an open-source project for routing events.
+
+01:10.300 --> 01:15.820
+Look at how it validates, transforms, and delivers event streams.
+
+01:15.920 --> 01:19.040
+Detecting interest is separate from permission to contact.
+
+01:19.140 --> 01:20.660
+A review queue proposes;
+
+01:20.760 --> 01:22.120
+it never messages.
+
+01:22.220 --> 01:25.780
+Opt-outs and recent alerts should suppress new routing.
+
+01:25.880 --> 01:31.320
+An existing conversation should route to its current owner rather than start a new, competing alert.
+
+01:31.420 --> 01:36.360
+An alert that fires on every page refresh trains the team to ignore every alert.
+
+01:36.460 --> 01:48.580
+In the exercises, the goal is to write a routing contract for one signal, build a webhook receiver that verifies, stores, dedupes, and enqueues one review item, and simulate a stale intent API.
+
+01:48.680 --> 01:53.050
+The aim is that a failed lookup is marked unknown, not treated as no interest.
+
+01:53.150 --> 01:54.350
+Next:
+
+01:54.450 --> 01:56.240
+personalized outreach built on these signals.

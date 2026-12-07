@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Air-Gapped and VPC Inference Deployments - Forward Deployed Engineering course - Next Wave Learning</title>
+<meta name="description" content="Serious customers run your software inside their perimeter. Deploying there is infrastructure engineering: reproducible, offline-capable and network-strict.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/fde-2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Lesson 2: Air-Gapped and VPC Inference Deployments - Forward Deployed Engineering course - Next Wave Learning">
+<meta property="og:description" content="Serious customers run your software inside their perimeter. Deploying there is infrastructure engineering: reproducible, offline-capable and network-strict.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/fde-2.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 2: Air-Gapped and VPC Inference Deployments - Forward Deployed Engineering course - Next Wave Learning">
+<meta name="twitter:description" content="Serious customers run your software inside their perimeter. Deploying there is infrastructure engineering: reproducible, offline-capable and network-strict.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"}};</script>
+<script>window.LASTLESSON = {"track":"fde","id":"fde-2","stage":2,"title":"Air-Gapped and VPC Inference Deployments"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink is-active" href="/fde/" aria-current="page">FDE course</a>
+  <a class="navlink" href="/gtm/">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink" href="/research/">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/fde/">Forward Deployed Engineering course</a> &rsaquo; Lesson 2</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-fde">Forward Deployed Engineering</span>
+    <button class="mark-done" data-topic="fde-2">Mark lesson complete</button>
+    <h1>Lesson 2: Air-Gapped and VPC Inference Deployments</h1>
+    <p class="lede">Serious customers run your software inside their perimeter. Deploying there is infrastructure engineering: reproducible, offline-capable and network-strict.</p>
+    
+    <div class="course-stats">4 min read &middot; 3 exercises &middot; Video lesson with captions</div>
+  </div>
+  
+  <div class="video-slot">
+      <video controls preload="none" poster="/assets/videos/fde-2-air-gapped-vpc-inference.png" width="1280" height="720">
+        <source src="/assets/videos/fde-2-air-gapped-vpc-inference.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/videos/fde-2-air-gapped-vpc-inference.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+  <section class="block">
+    <h2>Why this stage exists</h2>
+    <p>Banks, hospitals, governments and many enterprises will not send data to your SaaS. The deal requires shipping your stack into their VPC - or into a fully air-gapped site with no internet at all. 'Works on my cloud' is worth nothing there.</p>
+    <p>Air-gapped changes everything you take for granted: container images come from a registry you mirror in, models ship as artifacts on media, license checks and telemetry must be designed to work offline, and every outbound connection is reviewed. Egress filtering is the default, not the exception.</p>
+  </section>
+  <section class="block">
+    <h2>Workflow</h2>
+    <div class="diagram"><svg viewBox="0 0 720 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The deployment path when the customer owns the network. Nothing crosses the perimeter without an explicit allow rule."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Build artifacts</text><text x="64" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">in CI</text><line x1="133" y1="42" x2="291" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Mirror images to</text><text x="360" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">private registry</text><line x1="429" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Terraform</text><text x="656" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">provisions VPC</text><rect x="0" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Helm installs the</text><text x="64" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">stack</text><line x1="133" y1="138" x2="291" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Egress deny by</text><text x="360" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">default</text><line x1="429" y1="138" x2="587" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">GPU nodes run</text><text x="656" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">inference</text><path d="M 656 74 L 656 89 L 64 89 L 64 104" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/></svg><div class="cap">The deployment path when the customer owns the network. Nothing crosses the perimeter without an explicit allow rule.</div></div>
+  </section>
+  <section class="block">
+    <h2>Core concepts</h2>
+    <ul class="concepts">
+      <li>Infrastructure as code: Terraform for the VPC/network/compute skeleton; everything reproducible from a plan a customer can review.</li>
+      <li>Helm charts: parameterize your whole stack so one values file describes a customer installation.</li>
+      <li>Air-gapped container registries: mirror and sign images; tools like zot run a lightweight OCI registry inside the perimeter.</li>
+      <li>Strict egress filtering: default-deny outbound rules; enumerate exactly which endpoints your product needs and why.</li>
+      <li>On-prem GPU provisioning: device plugins expose GPUs to Kubernetes; memory, drivers and model placement become your problem.</li>
+      <li>Zero-trust networking: identity-based service-to-service rules (mTLS, network policies), not 'trusted because internal'.</li>
+      <li>Offline lifecycle: upgrades, logs and support bundles must work without phoning home.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Worked example</h2>
+    <div class="worked">
+      <div class="worked-kicker">Worked example</div>
+      <h3>The first offline install, honestly</h3>
+      <p>You package the demo stack - an API and a worker - as one Helm chart with a single values.yaml: image names, tags pinned by digest, resource requests, and a toggle for every external dependency. Installing into a fresh k3s cluster takes one command. Then you watch what it secretly wants: image pulls to a public registry, DNS lookups, NTP, and a telemetry endpoint someone forgot in a config default.</p>
+      <p>Next you simulate the customer perimeter: a default-deny egress NetworkPolicy plus an allowlist containing only DNS and the internal registry. The first run fails loudly - ImagePullBackOff. So you mirror every image into a local zot registry with skopeo, point k3s at it via registries.yaml, and try again. The second failure is quieter: a web asset pulling fonts from a CDN. That goes on the list you hand the security team.</p>
+      <p>The deliverable is not the chart. It is the endpoint inventory and the install runbook that a customer's platform team can execute without you on the call.</p>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>GitHub repos to study</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/hashicorp/terraform" rel="noopener">hashicorp/terraform</a></div>
+      <div class="repo-why">Read a provider's resource lifecycle (create/read/update/delete) to understand what 'reproducible infrastructure' actually enforces. Your deliverable to a customer is a reviewed plan, not a console session.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/helm/helm" rel="noopener">helm/helm</a></div>
+      <div class="repo-why">Study chart structure, values merging and hooks. A customer-installable product is a chart with documented values, not a pile of manifests.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/project-zot/zot" rel="noopener">project-zot/zot</a></div>
+      <div class="repo-why">A minimal OCI-native registry you can run inside an air gap. Practice mirroring images into it and pulling with no upstream connectivity.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/NVIDIA/k8s-device-plugin" rel="noopener">NVIDIA/k8s-device-plugin</a></div>
+      <div class="repo-why">How GPUs become schedulable Kubernetes resources. Read how devices are advertised and allocated; this is the layer between 'we have GPUs' and 'the inference pod can use one'.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="fde-2"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="fde-2:0"> Done</label></div>
+      <div>Package a small two-service app as a Helm chart with one values.yaml. Install it into a local k3s cluster from scratch and document every external endpoint it tries to reach.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Keep the chart boring: two Deployments, two Services, everything else in values.yaml. Discover external endpoints empirically, not by reading code - run the install, then inspect pod events, container logs and (if your cluster allows) a network policy in audit mode. Expect at least: image registry, DNS, NTP, and one surprise like telemetry or a license check.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="fde-2:1"> Done</label></div>
+      <div>Simulate the air gap: block all egress from a test namespace except an allowlist you wrote. Fix the app until it runs clean. That list is what you hand to a customer's security team.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>A default-deny NetworkPolicy on the namespace plus an egress allowlist for DNS and your registry is the whole simulation. Typical clean-up: mirror images first (pulls fail otherwise), replace CDN-loaded assets with vendored copies, and make NTP/CA trust explicit in the runbook. The allowlist you end with is a deliverable, not a debug artifact.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="fde-2:2"> Done</label></div>
+      <div>Mirror the app's images into a local zot registry, disconnect from the internet, and reinstall. Record exactly what broke on the first attempt.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Mirror with skopeo or crane into zot, preserving digests, and configure k3s registries.yaml to redirect the public registry host. First-attempt failures are almost always: a missed transitive image (coredns, metrics-server), an arm64/amd64 mismatch, or imagePullSecrets not attached to the service account. Record each one - that log is the rehearsal for the customer environment.</p></details>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>Further reading</h2>
+    <ul class="res-list">
+      
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/fde-1.html">&larr; Lesson 1: Enterprise Identity and Agent RBAC</a>
+    <a href="/topics/fde-3.html">Lesson 3: Legacy Data Extraction and ETL &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="fde"></span></div>
+    <div class="curric-sub" data-course-progress="fde"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">Foundations</div>
+    <a class="curric-item" data-node="fde-1" href="/topics/fde-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 1 &middot; 4 min</span><span class="ci-title">Enterprise Identity and Agent RBAC</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item is-current" data-node="fde-2" href="/topics/fde-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 2 &middot; 4 min</span><span class="ci-title">Air-Gapped and VPC Inference Deployments</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Customer data</div>
+    <a class="curric-item" data-node="fde-3" href="/topics/fde-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 3 &middot; 4 min</span><span class="ci-title">Legacy Data Extraction and ETL</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="fde-4" href="/topics/fde-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 4 &middot; 3 min</span><span class="ci-title">Permission-Filtered RAG and GraphRAG</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Integration and safety</div>
+    <a class="curric-item" data-node="fde-5" href="/topics/fde-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 5 &middot; 4 min</span><span class="ci-title">MCP and Legacy System Integration</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="fde-6" href="/topics/fde-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 6 &middot; 4 min</span><span class="ci-title">PII Redaction and Guardrails</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

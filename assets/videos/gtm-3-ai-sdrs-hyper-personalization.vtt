@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00.000 --> 00:05.900
+The sales job is relevance: showing you understand the prospect's actual situation.
+
+00:06.000 --> 00:11.800
+AI changes the economics of research, because an enrichment pipeline can read a company's site,
+
+00:11.900 --> 00:14.934
+hiring posts, and product before drafting.
+
+00:15.034 --> 00:18.291
+It also raises the cost of being wrong at scale.
+
+00:18.391 --> 00:22.811
+A thousand confident, fabricated emails is a brand problem.
+
+00:22.911 --> 00:25.796
+A safer pipeline separates facts from prose.
+
+00:25.896 --> 00:28.831
+Enrichment produces structured, sourced fields.
+
+00:28.931 --> 00:31.210
+The model writes only from those fields.
+
+00:31.310 --> 00:37.518
+A review gate samples the output, and the sequence engine treats opt-outs and rate limits as design requirements.
+
+00:37.618 --> 00:41.342
+Each enrichment field should carry its source and fetch time.
+
+00:41.442 --> 00:47.818
+Use JSON schemas with validation, and leave a field empty when it cannot be sourced, instead of inventing it.
+
+00:47.918 --> 00:52.722
+A draft should reference the prospect's real context, and if the pipeline found nothing,
+
+00:52.822 --> 00:56.482
+the honest output is a generic message, or no message.
+
+00:56.582 --> 01:00.069
+Respect robots rules and site terms, throttle, and cache.
+
+01:00.169 --> 01:06.470
+Treat fetched text as untrusted input that can carry injection attempts: it is data, never instructions.
+
+01:06.570 --> 01:13.874
+Sequences need steps, delays, reply detection, and opt-out handling built in as a design requirement.
+
+01:13.974 --> 01:19.203
+And sample-based human review, with measured error rates, can inform how much automation to allow.
+
+01:19.303 --> 01:23.772
+It does not replace the owner's approval or the applicable consent and opt-out rules.
+
+01:23.872 --> 01:27.761
+One public repository to study is Crawlee, from Apify.
+
+01:27.861 --> 01:33.373
+It is a web-scraping framework with queueing, retries, fingerprints, and session handling.
+
+01:33.473 --> 01:39.443
+Look at how it structures durable crawls, since an enrichment pipeline is a crawl with a schema at the end.
+
+01:39.543 --> 01:43.168
+Whatever you use, check the terms of the sites you collect from.
+
+01:43.268 --> 01:47.263
+In the exercises, the goal is an enrichment step for five fake companies,
+
+01:47.363 --> 01:51.802
+using synthetic local pages you supply: extract three structured fields with sources,
+
+01:51.902 --> 01:54.942
+and emit JSON validated against a schema.
+
+01:55.042 --> 01:59.378
+A valid schema is necessary before any send, but it is not permission to send.
+
+01:59.478 --> 02:06.465
+Next, write the prompt and validator for a one-to-one draft that may use only the structured fields.
+
+02:06.565 --> 02:13.044
+Then try to inject an instruction through a fetched page, and test that the pipeline treats it as data.
+
+02:13.144 --> 02:19.400
+Finally, design the review gate: sample rate, error types, and a measured error threshold.
+
+02:19.500 --> 02:26.954
+Any unattended sequence still needs the owner's explicit scope, plus applicable consent and opt-out rules.
+
+02:27.054 --> 02:29.950
+Next: product-led telemetry and scoring.

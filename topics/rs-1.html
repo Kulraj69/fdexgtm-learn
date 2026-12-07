@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 1: A theory of why RL-trained reasoners win at pass@1 and lose at pass@k - Research, Animated - Next Wave Learning</title>
+<meta name="description" content="Reinforcement learning with verifiable rewards (RLVR) makes a model solve more problems on the first try. Given many tries, the original base model can catch up and overtake it. This paper argues that is a price, not a bug, and works out the exchange rate.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/rs-1.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Paper 1: A theory of why RL-trained reasoners win at pass@1 and lose at pass@k - Research, Animated - Next Wave Learning">
+<meta property="og:description" content="Reinforcement learning with verifiable rewards (RLVR) makes a model solve more problems on the first try. Given many tries, the original base model can catch up and overtake it. This paper argues that is a price, not a bug, and works out the exchange rate.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/rs-1.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paper 1: A theory of why RL-trained reasoners win at pass@1 and lose at pass@k - Research, Animated - Next Wave Learning">
+<meta name="twitter:description" content="Reinforcement learning with verifiable rewards (RLVR) makes a model solve more problems on the first try. Given many tries, the original base model can catch up and overtake it. This paper argues that is a price, not a bug, and works out the exchange rate.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"}};</script>
+<script>window.LASTLESSON = {"track":"research","id":"rs-1","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink" href="/fde/">FDE course</a>
+  <a class="navlink" href="/gtm/">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink is-active" href="/research/" aria-current="page">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/research/">Research, Animated</a> &rsaquo; Paper 1</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-research">Research, Animated</span>
+    <button class="mark-done" data-topic="rs-1">Mark lesson complete</button>
+    <h1>Paper 1: A theory of why RL-trained reasoners win at pass@1 and lose at pass@k</h1>
+    <p class="lede">Reinforcement learning with verifiable rewards (RLVR) makes a model solve more problems on the first try. Given many tries, the original base model can catch up and overtake it. This paper argues that is a price, not a bug, and works out the exchange rate.</p>
+    <div class="note"><strong>Status:</strong> arXiv preprint. Checked against the full text on arxiv.org on Nov 27, 2026. Not peer-reviewed as far as the page shows. It is a theory paper: it does not train or run a model, and it checks one prediction against already-published pass@k curves that the paper itself calls indicative. Paper: <a href="https://arxiv.org/abs/2610.39295" rel="noopener">arXiv 2610.39295</a></div>
+    <div class="course-stats">4 min read &middot; 3 exercises &middot; Video lesson with captions</div>
+  </div>
+  
+  <div class="video-slot">
+      <video controls preload="none" poster="/assets/videos/rs-1-rlvr-no-free-lunch.png" width="1280" height="720">
+        <source src="/assets/videos/rs-1-rlvr-no-free-lunch.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/videos/rs-1-rlvr-no-free-lunch.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+  <section class="block">
+    <h2>The idea in plain words</h2>
+    <p>Teams train reasoning models with RLVR and watch pass@1 climb. The question is what was traded for it. The paper models RLVR as an exponential tilt of the base model over solution strategies that are shared across prompts, then asks what that tilt must cost.</p>
+    <p>It uses two assumptions. Exclusive specialization (each strategy is the only route to some prompts) is enough for the first result: every update that raises pass@1 lowers success on at least one prompt. A second assumption, fine coverage (there is a hard tail of prompts the tilt starves), is what forces the pass@k crossover. Without it the paper says no crossover need occur. Read it as a precise claim about a model of RLVR, not a law about every training run.</p>
+  </section>
+  <section class="block">
+    <h2>How it works</h2>
+    <div class="diagram"><svg viewBox="0 0 720 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The paper's story in five steps: probability is conserved, so boosting some strategies spends probability that other prompts needed."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Base model with</text><text x="64" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">many strategies</text><line x1="133" y1="42" x2="291" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="30" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Reward boosts</text><text x="360" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">strategies that</text><text x="360" y="62" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">win often</text><line x1="429" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="30" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Probability</text><text x="656" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">shifts toward</text><text x="656" y="62" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">them (the tilt)</text><rect x="0" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="142" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">pass@1 rises</text><line x1="133" y1="138" x2="587" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="126" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Hard prompts lose</text><text x="656" y="142" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">coverage: pass@k</text><text x="656" y="158" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">crossover</text><path d="M 656 74 L 656 89 L 64 89 L 64 104" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/></svg><div class="cap">The paper's story in five steps: probability is conserved, so boosting some strategies spends probability that other prompts needed.</div></div>
+  </section>
+  <section class="block">
+    <h2>Key terms</h2>
+    <ul class="concepts">
+      <li>pass@1 vs pass@k: success on one sample versus success within k samples. A model can rise on one and fall on the other.</li>
+      <li>RLVR: reinforcement learning where a checker (unit tests, a math verifier) gives the reward, not a learned judge.</li>
+      <li>Exponential tilt: reweighting the base model's strategy probabilities by exp(reward), which is the population-limit picture the paper uses.</li>
+      <li>Exclusive specialization: each strategy is the only route to some prompts. The theorem's 'price' needs this kind of structure.</li>
+      <li>Frontier, not a fix: the abstract says a constrained update traces the exact pass@1 versus pass@k frontier, and removing the crossover entirely costs the whole pass@1 gain.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Explain it like a story</h2>
+    <div class="worked">
+      <div class="worked-kicker">Fun version (an analogy)</div>
+      <h3>The restaurant that only improved its best dish</h3>
+      <p>Analogy, not from the paper: a restaurant has three chefs. One cooks the dishes most customers order, one cooks a few niche dishes, one cooks a single rare dish. Management pays bonuses by how many orders each chef fills. Over time, kitchen time shifts to the busy chef. Average satisfaction on a typical night goes up. A customer who orders the rare dish, night after night, now gets it less often.</p>
+      <p>That is the shape of the claim: probability is a fixed budget, boosting what usually wins takes from what rarely wins, and 'try many times' is the situation where the rare cases matter. The paper makes that tradeoff exact under its assumptions.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>What the paper does not show</h2>
+    <ul class="concepts">
+      <li>It is a theory result. The paper proves statements inside a model of RLVR with two stated assumptions. Whether a real training run meets them is something you would have to test.</li>
+      <li>The paper says it does not train or run a model. Its evidence from practice is a diagnostic applied to already-published pass@k curves, which it calls indicative because the curves are coarse and five budgets cannot locate a crossing precisely.</li>
+      <li>Per-prompt loss follows from the first assumption alone. The aggregate pass@k crossover is conditional on the second. One author, preprint, no peer-review status visible on the page.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Code from the authors</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/yliusci/no-free-lunch-rlvr" rel="noopener">yliusci/no-free-lunch-rlvr</a></div>
+      <div class="repo-why">The code and verification package the paper links. Look at how the diagnostic reads a per-prompt evaluation log, then compare with the toy you build in the exercise.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="rs-1"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="rs-1:0"> Done</label></div>
+      <div>Build the toy. Six prompts A to F. Strategy X solves only A, B, C. Strategy Y solves only D, E. Strategy Z solves only F. Base policy weights: X 0.3, Y 0.3, Z 0.4. Per sample the model picks one strategy, so a prompt's success chance equals the weight of the strategy that solves it. Compute pass@1 (average over prompts) and pass@k for k = 1, 4, 16, 64.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Base pass@1 should be (3 x 0.3 + 2 x 0.3 + 1 x 0.4) / 6 = 0.3167. Check this by hand before running code. pass@k for a prompt with success p is 1 - (1 - p)^k.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="rs-1:1"> Done</label></div>
+      <div>Apply a tilt: new weight proportional to old weight times exp(beta times reward), where a strategy's reward is the fraction of the six prompts it solves. Try beta = 0, 1, 2, 4. Plot pass@1 and pass@64 against beta for the tilted model and the base model.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Expect pass@1 to rise with beta because X covers three prompts. Prompt F, solved only by Z, loses weight every time you tilt, which is the per-prompt price in miniature.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="rs-1:2"> Done</label></div>
+      <div>Check whether, in this toy, the tilted model's pass@k falls below the base model's at some k, and for which beta. Then add a seventh prompt solved by a strategy W with base weight 0.5 (rescale the others) that also solves every prompt, and report what happens to the price.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Whether you see a crossover depends on the numbers, so report what you find rather than what you expect; with enough tilt the starved prompt F can pull the average pass@k at large k below the base. In the paper the crossover also needs a hard tail of prompts (fine coverage). For the dominating-strategy variant the paper says a free lunch can return, so check whether the price disappears in your toy. This is a toy, not evidence about real models.</p></details>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>Read the paper</h2>
+    <ul class="res-list">
+      <li><a href="https://arxiv.org/abs/2610.39295" rel="noopener">arXiv abstract: There Is No Free Lunch in RLVR</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <span></span>
+    <a href="/topics/rs-2.html">Paper 2: Diffusion language models that think twice before committing &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="research"></span></div>
+    <div class="curric-sub" data-course-progress="research"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">Training and decoding</div>
+    <a class="curric-item is-current" data-node="rs-1" href="/topics/rs-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 1 &middot; 4 min</span><span class="ci-title">A theory of why RL-trained reasoners win at pass@1 and lose at pass@k</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-2" href="/topics/rs-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 2 &middot; 3 min</span><span class="ci-title">Diffusion language models that think twice before committing</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-3" href="/topics/rs-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 3 &middot; 3 min</span><span class="ci-title">Running big mixture-of-experts models on a workstation</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Interpretability, evaluation and memory</div>
+    <a class="curric-item" data-node="rs-4" href="/topics/rs-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 4 &middot; 3 min</span><span class="ci-title">Sparse autoencoders that stop doing two jobs at once</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-5" href="/topics/rs-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 5 &middot; 3 min</span><span class="ci-title">When a benchmark score is really a memory test</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-6" href="/topics/rs-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 6 &middot; 3 min</span><span class="ci-title">Choosing which 2 percent of a long document to remember</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Agents, robots and video</div>
+    <a class="curric-item" data-node="rs-7" href="/topics/rs-7.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 7 &middot; 3 min</span><span class="ci-title">Many small AI teams versus one giant team or many loners</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-8" href="/topics/rs-8.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 8 &middot; 2 min</span><span class="ci-title">Giving chat agents two kinds of memory</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-9" href="/topics/rs-9.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 9 &middot; 2 min</span><span class="ci-title">One robot brain for many robot bodies</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="rs-10" href="/topics/rs-10.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Paper 10 &middot; 2 min</span><span class="ci-title">Steerable video generation, streamed frame by frame</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

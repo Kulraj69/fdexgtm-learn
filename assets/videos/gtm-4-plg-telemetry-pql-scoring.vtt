@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00.000 --> 00:02.800
+A Product Qualified Lead is not a signup count.
+
+00:03.380 --> 00:07.860
+It is an account whose usage suggests it found value
+and qualifies for sales attention.
+
+00:08.780 --> 00:11.180
+Defining that moment and measuring it honestly
+
+00:11.180 --> 00:15.160
+is a data-engineering problem before it is a sales process.
+
+00:15.160 --> 00:20.000
+Activation is a defined value milestone, validated against retention.
+
+00:20.000 --> 00:24.500
+We use PostHog, the open-source product analytics project,
+as the working example.
+
+00:24.500 --> 00:28.500
+Feature adoption curves show which features correlate
+with accounts that survive;
+
+00:28.500 --> 00:33.500
+vanity activity like logins alone is not sufficient evidence of value.
+
+00:33.900 --> 00:40.700
+A transparent score combines weighted recent value events, account fit,
+and seat spread, with the formula published internally.
+
+00:41.400 --> 00:44.040
+An opaque score that routes sales attention is hard to audit.
+
+00:44.600 --> 00:48.080
+A documented score can be argued with, backtested, and improved.
+
+00:48.840 --> 00:50.240
+Scores must be calibrated:
+
+00:50.680 --> 00:53.220
+validate on later data the score never saw.
+
+00:53.820 --> 00:57.860
+A held-out window reduces leakage,
+though no split removes every source of inflation.
+
+00:58.600 --> 01:00.920
+Thresholds come from backtests, not vibes.
+
+01:01.660 --> 01:06.660
+An alert says which account, what they did, when,
+and why it matters, never a bare number.
+
+01:07.420 --> 01:10.940
+Clean event collection, through a pipeline like Jitsu,
+makes this trustworthy.
+
+01:11.960 --> 01:16.060
+In the exercise, you get a synthetic event stream
+and propose an activation definition,
+
+01:16.540 --> 01:20.140
+for example: created a project and invited a member within seven days.
+
+01:20.880 --> 01:27.320
+The goal is to compute which accounts activated, score them, then evaluate
+on a held-out later window and write down the difference.
+
+01:27.320 --> 01:30.620
+Next: usage-based pricing and monetization.

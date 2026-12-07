@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00.000 --> 00:05.160
+A prompt that lives in a string, edited by feel, is a liability.
+
+00:05.260 --> 00:13.260
+Treat prompts as versioned artifacts, with owners, changelogs, and tests that fail when quality drops.
+
+00:13.360 --> 00:15.620
+Here is how teams usually learn this.
+
+00:15.720 --> 00:21.347
+Someone improves the prompt for one case, ships it, and can quietly break others.
+
+00:21.447 --> 00:26.387
+A prompt change is a behavior change to a system you cannot step through in a debugger.
+
+00:26.487 --> 00:33.192
+The protection is evaluation before release: a fixed set of cases that every revision is run against.
+
+00:33.292 --> 00:36.524
+The second discipline is separation of concerns.
+
+00:36.624 --> 00:40.834
+Instructions, context, and examples age at different rates.
+
+00:40.934 --> 00:45.782
+Keep them apart, so each can be tested, compared, and handed to a teammate.
+
+00:45.882 --> 00:48.155
+Put prompts in source control next to the code,
+
+00:48.255 --> 00:52.526
+so a prompt change shows up as a reviewable difference in a pull request.
+
+00:52.626 --> 00:53.786
+Here is the loop.
+
+00:53.886 --> 00:54.806
+Edit the prompt.
+
+00:54.906 --> 00:56.286
+Run the eval suite.
+
+00:56.386 --> 00:57.586
+Compare scores.
+
+00:57.686 --> 00:58.906
+Review the difference.
+
+00:59.006 --> 01:00.946
+Version it and ship it.
+
+01:01.046 --> 01:08.679
+Write eval cases as expected properties, such as cites a source, stays short, or returns a valid schema,
+
+01:08.779 --> 01:10.664
+rather than exact strings.
+
+01:10.764 --> 01:17.010
+Rerun the whole suite on a model upgrade too, since a new model can change behavior as much as a prompt edit.
+
+01:17.110 --> 01:20.144
+Here is a hypothetical worked example with made-up numbers.
+
+01:20.244 --> 01:25.610
+A support bot for a fictional invoicing tool has a six-case suite: a covered question,
+
+01:25.710 --> 01:33.552
+an uncovered question, a refund request, an injection attempt inside a ticket, a question in Hindi, and an angry user.
+
+01:33.652 --> 01:36.990
+Version one passes the covered case and fails three others.
+
+01:37.090 --> 01:42.555
+It guesses, promises a refund it cannot give, and follows the injected instruction.
+
+01:42.655 --> 01:47.630
+Version two adds rules: answer only from the docs and say when they do not cover it,
+
+01:47.730 --> 01:51.627
+never commit to actions, and treat ticket text as data.
+
+01:51.727 --> 01:57.549
+Five cases pass, and the Hindi answer gets slightly less fluent, a tradeoff the team writes down.
+
+01:57.649 --> 02:03.166
+What ships is the prompt, the suite, and the table comparing versions across every case.
+
+02:03.266 --> 02:10.095
+Treat any text from users or fetched pages as data, delimit it, and test that embedded instructions are ignored.
+
+02:10.195 --> 02:20.015
+For the exercises, write eight cases for a summarization prompt: two normal, two long, two adversarial, two with missing data.
+
+02:20.115 --> 02:26.321
+Then improve the prompt for the worst case, rerun everything, and record what else moved.
+
+02:26.421 --> 02:32.910
+Finish with a short changelog entry covering what changed, what it fixes, and which tradeoffs you accepted.

@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.380
+Imagine a racing game where the pictures are made by an AI, live, as you steer.
+
+00:00:05.480 --> 00:00:08.594
+That is the kind of thing this preprint is aiming at.
+
+00:00:08.694 --> 00:00:09.787
+The idea: separate two jobs.
+
+00:00:09.887 --> 00:00:16.349
+First, keep track of what is happening with simple shapes, like boxes and layouts.
+
+00:00:16.449 --> 00:00:17.190
+Second, paint realistic video on top of that.
+
+00:00:17.290 --> 00:00:19.911
+The hard part is staying steady.
+
+00:00:20.011 --> 00:00:25.604
+Each frame the model makes is built on its own earlier frames, so small
+
+00:00:25.604 --> 00:00:29.150
+mistakes pile up, like in the telephone game.
+
+00:00:29.250 --> 00:00:31.556
+Their fix is called Progressive Forcing.
+
+00:00:31.656 --> 00:00:33.942
+First practice with real history.
+
+00:00:34.042 --> 00:00:38.336
+Then practice on the model's own generated history, so it learns to recover
+
+00:00:38.336 --> 00:00:39.424
+from its own slips.
+
+00:00:39.524 --> 00:00:43.705
+The authors report better results than recent streaming methods in blinded
+
+00:00:43.705 --> 00:00:47.715
+comparisons judged by an AI model, across a hundred and forty rollouts,
+
+00:00:47.715 --> 00:00:49.749
+and steady-looking racing sequences.
+
+00:00:49.849 --> 00:00:53.436
+The abstract cites thirty minutes, though the longest sequences I could
+
+00:00:53.436 --> 00:00:55.710
+check in the paper's figures were about five.
+
+00:00:55.810 --> 00:01:01.087
+So this is one scenario, judged by an AI, and the word infinite in the title
+
+00:01:01.087 --> 00:01:03.518
+is ambition, not a measured result.
+
+00:01:03.618 --> 00:01:08.100
+In the exercise, you simulate drift and watch a correction term keep it bounded.

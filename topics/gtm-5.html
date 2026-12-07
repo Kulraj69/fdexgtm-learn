@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Usage-Based Pricing and Monetization - GTM Engineering course - Next Wave Learning</title>
+<meta name="description" content="Charge for the value unit the customer feels: calls made, documents processed, minutes used. Metering that unit correctly is a ledger problem.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/gtm-5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Lesson 5: Usage-Based Pricing and Monetization - GTM Engineering course - Next Wave Learning">
+<meta property="og:description" content="Charge for the value unit the customer feels: calls made, documents processed, minutes used. Metering that unit correctly is a ledger problem.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/gtm-5.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 5: Usage-Based Pricing and Monetization - GTM Engineering course - Next Wave Learning">
+<meta name="twitter:description" content="Charge for the value unit the customer feels: calls made, documents processed, minutes used. Metering that unit correctly is a ledger problem.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"}};</script>
+<script>window.LASTLESSON = {"track":"gtm","id":"gtm-5","stage":5,"title":"Usage-Based Pricing and Monetization"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink" href="/fde/">FDE course</a>
+  <a class="navlink is-active" href="/gtm/" aria-current="page">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink" href="/research/">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/gtm/">GTM Engineering course</a> &rsaquo; Lesson 5</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-gtm">GTM Engineering</span>
+    <button class="mark-done" data-topic="gtm-5">Mark lesson complete</button>
+    <h1>Lesson 5: Usage-Based Pricing and Monetization</h1>
+    <p class="lede">Charge for the value unit the customer feels: calls made, documents processed, minutes used. Metering that unit correctly is a ledger problem.</p>
+    
+    <div class="course-stats">3 min read &middot; 3 exercises &middot; Video lesson with captions</div>
+  </div>
+  
+  <div class="video-slot">
+      <video controls preload="none" poster="/assets/videos/gtm-5-usage-based-pricing-monetization.png" width="1280" height="720">
+        <source src="/assets/videos/gtm-5-usage-based-pricing-monetization.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/videos/gtm-5-usage-based-pricing-monetization.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+  <section class="block">
+    <h2>Why this stage exists</h2>
+    <p>Usage-based pricing aligns revenue with value, but only if the meter is trustworthy. The customer will reconcile your invoice against their own logs; a meter that overcounts once becomes a procurement story.</p>
+    <p>The architecture is an append-only event ledger, not a mutable counter: raw usage events, rated into billable units, aggregated into invoice lines, reconcilable at every step. Credits are grants and deductions on that ledger, with expiry - never a number you UPDATE.</p>
+  </section>
+  <section class="block">
+    <h2>Workflow</h2>
+    <div class="diagram"><svg viewBox="0 0 720 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Every invoice line traces back to raw events. If a customer asks 'why this number', the answer is a query, not a meeting."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Product emits</text><text x="64" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">usage events</text><line x1="133" y1="42" x2="291" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Append-only usage</text><text x="360" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">ledger</text><line x1="429" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Rating: price per</text><text x="656" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">unit</text><rect x="0" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Credits as ledger</text><text x="64" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">entries</text><line x1="133" y1="138" x2="291" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Aggregate to</text><text x="360" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">invoice</text><line x1="429" y1="138" x2="587" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Reconcile to</text><text x="656" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">source events</text><path d="M 656 74 L 656 89 L 64 89 L 64 104" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/></svg><div class="cap">Every invoice line traces back to raw events. If a customer asks 'why this number', the answer is a query, not a meeting.</div></div>
+  </section>
+  <section class="block">
+    <h2>Core concepts</h2>
+    <ul class="concepts">
+      <li>Value metric: the unit that tracks customer value (seats, minutes, documents, outcomes). Choosing it is strategy; metering it is engineering.</li>
+      <li>Event ledger vs invoice: usage events are immutable; invoices are derived reports. Never bill from a counter that can be edited.</li>
+      <li>Rating: turning events into priced units - tiers, minimums, overage - as versioned configuration, so past invoices stay explainable.</li>
+      <li>Credit systems: grants, burns and expiry as ledger entries; balance = sum of entries, always reproducible.</li>
+      <li>Idempotent metering: retried events must not double-count; dedupe on source event ID at ingestion.</li>
+      <li>Outcome-based pricing: charging per resolved ticket or booked meeting - requires a defensible, shared definition of the outcome.</li>
+      <li>Reconciliation: invoice totals match the ledger, the ledger matches raw events, and the difference report is empty.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Worked example</h2>
+    <div class="worked">
+      <div class="worked-kicker">Worked example</div>
+      <h3>The invoice is a query, not a number</h3>
+      <p>A trustworthy usage system is an append-only ledger: raw events in, rated usage derived, credit grants and burns as signed entries. The balance at any date is a SUM over entries up to that date - never an UPDATE. When a customer disputes an invoice, you answer by replaying the ledger, not by defending a counter.</p>
+      <p>Idempotency is where metering systems live or die. The same batch retried three times must produce one set of billable events, so deduplicate atomically at ingestion on an event ID scoped to tenant and source. A globally unique ID alone is not enough - two tenants can legitimately reuse the same source IDs.</p>
+      <p>Reconciliation closes the loop: for a month of synthetic events, generate the invoice and the per-line evidence (which events, which rating rule, which credits) a skeptical customer would demand. Stripe meters this exact problem in production; Lago and OpenMeter show two open-source ledger designs worth reading side by side.</p>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>GitHub repos to study</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/getlago/lago" rel="noopener">getlago/lago</a></div>
+      <div class="repo-why">Open-source metering and usage-based billing. Read its event ingestion, aggregation and invoice models - this is the ledger architecture above, implemented.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/openmeterio/openmeter" rel="noopener">openmeterio/openmeter</a></div>
+      <div class="repo-why">Usage metering infrastructure for AI and API products. Study how it handles high-volume event streams and real-time balances.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/stripe/stripe-node" rel="noopener">stripe/stripe-node</a></div>
+      <div class="repo-why">Stripe's metered billing from the client side. The current API is billing meters and meter events; the older usage-records approach is deprecated - see Stripe's migration guide and the 2025-03-31 changelog, linked below. Read alongside the docs to see how a production billing provider models the same ideas.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="gtm-5"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="gtm-5:0"> Done</label></div>
+      <div>Design the usage ledger schema for an API product: raw events, rated usage, credit grants and burns. Prove balance = SUM(entries) at any point in time.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Design the schema so every money figure traces to ledger rows. Prove the balance is correct at arbitrary timestamps by recomputing from signed entries, not reading a stored total.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="gtm-5:1"> Done</label></div>
+      <div>Simulate a retry storm: the same usage batch arrives three times. Show dedup on event ID keeps the bill stable.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Make the retry storm mechanical: send the identical batch three times through the real ingestion path and assert the bill is unchanged. Deduplication must be atomic - a check-then-insert race will fail under concurrency.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="gtm-5:2"> Done</label></div>
+      <div>Reconcile: given a month of synthetic events and a pricing config, generate the invoice and the per-line evidence a skeptical customer would ask for.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Annotate every invoice line with the event IDs and pricing config version that produced it. Include expiry, refunds and corrections as explicit entries; a raw sum of grants will be wrong.</p></details>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>Further reading</h2>
+    <ul class="res-list">
+      <li><a href="https://docs.stripe.com/billing/subscriptions/usage-based" rel="noopener">Stripe docs: usage-based billing</a></li>
+      <li><a href="https://docs.stripe.com/billing/subscriptions/usage-based-legacy/migration-guide" rel="noopener">Stripe docs: migrate to billing meters (legacy usage-based billing migration guide)</a></li>
+      <li><a href="https://docs.stripe.com/changelog/basil/2025-03-31/deprecate-legacy-usage-based-billing" rel="noopener">Stripe changelog (2025-03-31): removing legacy usage-based billing</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/gtm-4.html">&larr; Lesson 4: PLG Telemetry and PQL Scoring</a>
+    <a href="/topics/gtm-6.html">Lesson 6: Multi-Touch Attribution and RevOps &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="gtm"></span></div>
+    <div class="curric-sub" data-course-progress="gtm"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">Data foundations</div>
+    <a class="curric-item" data-node="gtm-1" href="/topics/gtm-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 1 &middot; 3 min</span><span class="ci-title">Data Infrastructure and Reverse ETL</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-2" href="/topics/gtm-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 2 &middot; 3 min</span><span class="ci-title">Signal and Intent Routing</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Signals and engagement</div>
+    <a class="curric-item" data-node="gtm-3" href="/topics/gtm-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 3 &middot; 3 min</span><span class="ci-title">AI SDRs and Hyper-Personalization</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-4" href="/topics/gtm-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 4 &middot; 3 min</span><span class="ci-title">PLG Telemetry and PQL Scoring</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Monetization and measurement</div>
+    <a class="curric-item is-current" data-node="gtm-5" href="/topics/gtm-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 5 &middot; 3 min</span><span class="ci-title">Usage-Based Pricing and Monetization</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-6" href="/topics/gtm-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 6 &middot; 3 min</span><span class="ci-title">Multi-Touch Attribution and RevOps</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Customer lifecycle</div>
+    <a class="curric-item" data-node="gtm-7" href="/topics/gtm-7.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 7 &middot; 2 min</span><span class="ci-title">AI Sales Enablement and Coaching</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-8" href="/topics/gtm-8.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 8 &middot; 3 min</span><span class="ci-title">Predictive Churn and Net Revenue Retention</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-9" href="/topics/gtm-9.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 9 &middot; 3 min</span><span class="ci-title">Integration-Led Growth and Ecosystem GTM</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-10" href="/topics/gtm-10.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 10 &middot; 3 min</span><span class="ci-title">Automated Quarterly Business Reviews</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Advanced attribution and portfolio</div>
+    <a class="curric-item" data-node="gtm-11" href="/topics/gtm-11.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 11 &middot; 2 min</span><span class="ci-title">Dark Social and Community Attribution</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-12" href="/topics/gtm-12.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 12 &middot; 3 min</span><span class="ci-title">Public Teardowns and the Revenue Portfolio</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

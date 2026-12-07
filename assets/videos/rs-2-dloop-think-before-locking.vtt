@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.979
+Most chatbots write one word at a time.
+
+00:00:03.079 --> 00:00:05.732
+Diffusion language models try something different.
+
+00:00:05.832 --> 00:00:10.414
+They start with a blank, masked sentence and fill in many words at once.
+
+00:00:10.514 --> 00:00:14.007
+The catch is that only some guesses are reliable on each round.
+
+00:00:14.107 --> 00:00:17.024
+So the model locks in the confident ones, and repeats.
+
+00:00:17.124 --> 00:00:19.131
+That can take many rounds.
+
+00:00:19.231 --> 00:00:24.009
+A new preprint called dLoop asks: what if the model thought a little longer
+
+00:00:24.009 --> 00:00:25.728
+before locking anything in?
+
+00:00:25.828 --> 00:00:29.860
+It reuses the middle of the network several times on the same half-filled
+
+00:00:29.860 --> 00:00:33.008
+text, so the open positions can talk to each other first.
+
+00:00:33.108 --> 00:00:35.147
+Picture a team doing a crossword.
+
+00:00:35.247 --> 00:00:39.407
+Instead of rushing in guesses, they discuss the whole grid one more time,
+
+00:00:39.407 --> 00:00:41.059
+and more answers become sure.
+
+00:00:41.159 --> 00:00:44.600
+The authors build on an existing diffusion model called LLaDA.
+
+00:00:44.700 --> 00:00:50.138
+They report top or tied-top accuracy on four benchmarks: GSM8K, MATH, MBPP and HumanEval.
+
+00:00:50.238 --> 00:00:55.268
+Against one compared method they win on both accuracy and a speed measure
+
+00:00:55.268 --> 00:01:00.573
+on all four, but another compared method scores higher on that speed measure.
+
+00:01:00.673 --> 00:01:01.910
+Remember the limits.
+
+00:01:02.010 --> 00:01:06.507
+Four benchmarks, a speed proxy rather than a stopwatch, and a preprint.
+
+00:01:06.607 --> 00:01:10.340
+Try the toy decoder in the exercise to see when extra thinking pays for itself.

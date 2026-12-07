@@ -1,0 +1,81 @@
+WEBVTT
+
+00:00.000 --> 00:01.780
+The CRM says the deal is won.
+
+00:02.320 --> 00:03.860
+Billing shows an unpaid invoice.
+
+00:04.580 --> 00:06.380
+Product telemetry shows no logins.
+
+00:06.400 --> 00:09.420
+All three are true, owned by different systems.
+
+00:10.360 --> 00:15.100
+GTM engineering starts by giving the company a queryable store
+where those histories combine,
+
+00:15.100 --> 00:18.140
+without overwriting one system's truth with another's.
+
+00:18.760 --> 00:22.480
+We use Airbyte, the open-source data movement project,
+as the working example:
+
+00:23.200 --> 00:29.340
+how a connector handles schema discovery, incremental sync state,
+and failure is a pattern most ingestion pipelines share.
+
+00:30.240 --> 00:33.180
+The craft is grain and identity, not vendor selection.
+
+00:33.920 --> 00:36.740
+Decide what one row represents before writing schema.
+
+00:37.420 --> 00:43.920
+A join that is not grain-safe, events fanned out across
+multiple contacts, multiplies rows and inflates every metric.
+
+00:44.520 --> 00:46.520
+Event time and receipt time are different facts.
+
+00:47.200 --> 00:49.860
+Resolve identities with explicit rules and provenance:
+
+00:50.300 --> 00:52.700
+a shared domain does not prove two people are one.
+
+00:53.320 --> 00:55.340
+And each fact has one authoritative source:
+
+00:55.820 --> 00:57.300
+billing owns subscription state,
+
+00:57.300 --> 00:59.000
+product owns feature use.
+
+00:59.900 --> 01:01.800
+dbt is the transformation layer:
+
+01:02.320 --> 01:08.200
+models, dependency graphs, and tests as contracts that turn
+dirty-input assumptions into enforced checks.
+
+01:08.900 --> 01:19.560
+Then reverse ETL syncs modeled results back into the tools people work in,
+with allowlisted field maps, stable destination keys, dry runs, and idempotency keys.
+
+01:19.560 --> 01:21.700
+A sync must never silently rewrite a billing plan.
+
+01:22.700 --> 01:28.380
+In the exercise, you model one organization in SQLite or Postgres:
+accounts, memberships, events.
+
+01:29.080 --> 01:33.940
+The goal is a query that answers weekly active accounts,
+and a defense of its grain against double-counting.
+
+01:34.500 --> 01:36.160
+Next: signal and intent routing.

@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00.000 --> 00:05.780
+Shipping a language model feature means deciding what happens when it misbehaves.
+
+00:05.880 --> 00:12.180
+That means output checks before users see anything, cost budgets that trip before invoices do,
+
+00:12.280 --> 00:16.019
+staged rollouts, and a rollback you can do quickly.
+
+00:16.119 --> 00:19.586
+The gap between a demo and a feature is operational.
+
+00:19.686 --> 00:21.700
+Demos assume good behavior.
+
+00:21.800 --> 00:24.782
+Features assume failure and plan for it.
+
+00:24.882 --> 00:28.492
+Guardrails catch the response that should never reach a user.
+
+00:28.592 --> 00:31.586
+Budget alerts catch the loop running at three in the morning.
+
+00:31.686 --> 00:38.079
+Staged rollouts limit the blast radius of each change to a system you can only measure statistically.
+
+00:38.179 --> 00:39.595
+Here is the loop.
+
+00:39.695 --> 00:41.091
+Roll out in stages.
+
+00:41.191 --> 00:42.356
+Check outputs.
+
+00:42.456 --> 00:43.689
+Alert on budgets.
+
+00:43.789 --> 00:44.951
+Review incidents.
+
+00:45.051 --> 00:47.189
+Improve the evals.
+
+00:47.289 --> 00:54.019
+Output guardrails are checks in code, such as schema validation, content rules, citation requirements,
+
+00:54.119 --> 00:57.172
+and length limits, applied before anything renders.
+
+00:57.273 --> 01:01.404
+Treat user and fetched content as untrusted data at the boundary.
+
+01:01.504 --> 01:07.691
+Set a per-feature daily cap with a defined degraded mode when it trips, such as a smaller model,
+
+01:07.791 --> 01:11.091
+cached answers, or the feature switched off.
+
+01:11.191 --> 01:18.821
+Roll out to internal users, then a percentage, then everyone, with evals and production metrics gating each step.
+
+01:18.921 --> 01:23.842
+Version prompts, models, and configs so a revert is a deploy, not a rebuild.
+
+01:23.942 --> 01:26.608
+Be honest in the interface.
+
+01:26.708 --> 01:30.322
+Label generated content as generated, show sources,
+
+01:30.422 --> 01:34.293
+and make human approval part of the product where the stakes are high.
+
+01:34.393 --> 01:38.520
+Here is a hypothetical worked example with made-up details.
+
+01:38.620 --> 01:41.114
+A team ships a document summary feature.
+
+01:41.214 --> 01:41.414
+Two weeks in,
+
+01:41.514 --> 01:49.277
+a bug in the retry logic starts calling the API in a tight loop at four minutes past three on a Saturday morning.
+
+01:49.377 --> 01:52.540
+The daily cap trips at forty-one minutes past three.
+
+01:52.640 --> 01:57.569
+The circuit breaker switches the feature to cached summaries with a limited availability notice,
+
+01:57.669 --> 02:00.740
+and pages the on-call engineer with the spend record.
+
+02:00.840 --> 02:03.258
+Users see a slightly reduced feature.
+
+02:03.358 --> 02:08.163
+The postmortem adds a malformed-response eval case and a retry limit.
+
+02:08.263 --> 02:12.660
+Without a cap, the same bug might run until someone checks a dashboard.
+
+02:12.760 --> 02:14.680
+The designed failure was small.
+
+02:14.780 --> 02:17.512
+The undesigned one could be large.
+
+02:17.612 --> 02:24.899
+For the exercises, add an output gate with five deliberately bad outputs, each caught with a logged reason.
+
+02:24.999 --> 02:27.786
+Implement the circuit breaker and trigger it in a test.
+
+02:27.886 --> 02:33.670
+Then write the rollback runbook, and actually revert and redeploy once to prove it works.

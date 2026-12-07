@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00.000 --> 00:03.500
+A quarterly business review is a decision conversation.
+
+00:03.600 --> 00:07.580
+The question is whether to renew, expand, or fix something.
+
+00:07.680 --> 00:12.980
+The raw material lives in your systems: usage trends, outcomes achieved, support history,
+
+00:13.080 --> 00:14.780
+and benchmark comparisons.
+
+00:14.880 --> 00:16.153
+Assembling it can be automated.
+
+00:16.253 --> 00:18.874
+Interpreting it should not be.
+
+00:18.974 --> 00:21.073
+That points to a safe architecture.
+
+00:21.173 --> 00:24.293
+Separate the generated facts from the human narrative.
+
+00:24.393 --> 00:29.024
+Data sections are computed from the warehouse, and every figure is traceable to its source.
+
+00:29.124 --> 00:33.985
+The customer success manager edits, annotates, and owns the recommendations.
+
+00:34.085 --> 00:39.033
+A deck that invents one return-on-investment number can poison a renewal.
+
+00:39.133 --> 00:40.834
+The workflow runs like this.
+
+00:40.934 --> 00:42.593
+Pull usage and outcomes.
+
+00:42.694 --> 00:45.373
+Compute return on investment against a baseline.
+
+00:45.474 --> 00:47.213
+Benchmark against a cohort.
+
+00:47.313 --> 00:48.813
+Generate the deck skeleton.
+
+00:48.913 --> 00:50.634
+The manager edits the narrative.
+
+00:50.734 --> 00:53.854
+Then a review happens before anything is sent.
+
+00:53.954 --> 00:57.315
+Here is a small worked example with synthetic numbers.
+
+00:57.415 --> 01:03.425
+Suppose a support-automation product saves twenty hours a week, and the loaded hourly cost is fifty dollars.
+
+01:03.525 --> 01:08.362
+Twenty times fifty is a thousand dollars of estimated time-savings value per week.
+
+01:08.462 --> 01:11.979
+That is gross estimated value, not return on investment.
+
+01:12.079 --> 01:17.520
+Return on investment also needs the product and implementation costs, and explicit assumptions.
+
+01:17.620 --> 01:21.351
+State them out loud: the hourly cost, and the adoption rate.
+
+01:21.451 --> 01:25.462
+If only half the team adopts, the value may be closer to half.
+
+01:25.562 --> 01:30.139
+Which assumption moves the number most is exactly what a finance team will ask.
+
+01:30.239 --> 01:31.597
+Baselines matter.
+
+01:31.697 --> 01:37.557
+A claim of "versus before us" needs the before state captured honestly, ideally at onboarding.
+
+01:37.657 --> 01:39.083
+Benchmarks need care too.
+
+01:39.183 --> 01:45.816
+Teams-like-you comparisons should only be shown with enough accounts, and with no way to identify any single one.
+
+01:45.916 --> 01:48.216
+Keep the generated content as a draft.
+
+01:48.316 --> 01:51.136
+The review step is the product, not a courtesy.
+
+01:51.236 --> 01:57.515
+And build in cadence automation: quarterly triggers, data freshness checks, and stale-data warnings.
+
+01:57.615 --> 01:59.829
+In the exercises, the goals are these.
+
+01:59.929 --> 02:06.395
+First, define the data spec for a support-automation product with six figures: usage, deflection,
+
+02:06.495 --> 02:12.807
+a satisfaction proxy, time saved, trend, and benchmark, each with its source query.
+
+02:12.907 --> 02:17.543
+Second, write a return-on-investment calculation with explicit assumptions,
+
+02:17.643 --> 02:20.184
+including product and implementation costs,
+
+02:20.284 --> 02:23.821
+then stress it and find which assumption moves the number most.
+
+02:23.921 --> 02:30.252
+Third, generate a two-slide skeleton from synthetic data, annotate each figure with its source query,
+
+02:30.352 --> 02:32.965
+and mark the regions a manager must personalize.
+
+02:33.065 --> 02:35.986
+A good answer leaves no figure without a source.
+
+02:36.085 --> 02:37.710
+More GTM stages follow.

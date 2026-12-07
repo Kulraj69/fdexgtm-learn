@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00.000 --> 00:04.700
+Dark social is the part of the buyer journey that attribution models cannot see.
+
+00:04.800 --> 00:09.200
+Private shares, word of mouth, and communities leave little or no trace.
+
+00:09.300 --> 00:11.840
+If you pretend the visible touchpoints are the whole journey,
+
+00:11.940 --> 00:15.802
+you may over-credit ads and under-credit what people actually do.
+
+00:15.902 --> 00:21.801
+The tools here are humility and triangulation, and the goal is better decisions, not false precision.
+
+00:21.901 --> 00:23.342
+Here is the workflow.
+
+00:23.442 --> 00:24.962
+Accept the invisible journey.
+
+00:25.062 --> 00:27.082
+Ask people how they heard about you.
+
+00:27.182 --> 00:28.922
+Correlate spikes to moments.
+
+00:29.022 --> 00:30.698
+Run owned communities well.
+
+00:30.798 --> 00:32.536
+Triangulate from three weak signals.
+
+00:32.636 --> 00:34.959
+Then decide under uncertainty.
+
+00:35.059 --> 00:41.416
+Start by treating "unknown" or "other" as a real channel, instead of forcing credit onto the visible touches.
+
+00:41.516 --> 00:42.956
+Next, ask.
+
+00:43.056 --> 00:47.396
+A free-text "how did you hear about us" field on signup can be categorized later,
+
+00:47.496 --> 00:49.720
+and it can hold up when cookies are lost.
+
+00:49.820 --> 00:52.793
+Here is a small worked example with synthetic answers.
+
+00:52.893 --> 00:55.713
+One person writes "a friend sent me your link in a group chat.
+
+00:55.813 --> 00:58.125
+" Another writes "heard you on a podcast.
+
+00:58.225 --> 01:00.513
+" A third writes "google, I think.
+
+01:00.613 --> 01:06.358
+" A simple taxonomy could use categories such as word of mouth, podcast, search, and unknown.
+
+01:06.458 --> 01:10.660
+Keep the raw text next to the category, so you can revise the taxonomy later.
+
+01:10.760 --> 01:12.400
+Correlation is a clue.
+
+01:12.500 --> 01:17.280
+If signups rise after a podcast episode or a community post, that suggests something.
+
+01:17.380 --> 01:18.620
+It does not prove it.
+
+01:18.720 --> 01:23.117
+Record each hypothesis with a confidence level, and write down what would falsify it.
+
+01:23.217 --> 01:28.537
+Owned communities, such as a Discord or Slack you run, work on value and moderation.
+
+01:28.637 --> 01:34.319
+Engagement health, like active members and answered questions, can be measured in aggregate without being creepy.
+
+01:34.419 --> 01:35.750
+Then triangulate.
+
+01:35.850 --> 01:42.862
+Combine self-reports, correlation, and controlled pauses, where you stop a channel and watch the effect, before moving budget.
+
+01:42.962 --> 01:44.361
+There is a firm line.
+
+01:44.461 --> 01:45.604
+Measure aggregates.
+
+01:45.704 --> 01:50.923
+Never scrape private communities, and never track individuals across spaces they expect to be private.
+
+01:51.023 --> 01:54.068
+When you report, show ranges and confidence,
+
+01:54.168 --> 01:59.175
+not a single return-on-investment figure for channels that resist measurement.
+
+01:59.275 --> 02:01.868
+In the exercises, the goals are these.
+
+02:01.968 --> 02:07.360
+First, design the self-reported field: the question wording, the free-text capture,
+
+02:07.460 --> 02:11.933
+and a taxonomy that can survive five hundred messy answers.
+
+02:12.033 --> 02:17.620
+Second, given synthetic signup timestamps and three community moments, run the correlation check,
+
+02:17.720 --> 02:21.295
+and state what it suggests and what would falsify it.
+
+02:21.395 --> 02:24.320
+A good answer never says "caused.
+
+02:24.420 --> 02:28.333
+" Third, draft a dashboard spec with five aggregate metrics,
+
+02:28.433 --> 02:32.253
+plus a one-paragraph policy on what will never be tracked.
+
+02:32.353 --> 02:34.110
+More GTM stages follow.

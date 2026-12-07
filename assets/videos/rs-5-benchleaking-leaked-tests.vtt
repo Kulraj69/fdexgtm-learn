@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.572
+Two students both score ninety on a test.
+
+00:00:02.672 --> 00:00:03.541
+One studied.
+
+00:00:03.641 --> 00:00:05.078
+The other saw the answer sheet.
+
+00:00:05.178 --> 00:00:08.102
+The scores match, but the meaning may not.
+
+00:00:08.202 --> 00:00:12.214
+A recent preprint says something like this may be happening with AI benchmarks.
+
+00:00:12.314 --> 00:00:17.251
+It calls it benchleaking: a benchmark's own test examples end up in a model's
+
+00:00:17.251 --> 00:00:21.227
+training data, so a score can reflect recall instead of skill.
+
+00:00:21.327 --> 00:00:25.562
+Their check: show a base model a few examples and let it keep writing.
+
+00:00:25.662 --> 00:00:29.442
+If it produces another complete test question, with all its options and
+
+00:00:29.442 --> 00:00:31.785
+the reference answer, that counts as a leak.
+
+00:00:31.885 --> 00:00:33.963
+Paraphrases do not count.
+
+00:00:34.063 --> 00:00:38.429
+For one base model they report that ninety-six percent of HumanEval problems
+
+00:00:38.429 --> 00:00:40.784
+leaked, against nine percent for another.
+
+00:00:40.884 --> 00:00:45.028
+They also propose an Anti-Hack score, which gives leaked items zero credit
+
+00:00:45.028 --> 00:00:46.652
+and keeps the total the same.
+
+00:00:46.752 --> 00:00:51.305
+A match is strong evidence the model saw the example, but it does not prove
+
+00:00:51.305 --> 00:00:53.551
+exactly what was in training, or why.
+
+00:00:53.651 --> 00:00:56.435
+These are the authors' measurements on specific models.
+
+00:00:56.535 --> 00:01:00.915
+In the exercise, you will compute an adjusted score by hand and design a
+
+00:01:00.915 --> 00:01:02.740
+leak probe for your own tests.

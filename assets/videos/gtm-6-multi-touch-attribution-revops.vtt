@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00.000 --> 00:03.195
+Every attribution model is wrong in a different way.
+
+00:03.295 --> 00:08.840
+First touch credits the first eligible touchpoint, last touch credits the last eligible one,
+
+00:08.940 --> 00:11.260
+and linear spreads credit evenly.
+
+00:11.360 --> 00:13.961
+What counts as eligible is a modeling choice.
+
+00:14.061 --> 00:19.776
+The engineer's job is to make the model's assumptions explicit, compute it reproducibly in SQL,
+
+00:19.876 --> 00:23.384
+and present it as one lens beside others, not as the truth.
+
+00:23.484 --> 00:29.437
+Revenue operations adds the operating layer: funnel stages with clear entry and exit definitions,
+
+00:29.537 --> 00:35.038
+leakage analysis of where deals stall and why, cohort views of conversion over time,
+
+00:35.138 --> 00:40.272
+and ROI numbers that finance can trace, because every figure links back to a query.
+
+00:40.372 --> 00:42.629
+The question comes before the model.
+
+00:42.729 --> 00:48.277
+Which channel deserves more budget is a different question from which touchpoints happen before deals,
+
+00:48.377 --> 00:50.069
+so pick the model after the question.
+
+00:50.169 --> 00:55.317
+Touchpoint history should be ordered and timestamped per account, with a source of record for each,
+
+00:55.417 --> 00:58.457
+because poor history produces poor attribution.
+
+00:58.557 --> 01:03.989
+For the arithmetic, implement at least two models, such as first touch and last touch, and compare them.
+
+01:04.089 --> 01:06.564
+The difference between them is the lesson.
+
+01:06.664 --> 01:11.864
+In the funnel, measure conversion stage by stage, with definitions, and look for leaks,
+
+01:11.964 --> 01:14.924
+which often sit in a stage nobody instrumented.
+
+01:15.024 --> 01:20.104
+Cohort analysis groups accounts by start period and tracks conversion and revenue over time,
+
+01:20.204 --> 01:22.324
+which helps when averages hide what is going on.
+
+01:22.424 --> 01:29.452
+Some journeys leave no traceable touchpoint, so attribution that ignores this implies more precision than it has.
+
+01:29.552 --> 01:32.032
+Attribution describes how credit is assigned.
+
+01:32.132 --> 01:34.312
+It is not causal proof of ROI.
+
+01:34.412 --> 01:41.552
+Before moving budget, consider incrementality tests, and confounders such as seasonality or sales effort.
+
+01:41.652 --> 01:46.655
+And every number on an ROI dashboard should trace to a query a skeptic can rerun.
+
+01:46.755 --> 01:48.852
+Two public repositories are worth studying.
+
+01:48.952 --> 01:52.775
+Metabase is open-source business intelligence over your warehouse.
+
+01:52.875 --> 01:54.894
+Build the funnel and cohort views there,
+
+01:54.994 --> 01:59.949
+and notice how quickly a correct SQL model can become a dashboard a team checks.
+
+02:00.049 --> 02:06.373
+Lightdash is BI on top of dbt, where metrics are defined once in code and explored in the interface.
+
+02:06.472 --> 02:09.636
+Study how it ties dashboard numbers to versioned definitions,
+
+02:09.736 --> 02:14.205
+which is one way to reduce the problem of dashboards that disagree.
+
+02:14.305 --> 02:14.505
+In the exercises,
+
+02:14.605 --> 02:21.905
+the goal is to take synthetic touchpoints for fifty accounts and compute first-touch and last-touch attribution in SQL.
+
+02:22.005 --> 02:27.760
+Show one account where the two models disagree strongly, and explain why each follows its own rule.
+
+02:27.860 --> 02:33.260
+Then define a four-stage funnel with entry and exit rules, compute stage conversion,
+
+02:33.360 --> 02:37.273
+find the largest leak, and state what instrumentation could confirm the cause.
+
+02:37.373 --> 02:41.334
+Finally, build a monthly cohort table of signup-to-paid conversion,
+
+02:41.434 --> 02:47.452
+and identify one month that looks better, along with one confound that might explain it.
+
+02:47.552 --> 02:49.550
+Next: AI sales enablement and coaching.

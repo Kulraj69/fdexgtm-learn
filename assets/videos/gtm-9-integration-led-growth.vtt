@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00.950 --> 00:03.835
+Integration-led growth starts from a joint workflow.
+
+00:03.935 --> 00:09.926
+The customer's data and actions should move between your product and their system of record without copy and paste.
+
+00:10.026 --> 00:15.961
+Done well, the marketplace listing can become a discovery channel, and the integration can become a reason to stay.
+
+00:16.061 --> 00:17.540
+Name the workflow first.
+
+00:17.640 --> 00:19.679
+The feature list comes after.
+
+00:19.779 --> 00:21.622
+The engineering bar is high.
+
+00:21.722 --> 00:27.533
+A flaky integration can be worse than none, because it may teach the customer to distrust the whole product.
+
+00:27.633 --> 00:29.062
+Here is the flow.
+
+00:29.162 --> 00:31.198
+The customer installs from a marketplace.
+
+00:31.298 --> 00:33.394
+OAuth asks for scoped consent.
+
+00:33.494 --> 00:35.736
+You map their data model to yours.
+
+00:35.836 --> 00:38.176
+You sync reliably in both directions.
+
+00:38.276 --> 00:40.016
+Template workflows activate.
+
+00:40.116 --> 00:43.778
+Then you measure how long it takes to get from install to value.
+
+00:43.878 --> 00:45.446
+Take OAuth first.
+
+00:45.546 --> 00:47.300
+Ask for the minimum scopes.
+
+00:47.400 --> 00:49.437
+Store tokens securely.
+
+00:49.537 --> 00:53.147
+Rotate refresh tokens where the provider supports or requires it.
+
+00:53.247 --> 00:55.309
+And handle revocation gracefully,
+
+00:55.409 --> 01:00.270
+by returning the customer to a re-authorization state rather than failing silently.
+
+01:00.370 --> 01:02.609
+Next, data-model mapping.
+
+01:02.709 --> 01:04.231
+Their objects are not yours.
+
+01:04.331 --> 01:08.610
+A contact, a user, and a lead may overlap but are not the same thing.
+
+01:08.710 --> 01:12.844
+Mismatches here are where sync bugs tend to breed, so write the mapping down,
+
+01:12.944 --> 01:17.191
+along with a conflict policy for when both sides change the same record.
+
+01:17.291 --> 01:19.534
+Reliability is part of the product.
+
+01:19.634 --> 01:23.707
+Think retries with backoff, dead-letter queues, drift detection,
+
+01:23.807 --> 01:27.132
+and a status page a customer can check before calling support.
+
+01:27.232 --> 01:29.547
+Templates shorten time to value.
+
+01:29.647 --> 01:35.597
+Pre-built workflows, in the style of Zapier, Make, or n8n, can deliver something useful in minutes.
+
+01:35.697 --> 01:39.112
+For study, two open-source projects are worth reading.
+
+01:39.212 --> 01:46.075
+In n8n, look at how the node abstraction wraps third-party APIs, including auth, pagination, and rate limits.
+
+01:46.175 --> 01:52.132
+In Activepieces, read one piece end to end: the trigger, the actions, and the auth.
+
+01:52.232 --> 01:55.212
+That is the skeleton of a marketplace app.
+
+01:58.068 --> 02:00.172
+In the exercises, the goals are these.
+
+02:00.272 --> 02:06.498
+First, pick a CRM or a chat tool and write the integration one-pager: the joint workflow,
+
+02:06.597 --> 02:12.487
+the objects mapped both ways, the minimal scopes, and the sync direction and conflict policy.
+
+02:12.587 --> 02:20.459
+Second, build a minimal OAuth flow against a sandbox app: authorize, store the token, refresh it, and handle revocation.
+
+02:20.559 --> 02:25.343
+A good answer returns the user to re-authorization instead of retrying forever.
+
+02:25.443 --> 02:29.752
+Third, design the failure report for one week of synthetic sync errors.
+
+02:29.852 --> 02:33.933
+The admin should see what failed, what retried, and what needs them.
+
+02:34.033 --> 02:35.710
+More GTM stages follow.

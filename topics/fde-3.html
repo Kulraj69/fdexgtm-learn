@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Legacy Data Extraction and ETL - Forward Deployed Engineering course - Next Wave Learning</title>
+<meta name="description" content="The customer's knowledge lives in scanned PDFs, mainframe exports and twenty years of inconsistent spreadsheets. Getting it out - correctly - is most of the job.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/fde-3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Lesson 3: Legacy Data Extraction and ETL - Forward Deployed Engineering course - Next Wave Learning">
+<meta property="og:description" content="The customer's knowledge lives in scanned PDFs, mainframe exports and twenty years of inconsistent spreadsheets. Getting it out - correctly - is most of the job.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/fde-3.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 3: Legacy Data Extraction and ETL - Forward Deployed Engineering course - Next Wave Learning">
+<meta name="twitter:description" content="The customer's knowledge lives in scanned PDFs, mainframe exports and twenty years of inconsistent spreadsheets. Getting it out - correctly - is most of the job.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"}};</script>
+<script>window.LASTLESSON = {"track":"fde","id":"fde-3","stage":3,"title":"Legacy Data Extraction and ETL"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink is-active" href="/fde/" aria-current="page">FDE course</a>
+  <a class="navlink" href="/gtm/">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink" href="/research/">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/fde/">Forward Deployed Engineering course</a> &rsaquo; Lesson 3</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-fde">Forward Deployed Engineering</span>
+    <button class="mark-done" data-topic="fde-3">Mark lesson complete</button>
+    <h1>Lesson 3: Legacy Data Extraction and ETL</h1>
+    <p class="lede">The customer's knowledge lives in scanned PDFs, mainframe exports and twenty years of inconsistent spreadsheets. Getting it out - correctly - is most of the job.</p>
+    
+    <div class="course-stats">4 min read &middot; 3 exercises &middot; Video lesson with captions</div>
+  </div>
+  
+  <div class="video-slot">
+      <video controls preload="none" poster="/assets/videos/fde-3-legacy-data-extraction-etl.png" width="1280" height="720">
+        <source src="/assets/videos/fde-3-legacy-data-extraction-etl.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/videos/fde-3-legacy-data-extraction-etl.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+  <section class="block">
+    <h2>Why this stage exists</h2>
+    <p>Demos import clean JSON. Real deployments ingest a folder of 40,000 scanned contracts, a nightly mainframe dump in fixed-width format, and a CSV whose column meanings changed in 2019. The AI part waits until this part works.</p>
+    <p>Extraction quality is provable, not vibes: record counts reconcile to the source, every rejected row has a reason, and re-running the pipeline gives the same answer. If you cannot reconcile, you do not have data; you have a sample.</p>
+  </section>
+  <section class="block">
+    <h2>Workflow</h2>
+    <div class="diagram"><svg viewBox="0 0 720 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Extraction is a pipeline with an audit trail. Quarantine and reconciliation are stages, not afterthoughts."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Sources: scans,</text><text x="64" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">dumps, CSVs</text><line x1="133" y1="42" x2="291" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Extract: OCR and</text><text x="360" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">connectors</text><line x1="429" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Normalize to one</text><text x="656" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">schema</text><rect x="0" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="126" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Validate and</text><text x="64" y="142" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">quarantine</text><text x="64" y="158" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">rejects</text><line x1="133" y1="138" x2="291" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="142" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Load warehouse</text><line x1="429" y1="138" x2="587" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Reconcile counts</text><text x="656" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">to source</text><path d="M 656 74 L 656 89 L 64 89 L 64 104" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/></svg><div class="cap">Extraction is a pipeline with an audit trail. Quarantine and reconciliation are stages, not afterthoughts.</div></div>
+  </section>
+  <section class="block">
+    <h2>Core concepts</h2>
+    <ul class="concepts">
+      <li>OCR pipelines: Tesseract-class engines turn scans into text; layout and table extraction is a separate, harder problem than raw text.</li>
+      <li>Unstructured PDF parsing: documents mix text, images, tables and stamps; parsing needs structure-aware tooling, not regex.</li>
+      <li>Mainframe and legacy connectors: fixed-width records, EBCDIC encodings, COBOL copybooks - plan for formats older than your team.</li>
+      <li>CSV normalization: encoding detection, delimiter sniffing, date/unit standardization, and explicit handling of schema drift over time.</li>
+      <li>Orchestration: Airflow schedules and retries tasks as DAGs with visible state; dbt owns tested SQL transformations inside the warehouse.</li>
+      <li>Data reconciliation: row counts, checksums and control totals compared against source systems on every run.</li>
+      <li>Quarantine over drop: bad records go to a reviewed holding area with reasons; silently dropping rows hides upstream breakage.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Worked example</h2>
+    <div class="worked">
+      <div class="worked-kicker">Worked example</div>
+      <h3>Reconciliation is the product</h3>
+      <p>A customer hands you 4,182 scanned invoice PDFs, a fixed-width AR export from 2009, and a shared-drive CSV whose columns drifted sometime in 2019. The pipeline OCRs the PDFs with Tesseract, parses the fixed-width file by declared column spans, and locks the CSV to a schema version with a header fingerprint. Every record lands in one normalized table tagged with source and batch id.</p>
+      <p>The report that earns trust is not the row count. It is: per-source expected vs loaded counts, a quarantine table holding every rejected row with its raw payload and a machine-readable reason, and a checksum per batch. When the customer asks &quot;where are the November invoices&quot;, you answer with a query, not a shrug.</p>
+      <p>Run the whole thing twice. If the second run changes a single row, the pipeline is not rerunnable and you do not yet have a system - you have a script.</p>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>GitHub repos to study</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/apache/airflow" rel="noopener">apache/airflow</a></div>
+      <div class="repo-why">The standard orchestrator. Read how DAGs, retries, and backfills work; notice that idempotent tasks are a design requirement, not a convenience.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/dbt-labs/dbt-core" rel="noopener">dbt-labs/dbt-core</a></div>
+      <div class="repo-why">SQL transformations with tests, documentation and lineage. Study how `sources` and `tests` make dirty-input assumptions explicit - that is exactly the discipline legacy ETL needs.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/unstructured-io/unstructured" rel="noopener">unstructured-io/unstructured</a></div>
+      <div class="repo-why">Structure-aware parsing for PDFs and office docs. Run it over a nasty scanned PDF and inspect the element types it emits; this is the input layer for any document AI.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/tesseract-ocr/tesseract" rel="noopener">tesseract-ocr/tesseract</a></div>
+      <div class="repo-why">The veteran OCR engine. Learn its limits hands-on: DPI, skew and table layouts determine whether extraction is usable. Knowing where OCR fails is the real skill.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="fde-3"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="fde-3:0"> Done</label></div>
+      <div>Build a three-source pipeline: one scanned PDF (OCR), one fixed-width export, one drifting CSV. Normalize all three into one table and reconcile row counts to each source.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Treat each source as its own adapter emitting the same record shape, tagged with source and batch id. Reconcile at two levels: row counts per source against a manifest, and a control total (sum of amounts, or a hash of sorted natural keys) per batch. A count that matches by luck is not reconciliation.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="fde-3:1"> Done</label></div>
+      <div>Add a quarantine table: every rejected row stores the raw payload and a machine-readable reason. Write the report a customer would review weekly.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Quarantine rows need: raw payload verbatim, a reason code from a fixed enum (UNPARSEABLE_DATE, MISSING_KEY, DUPLICATE...), source, batch id and first-seen timestamp. The weekly report groups by reason code, splits new from recurring, and shows oldest unresolved age - that is what a customer actually reviews.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="fde-3:2"> Done</label></div>
+      <div>Make the pipeline rerunnable: run it twice over the same inputs and prove the warehouse state is identical (no duplicates, no drift).</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Idempotency comes from natural keys plus delete-and-reload per batch (or upserts keyed on the natural key). Prove it by running twice and comparing a table checksum - count plus hash of sorted primary keys. Do not rely on &quot;skip if exists&quot; without comparing content; that hides drift.</p></details>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>Further reading</h2>
+    <ul class="res-list">
+      <li><a href="https://docs.getdbt.com/docs/introduction" rel="noopener">dbt documentation: sources, tests and lineage</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/fde-2.html">&larr; Lesson 2: Air-Gapped and VPC Inference Deployments</a>
+    <a href="/topics/fde-4.html">Lesson 4: Permission-Filtered RAG and GraphRAG &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="fde"></span></div>
+    <div class="curric-sub" data-course-progress="fde"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">Foundations</div>
+    <a class="curric-item" data-node="fde-1" href="/topics/fde-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 1 &middot; 4 min</span><span class="ci-title">Enterprise Identity and Agent RBAC</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="fde-2" href="/topics/fde-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 2 &middot; 4 min</span><span class="ci-title">Air-Gapped and VPC Inference Deployments</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Customer data</div>
+    <a class="curric-item is-current" data-node="fde-3" href="/topics/fde-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 3 &middot; 4 min</span><span class="ci-title">Legacy Data Extraction and ETL</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="fde-4" href="/topics/fde-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 4 &middot; 3 min</span><span class="ci-title">Permission-Filtered RAG and GraphRAG</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Integration and safety</div>
+    <a class="curric-item" data-node="fde-5" href="/topics/fde-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 5 &middot; 4 min</span><span class="ci-title">MCP and Legacy System Integration</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="fde-6" href="/topics/fde-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 6 &middot; 4 min</span><span class="ci-title">PII Redaction and Guardrails</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

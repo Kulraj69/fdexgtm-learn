@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.102
+Researchers use sparse autoencoders to peek inside a neural network.
+
+00:00:04.202 --> 00:00:09.132
+The goal is a set of features a person can read, like one feature for a single concept.
+
+00:00:09.232 --> 00:00:11.631
+But one sparse code has two jobs.
+
+00:00:11.731 --> 00:00:16.080
+It has to rebuild the original signal accurately, and it has to stay readable.
+
+00:00:16.180 --> 00:00:18.775
+Those jobs can pull in different directions.
+
+00:00:18.875 --> 00:00:22.796
+A preprint called DualSAE gives the leftovers their own place.
+
+00:00:22.896 --> 00:00:25.102
+A sparse branch keeps the main meaning.
+
+00:00:25.202 --> 00:00:29.097
+A second branch soaks up the non-semantic detail, and a penalty keeps the
+
+00:00:29.097 --> 00:00:30.592
+two from copying each other.
+
+00:00:30.692 --> 00:00:32.245
+It is like taking notes on a noisy recording.
+
+00:00:32.345 --> 00:00:36.633
+One notebook for the words, one for the background sound.
+
+00:00:36.733 --> 00:00:41.193
+On image features from ImageNet, averaged over eighteen settings, the authors
+
+00:00:41.193 --> 00:00:46.174
+report reconstruction R squared up about twenty-seven percent, and an interpretability
+
+00:00:46.174 --> 00:00:49.128
+score called MonoScore up about thirty-one percent.
+
+00:00:49.228 --> 00:00:52.326
+Two downstream checks on the features, nearest-neighbor and linear-probe
+
+00:00:52.326 --> 00:00:53.918
+accuracy, moved by under two percent.
+
+00:00:54.018 --> 00:00:59.490
+Keep in mind that these interpretability scores are automatic proxies, and
+
+00:00:59.490 --> 00:01:00.894
+this is a preprint.
+
+00:01:00.994 --> 00:01:04.803
+In the exercise, you build a toy with a known answer, so you can check what
+
+00:01:04.803 --> 00:01:06.580
+a score does and does not tell you.

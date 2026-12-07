@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.427
+Mixture-of-experts models are big, but each word only uses a few of their experts.
+
+00:00:05.527 --> 00:00:11.273
+On a desktop with limited graphics memory, many experts live in slower computer memory.
+
+00:00:11.373 --> 00:00:14.202
+Local coding agents make this awkward.
+
+00:00:14.302 --> 00:00:16.417
+They write a bit, call a tool, read a short result, and write again.
+
+00:00:16.517 --> 00:00:22.998
+Those short results can need experts that are not on the GPU.
+
+00:00:23.098 --> 00:00:25.169
+A preprint called Ostinato keeps the popular experts on the GPU.
+
+00:00:25.269 --> 00:00:31.997
+For the rare ones, it does the math on the CPU instead of hauling the weights
+
+00:00:31.997 --> 00:00:33.483
+across the cable.
+
+00:00:33.583 --> 00:00:34.483
+It is like a library with a tiny reading desk.
+
+00:00:34.583 --> 00:00:36.859
+Fetching a heavy box up from the basement for every question is slow.
+
+00:00:36.959 --> 00:00:40.734
+Asking the clerk downstairs to check one fact is faster.
+
+00:00:40.834 --> 00:00:46.450
+The authors report waits per tool turn cut by two and a half to six point
+
+00:00:46.450 --> 00:00:52.144
+six times, and whole sessions finishing one point three six to three point
+
+00:00:52.144 --> 00:00:55.606
+eight three times faster than default setups.
+
+00:00:55.706 --> 00:00:59.977
+That was on one workstation with four graphics cards and a lot of memory,
+
+00:00:59.977 --> 00:01:01.440
+built into llama dot cpp.
+
+00:01:01.540 --> 00:01:04.909
+Those are the authors' numbers, on their hardware and workloads.
+
+00:01:05.009 --> 00:01:10.460
+In the exercise, do the arithmetic for your own graphics card and see where copying loses.

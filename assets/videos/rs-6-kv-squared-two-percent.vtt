@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.092
+When a language model reads a long document, it keeps notes about every word.
+
+00:00:05.192 --> 00:00:09.543
+These notes are called the KV cache, and they take a lot of memory.
+
+00:00:09.643 --> 00:00:14.560
+If one document will answer many questions, you want to shrink those notes once.
+
+00:00:14.660 --> 00:00:19.536
+But you do not know the future questions, so you must guess which words matter.
+
+00:00:19.636 --> 00:00:22.483
+A preprint called KV squared uses two stages.
+
+00:00:22.583 --> 00:00:23.961
+A cheap scorer picks promising words.
+
+00:00:24.061 --> 00:00:30.358
+Then the model re-reads only those, to score them properly.
+
+00:00:30.458 --> 00:00:33.225
+It is like packing a tiny bag for a trip.
+
+00:00:33.325 --> 00:00:35.828
+Eyeballing the closet is fast but rough.
+
+00:00:35.928 --> 00:00:38.635
+Trying everything on is accurate but slow.
+
+00:00:38.735 --> 00:00:41.331
+Try on only the thirty best candidates.
+
+00:00:41.431 --> 00:00:45.000
+On the LongBench test, keeping just two percent of the cache, the authors
+
+00:00:45.000 --> 00:00:48.569
+report average scores of about thirty-four on Llama 3.1 8B, up from about
+
+00:00:48.569 --> 00:00:50.574
+twenty-four for the best compared method.
+
+00:00:50.674 --> 00:00:53.698
+A full cache scores about forty-nine.
+
+00:00:53.798 --> 00:01:01.625
+That is an extreme setting, on two eight-billion-parameter models, from a preprint.
+
+00:01:01.725 --> 00:01:06.022
+The paper also says its current version only masks tokens rather than building
+
+00:01:06.022 --> 00:01:09.217
+a smaller cache, so real memory savings are not shown yet.
+
+00:01:09.317 --> 00:01:13.653
+Do the memory arithmetic in the exercise, and simulate the two-stage trick
+
+00:01:13.653 --> 00:01:14.180
+on a toy.

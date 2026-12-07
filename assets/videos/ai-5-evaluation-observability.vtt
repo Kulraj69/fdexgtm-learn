@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00.000 --> 00:06.933
+Language model systems change behavior when you edit a prompt, swap a model, or touch retrieval.
+
+00:07.033 --> 00:13.210
+Evals catch regressions before users do, and traces show you why one specific run went wrong.
+
+00:13.310 --> 00:15.596
+Traditional software has unit tests.
+
+00:15.696 --> 00:21.048
+Language model features have evals: graded runs over a frozen set of cases.
+
+00:21.148 --> 00:25.728
+Without them, every change is a coin flip and every complaint is a surprise.
+
+00:25.828 --> 00:31.786
+With them, a prompt edit or a model upgrade becomes a measurable experiment with a pass bar.
+
+00:31.886 --> 00:33.156
+Here is the loop.
+
+00:33.256 --> 00:34.530
+Freeze a case set.
+
+00:34.630 --> 00:35.710
+Run the system.
+
+00:35.810 --> 00:36.830
+Grade the outputs.
+
+00:36.930 --> 00:38.010
+Track the scores.
+
+00:38.110 --> 00:39.718
+Trace the failures.
+
+00:39.818 --> 00:45.430
+Exact match often does not work as a grader, so check required elements, forbidden content,
+
+00:45.530 --> 00:48.169
+citation presence, and schema validity.
+
+00:48.269 --> 00:53.930
+A strong model can grade another model against a rubric, but spot-check that grader against human grades.
+
+00:54.030 --> 00:59.070
+Start small: a hand-verified golden set of cases that match what users actually run,
+
+00:59.170 --> 01:01.167
+including failures you have already seen.
+
+01:01.267 --> 01:05.393
+Then add a score threshold that a change must reach before it ships.
+
+01:05.493 --> 01:07.534
+Observability is the other half.
+
+01:07.634 --> 01:15.734
+A trace records the input, retrieved context, tool calls, output, tokens, latency, and cost for each run.
+
+01:15.834 --> 01:21.625
+When a user says it gave a wrong answer, the trace is the difference between a short diagnosis and a shrug.
+
+01:21.725 --> 01:24.612
+Offline evals catch failure classes you know about.
+
+01:24.712 --> 01:28.670
+Thumbs-down and escalation rates help find the ones you have not imagined.
+
+01:28.770 --> 01:35.679
+Track tokens per feature per day, so a change that doubles context size shows up on a dashboard before an invoice.
+
+01:35.779 --> 01:39.140
+Here is a hypothetical worked example with made-up numbers.
+
+01:39.240 --> 01:41.800
+A team moves their FAQ bot to a cheaper model.
+
+01:41.900 --> 01:47.541
+The demo looks fine, but their twenty-five-case golden set drops from ninety-two percent to eighty-four.
+
+01:47.641 --> 01:52.620
+The pattern is specific: on long answers, the new model stops adding citations partway through,
+
+01:52.719 --> 01:54.780
+while short answers stay fine.
+
+01:54.880 --> 01:58.575
+That is a format regression, invisible without per-case grading.
+
+01:58.675 --> 02:05.307
+A one-line format reminder plus a check that rejects uncited answers brings the score back near ninety-one percent.
+
+02:05.407 --> 02:09.029
+The suite turned a silent change into a short fix.
+
+02:09.129 --> 02:15.392
+For the exercises, build a ten-case golden set including three known failures and grade it by hand first.
+
+02:15.492 --> 02:18.452
+Add a model grader and compare it with your grades.
+
+02:18.552 --> 02:23.990
+Then log traces to a file, break retrieval on purpose, and diagnose the failure from the traces.

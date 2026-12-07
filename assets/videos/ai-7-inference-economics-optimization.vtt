@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00.000 --> 00:07.088
+A working feature becomes a viable product when its latency, throughput, and cost per request fit the business.
+
+00:07.188 --> 00:11.233
+Inference optimization is knowing which lever moves which metric.
+
+00:11.333 --> 00:16.864
+The naive path to scale is paying more: a bigger model, more replicas, longer timeouts.
+
+00:16.964 --> 00:20.996
+The engineering path is knowing the levers, and measuring each one.
+
+00:21.096 --> 00:24.087
+Batching can multiply throughput on the same GPU.
+
+00:24.187 --> 00:27.712
+Quantization trades a little quality for a smaller memory footprint.
+
+00:27.812 --> 00:34.325
+Caching can save cost and latency on repeated context, when requests share a prefix and the provider supports it.
+
+00:34.425 --> 00:36.692
+A cache hit is not guaranteed.
+
+00:36.792 --> 00:39.414
+Choosing without measuring is just spending.
+
+00:39.514 --> 00:43.410
+A useful mental model comes from how the work splits into two phases.
+
+00:43.511 --> 00:49.000
+Processing the prompt, called prefill, runs in parallel and is typically limited by compute.
+
+00:49.100 --> 00:55.092
+Generating output, called decode, goes one token at a time, and is typically limited by memory bandwidth,
+
+00:55.192 --> 00:58.863
+because each step reads the model weights and the key-value cache.
+
+00:58.963 --> 01:03.838
+That helps explain why batching can help so much, and why the key-value cache can dominate memory.
+
+01:03.938 --> 01:07.497
+Long prompts and long outputs stress different things.
+
+01:07.597 --> 01:08.551
+Here is the loop.
+
+01:08.651 --> 01:09.897
+Measure a baseline.
+
+01:09.997 --> 01:11.212
+Apply one lever.
+
+01:11.312 --> 01:12.185
+Re-measure.
+
+01:12.285 --> 01:13.206
+Decide.
+
+01:13.306 --> 01:15.916
+Avoid stacking unmeasured changes.
+
+01:16.016 --> 01:20.717
+Continuous batching lets new requests join as others finish, keeping the GPU busy,
+
+01:20.817 --> 01:23.230
+and it is often a large throughput gain.
+
+01:23.330 --> 01:26.056
+Quantization to eight or four bits cuts memory,
+
+01:26.156 --> 01:30.122
+but measure the quality cost on your own eval set rather than assuming it.
+
+01:30.222 --> 01:33.203
+Prompt caching computes a repeated prefix once.
+
+01:33.303 --> 01:37.190
+Speculative decoding uses a small draft model that the big model verifies,
+
+01:37.290 --> 01:40.736
+and it is designed to keep the output distribution the same.
+
+01:40.836 --> 01:43.820
+Here is a hypothetical worked example with made-up numbers.
+
+01:43.920 --> 01:49.811
+A team serves a support model on one GPU, one request at a time, and gets four requests per second.
+
+01:49.911 --> 01:51.760
+The instinct is a second GPU.
+
+01:51.860 --> 01:53.362
+Instead they measure.
+
+01:53.462 --> 01:57.480
+A serving engine with continuous batching reaches fifteen requests per second.
+
+01:57.580 --> 02:03.647
+Eight-bit weights free memory for a bigger batch, and caching the shared system prompt trims some prefill work.
+
+02:03.747 --> 02:09.540
+Their quality score moves from ninety-one to ninety percent, a trade they accept in writing.
+
+02:09.640 --> 02:14.085
+The second GPU purchase waits for a measured utilization curve.
+
+02:14.185 --> 02:15.349
+For the exercises,
+
+02:15.449 --> 02:22.268
+serve a small open model locally and compare twenty sequential requests with twenty concurrent ones.
+
+02:22.368 --> 02:29.342
+Compare two quantization levels on ten eval cases, with latency, memory, and quality in one table.
+
+02:29.442 --> 02:35.590
+Then design a cache for a feature you built, and show the arithmetic of the savings at a thousand requests a day.

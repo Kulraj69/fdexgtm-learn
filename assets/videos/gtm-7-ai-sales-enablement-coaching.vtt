@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00.730 --> 00:05.580
+Call-intelligence products, Gong and Chorus among them, are built around a simple idea:
+
+00:05.680 --> 00:10.866
+what is actually said on calls can be more informative than what reps type into a CRM.
+
+00:10.966 --> 00:17.658
+Transcripts can be indexed for search, summarized per call, and mined for patterns such as objections,
+
+00:17.758 --> 00:20.434
+competitor mentions, and pricing pushback.
+
+00:20.534 --> 00:23.858
+That can change onboarding and coaching.
+
+00:23.958 --> 00:25.695
+The engineering boundary matters.
+
+00:25.795 --> 00:28.112
+Summaries should be supported by the transcript.
+
+00:28.212 --> 00:30.479
+Battlecards should cite real calls.
+
+00:30.579 --> 00:36.472
+And coaching suggestions are drafts for a manager, not automated verdicts on a person's performance.
+
+00:36.572 --> 00:43.071
+Transcript quality shapes everything downstream: who spoke, timestamps, and domain vocabulary.
+
+00:43.171 --> 00:47.596
+For search, chunk the transcripts, embed them, and retrieve by question,
+
+00:47.696 --> 00:51.001
+such as pricing objections from enterprise calls.
+
+00:51.101 --> 00:54.620
+Grounded summaries cover outcome, next steps, and objections,
+
+00:54.720 --> 00:57.820
+with each claim citing the transcript lines that support it,
+
+00:57.920 --> 01:01.119
+so a summary without citations should not ship.
+
+01:01.219 --> 01:08.768
+Battlecards are competitor and objection playbooks drawn from real calls and reviewed by sales leadership before distribution.
+
+01:08.868 --> 01:14.762
+Pattern mining aggregates objection frequency, talk ratios, and topic trends across many calls.
+
+01:14.862 --> 01:21.789
+Recording and transcript use may be regulated, so consent, access control, and data minimization matter,
+
+01:21.889 --> 01:25.342
+including what is sent to any external model for processing.
+
+01:25.442 --> 01:31.030
+Transcript access should follow the same permission discipline as the permission-filtered retrieval lesson.
+
+01:31.130 --> 01:37.128
+Finally, coaching content can feed onboarding, and new calls can show whether behavior changed.
+
+01:37.228 --> 01:39.735
+Three design questions follow from all of this.
+
+01:39.835 --> 01:41.535
+What does each claim cite?
+
+01:41.635 --> 01:44.115
+Who approves a playbook before reps see it?
+
+01:44.215 --> 01:48.770
+And who is allowed to see the underlying calls, and which external services may process them?
+
+01:48.870 --> 01:53.532
+Answer these in the pipeline design, so every claim traces to transcript lines,
+
+01:53.632 --> 01:57.912
+every playbook has a human approver, and access follows permissions.
+
+01:58.012 --> 02:03.381
+In the exercises, the goal is to index five synthetic call transcripts for vector search,
+
+02:03.481 --> 02:08.094
+answer which calls mentioned a competitor, and show the cited lines.
+
+02:08.194 --> 02:13.746
+Then generate a call summary where every claim carries a transcript reference, delete one reference,
+
+02:13.846 --> 02:16.770
+and check whether you can spot the unsupported claim.
+
+02:16.870 --> 02:20.673
+Finally, draft a battlecard from patterns across the five calls,
+
+02:20.773 --> 02:25.998
+and mark exactly which lines a sales manager must approve before reps see it.
+
+02:26.098 --> 02:27.630
+More GTM stages follow.

@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.749
+A robot arm has to turn what it sees and what you say into smooth movement.
+
+00:00:04.849 --> 00:00:08.685
+A preprint from Meituan describes a model for exactly that, for tasks on a desk.
+
+00:00:08.785 --> 00:00:13.440
+They train on a huge mix: about one hundred forty-seven million image and
+
+00:00:13.440 --> 00:00:17.966
+text samples, and over fifteen thousand hours of robot data from twelve
+
+00:00:17.966 --> 00:00:18.986
+kinds of robots.
+
+00:00:19.086 --> 00:00:25.386
+Then humans correct the robot during real-world practice, and those fixes
+
+00:00:25.386 --> 00:00:27.198
+become more training.
+
+00:00:27.298 --> 00:00:28.198
+One engineering trick keeps motion smooth.
+
+00:00:28.298 --> 00:00:30.682
+The model predicts short chunks of movement, but thinking takes time.
+
+00:00:30.782 --> 00:00:34.822
+So new chunks are blended in gently, instead of snapping.
+
+00:00:34.922 --> 00:00:37.456
+It is like following a GPS that lags.
+
+00:00:37.556 --> 00:00:39.879
+Easing into the new plan keeps the ride smooth.
+
+00:00:39.979 --> 00:00:44.473
+On RoboTwin two point zero, a simulated two-arm benchmark with fifty tasks,
+
+00:00:44.473 --> 00:00:48.008
+they report ninety-three point six percent average success.
+
+00:00:48.108 --> 00:00:52.882
+On a different benchmark, RoboDojo, with forty-two simulated tasks, they
+
+00:00:52.882 --> 00:00:55.600
+report fifteen point seven three percent.
+
+00:00:55.700 --> 00:00:59.949
+That second number comes from a variant with a longer memory of recent frames,
+
+00:00:59.949 --> 00:01:03.000
+without the agent system or the robot-practice training.
+
+00:01:03.100 --> 00:01:08.779
+So it is not a score for the full method, and the two benchmarks are not comparable.
+
+00:01:08.879 --> 00:01:13.347
+On a real robot, they tested three tasks, with thirty trials for each task.
+
+00:01:13.447 --> 00:01:17.868
+Under the same human-correction setup, their method beat a named baseline on average.
+
+00:01:17.968 --> 00:01:22.127
+Each task has only thirty trials, so those results are small.
+
+00:01:22.227 --> 00:01:25.762
+It covers only desktop tasks, and it is a company preprint.
+
+00:01:25.862 --> 00:01:29.140
+In the exercise, you simulate chunk blending and measure the jerk.

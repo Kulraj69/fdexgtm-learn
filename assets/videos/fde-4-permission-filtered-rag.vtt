@@ -1,0 +1,78 @@
+WEBVTT
+
+00:00.000 --> 00:04.140
+A support agent, a contractor, and a CFO ask the same assistant.
+
+00:04.880 --> 00:06.240
+They are allowed different answers.
+
+00:06.240 --> 00:12.580
+If retrieval happens before authorization, the model can quote
+a document the user had no right to open.
+
+00:13.300 --> 00:16.220
+So the permission filter belongs in the retrieval query itself:
+
+00:17.000 --> 00:22.140
+every indexed chunk carries ACL metadata,
+and the caller's permissions are a hard filter.
+
+00:23.140 --> 00:29.580
+With pgvector, the public Postgres vector extension, vector similarity
+lives in SQL alongside your permission tables.
+
+00:30.300 --> 00:32.700
+One query can join embeddings with ACL rows,
+
+00:33.280 --> 00:39.320
+but that enforces policy only when the schema, the query,
+and the current authorization check are correct.
+
+00:40.080 --> 00:42.020
+The extension gives no security guarantee by itself.
+
+00:42.800 --> 00:46.040
+Hybrid search combines vector similarity with keyword matching;
+
+00:46.620 --> 00:48.100
+each finds documents the other misses.
+
+00:48.920 --> 00:57.540
+Cross-tenant isolation means no unauthorized cross-tenant access, whether you
+enforce it with separate stores or shared tables with row-level security.
+
+00:58.540 --> 01:01.440
+Either way, you test it with canary documents planted on purpose.
+
+01:02.580 --> 01:04.920
+Every claim needs a citation to a retrieved passage.
+
+01:05.600 --> 01:09.060
+When the evidence is missing, the system abstains instead of confabulating,
+
+01:09.640 --> 01:14.380
+and that abstention is a scored decision, measured and tuned, never improvised.
+
+01:15.080 --> 01:19.300
+GraphRAG follows entity relationships, person to project to contract,
+
+01:19.800 --> 01:21.600
+for questions no single chunk answers.
+
+01:22.200 --> 01:30.000
+In the exercise, you build a two-tenant mini-RAG: twenty documents
+with ACL metadata, a canary secret planted in tenant B.
+
+01:30.980 --> 01:35.520
+The goal is to show tenant A cannot surface it,
+even through paraphrased multi-hop questions.
+
+01:36.320 --> 01:42.980
+Then revoke one document and re-run the question: the revoked content
+must not contribute, from retrieval or from cache.
+
+01:42.980 --> 01:46.900
+The answer itself may still stand, if other permitted sources support it.
+
+01:46.900 --> 01:50.100
+Next: MCP and legacy system integration.

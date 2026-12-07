@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: PLG Telemetry and PQL Scoring - GTM Engineering course - Next Wave Learning</title>
+<meta name="description" content="In product-led growth the product is the pitch. Telemetry finds the accounts getting real value; PQL scoring decides which ones sales should call today.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/gtm-4.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Lesson 4: PLG Telemetry and PQL Scoring - GTM Engineering course - Next Wave Learning">
+<meta property="og:description" content="In product-led growth the product is the pitch. Telemetry finds the accounts getting real value; PQL scoring decides which ones sales should call today.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/gtm-4.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 4: PLG Telemetry and PQL Scoring - GTM Engineering course - Next Wave Learning">
+<meta name="twitter:description" content="In product-led growth the product is the pitch. Telemetry finds the accounts getting real value; PQL scoring decides which ones sales should call today.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"}};</script>
+<script>window.LASTLESSON = {"track":"gtm","id":"gtm-4","stage":4,"title":"PLG Telemetry and PQL Scoring"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink" href="/fde/">FDE course</a>
+  <a class="navlink is-active" href="/gtm/" aria-current="page">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink" href="/research/">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/gtm/">GTM Engineering course</a> &rsaquo; Lesson 4</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-gtm">GTM Engineering</span>
+    <button class="mark-done" data-topic="gtm-4">Mark lesson complete</button>
+    <h1>Lesson 4: PLG Telemetry and PQL Scoring</h1>
+    <p class="lede">In product-led growth the product is the pitch. Telemetry finds the accounts getting real value; PQL scoring decides which ones sales should call today.</p>
+    
+    <div class="course-stats">3 min read &middot; 3 exercises &middot; Video lesson with captions</div>
+  </div>
+  
+  <div class="video-slot">
+      <video controls preload="none" poster="/assets/videos/gtm-4-plg-telemetry-pql-scoring.png" width="1280" height="720">
+        <source src="/assets/videos/gtm-4-plg-telemetry-pql-scoring.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/videos/gtm-4-plg-telemetry-pql-scoring.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+  <section class="block">
+    <h2>Why this stage exists</h2>
+    <p>A Product Qualified Lead is an account whose usage proves it experienced value - not a signup count. Defining that moment (activation), measuring it honestly, and alerting at the right threshold is a data-engineering problem before it is a sales process.</p>
+    <p>Scores must be transparent and calibrated. A black-box number that routes sales attention will be gamed by noise; a documented score - these events, these weights, this threshold - can be argued with, backtested and improved.</p>
+  </section>
+  <section class="block">
+    <h2>Workflow</h2>
+    <div class="diagram"><svg viewBox="0 0 720 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="From raw clicks to a sales call. The loop only closes when conversion outcomes recalibrate the score."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Product emits</text><text x="64" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">events</text><line x1="133" y1="42" x2="291" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="30" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Define</text><text x="360" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">activation: the</text><text x="360" y="62" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">aha moment</text><line x1="429" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Aggregate per</text><text x="656" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">account</text><rect x="0" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Score against</text><text x="64" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">threshold</text><line x1="133" y1="138" x2="291" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="360" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Alert sales on</text><text x="360" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">PQLs</text><line x1="429" y1="138" x2="587" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="110" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="134" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Backtest: did</text><text x="656" y="150" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">PQLs convert</text><path d="M 656 74 L 656 89 L 64 89 L 64 104" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/></svg><div class="cap">From raw clicks to a sales call. The loop only closes when conversion outcomes recalibrate the score.</div></div>
+  </section>
+  <section class="block">
+    <h2>Core concepts</h2>
+    <ul class="concepts">
+      <li>Activation and the aha moment: the smallest usage pattern that predicts retention; found by analysis, declared explicitly.</li>
+      <li>Feature adoption curves: which features correlate with accounts that survive; vanity activity (logins) usually does not.</li>
+      <li>PQL math: a transparent score = weighted recent value events, account fit, and seat spread - with the formula published internally.</li>
+      <li>Thresholds and alerts: too low floods sales, too high misses the window; set from backtests, not vibes.</li>
+      <li>Calibration and leakage: validate the score on later data it never saw; training on the same period you evaluate inflates everything.</li>
+      <li>Event pipeline integrity: the score is only as good as deduplication, identity resolution and event-time correctness from stage 1.</li>
+      <li>Alert content: which account, what they did, when, why it matters, where to look - never a bare number.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Worked example</h2>
+    <div class="worked">
+      <div class="worked-kicker">Worked example</div>
+      <h3>A PQL score you can defend in a meeting</h3>
+      <p>Activation comes first: for a team tool, &quot;created a project AND invited a teammate within 7 days&quot; is a definition you can compute, argue about, and change. Everything downstream (scores, alerts, handoffs) inherits its quality. Pick a definition a skeptic could verify from the raw events.</p>
+      <p>A transparent score is three weighted signals with time decay - say, 0.5 times activation events, 0.3 times seat growth, 0.2 times advanced-feature use, each decaying weekly. Anyone can recompute it by hand from the event stream. That is the point: the moment the score needs a black box, nobody trusts the alert it fires.</p>
+      <p>The leakage exercise is the one that matters most. Tune the score on the same window you evaluate it on and it will look prophetic; evaluate on a held-out later window and watch the lift shrink. That gap is the honest measure of what your score knows.</p>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>GitHub repos to study</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/posthog/posthog" rel="noopener">posthog/posthog</a></div>
+      <div class="repo-why">Open-source product analytics: event capture, feature adoption, funnels, cohorts, retention. Reading its data model (events, persons, groups) is a direct lesson in the telemetry this stage scores.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/jitsucom/jitsu" rel="noopener">jitsucom/jitsu</a></div>
+      <div class="repo-why">Open-source event collection and routing (a Segment-style pipeline). Useful for seeing how product events get from SDK to warehouse cleanly before scoring.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="gtm-4"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="gtm-4:0"> Done</label></div>
+      <div>Given a synthetic event stream, propose an activation definition for a team tool (e.g. 'created a project AND invited a member within 7 days'). Compute which accounts activated.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Write activation as a SQL query over the synthetic stream first. If two reasonable people would compute different answers, tighten the definition.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="gtm-4:1"> Done</label></div>
+      <div>Build a transparent PQL score: three weighted signals with decay. Alert on a threshold, then backtest against later synthetic conversions and report precision.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Keep weights and decay constants in one config block so the backtest can vary them. Alert precision and recall against historical conversions beat any single accuracy number.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="gtm-4:2"> Done</label></div>
+      <div>Find the leakage: evaluate your score using data from the same window you tuned it on, then on a held-out later window. Write down the difference and what caused it.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Split the timeline before tuning: tune on earlier weeks, evaluate on later ones. Report both numbers; the delta is the lesson.</p></details>
+    </div>
+  </section>
+  
+  <section class="block">
+    <h2>Further reading</h2>
+    <ul class="res-list">
+      <li><a href="https://posthog.com/docs" rel="noopener">PostHog documentation: events, cohorts and retention</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/gtm-3.html">&larr; Lesson 3: AI SDRs and Hyper-Personalization</a>
+    <a href="/topics/gtm-5.html">Lesson 5: Usage-Based Pricing and Monetization &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="gtm"></span></div>
+    <div class="curric-sub" data-course-progress="gtm"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">Data foundations</div>
+    <a class="curric-item" data-node="gtm-1" href="/topics/gtm-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 1 &middot; 3 min</span><span class="ci-title">Data Infrastructure and Reverse ETL</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-2" href="/topics/gtm-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 2 &middot; 3 min</span><span class="ci-title">Signal and Intent Routing</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Signals and engagement</div>
+    <a class="curric-item" data-node="gtm-3" href="/topics/gtm-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 3 &middot; 3 min</span><span class="ci-title">AI SDRs and Hyper-Personalization</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item is-current" data-node="gtm-4" href="/topics/gtm-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 4 &middot; 3 min</span><span class="ci-title">PLG Telemetry and PQL Scoring</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Monetization and measurement</div>
+    <a class="curric-item" data-node="gtm-5" href="/topics/gtm-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 5 &middot; 3 min</span><span class="ci-title">Usage-Based Pricing and Monetization</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-6" href="/topics/gtm-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 6 &middot; 3 min</span><span class="ci-title">Multi-Touch Attribution and RevOps</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Customer lifecycle</div>
+    <a class="curric-item" data-node="gtm-7" href="/topics/gtm-7.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 7 &middot; 2 min</span><span class="ci-title">AI Sales Enablement and Coaching</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-8" href="/topics/gtm-8.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 8 &middot; 3 min</span><span class="ci-title">Predictive Churn and Net Revenue Retention</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-9" href="/topics/gtm-9.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 9 &middot; 3 min</span><span class="ci-title">Integration-Led Growth and Ecosystem GTM</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-10" href="/topics/gtm-10.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 10 &middot; 3 min</span><span class="ci-title">Automated Quarterly Business Reviews</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Advanced attribution and portfolio</div>
+    <a class="curric-item" data-node="gtm-11" href="/topics/gtm-11.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 11 &middot; 2 min</span><span class="ci-title">Dark Social and Community Attribution</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+    <a class="curric-item" data-node="gtm-12" href="/topics/gtm-12.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 12 &middot; 3 min</span><span class="ci-title">Public Teardowns and the Revenue Portfolio</span></span>
+      <span class="ci-vid" title="Video lesson available">&#9654;</span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
