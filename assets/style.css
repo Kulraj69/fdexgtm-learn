@@ -659,3 +659,13 @@ section.block { margin:2.4rem 0; }
 .catalog-h { margin-top:.4rem; }
 .track-card::before { height:100%; opacity:1; background:linear-gradient(165deg,var(--g1,#e0e7ff) 0%,var(--g2,#fce7f3) 38%,#fff 72%); }
 .track-card::after { right:-50px; top:-50px; }
+
+/* Quantum Computing with Cirq track */
+.pill-cirq { background: #cffafe; color: #155e75; }
+.track-card:has(.pill-cirq) { border-top-color: #0891b2; }
+.cc-cirq { --g1:#cffafe; --g2:#e0e7ff; --dot:#0891b2; }
+
+/* Code blocks in lesson worked examples */
+pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 0 0 0.9rem; }
+pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+p code, li code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
