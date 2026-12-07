@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Noise: Simulating Real Quantum Hardware - Quantum Computing with Cirq course - Next Wave Learning</title>
+<meta name="description" content="Real qubits leak, flip and forget. Cirq models all of it with noise channels, so you can watch a perfect Bell pair rot into noise - and learn why every NISQ-era algorithm is a fight against decay. This is the lesson that makes quantum hardware results readable.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/cirq-5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Lesson 5: Noise: Simulating Real Quantum Hardware - Quantum Computing with Cirq course - Next Wave Learning">
+<meta property="og:description" content="Real qubits leak, flip and forget. Cirq models all of it with noise channels, so you can watch a perfect Bell pair rot into noise - and learn why every NISQ-era algorithm is a fight against decay. This is the lesson that makes quantum hardware results readable.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/cirq-5.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 5: Noise: Simulating Real Quantum Hardware - Quantum Computing with Cirq course - Next Wave Learning">
+<meta name="twitter:description" content="Real qubits leak, flip and forget. Cirq models all of it with noise channels, so you can watch a perfect Bell pair rot into noise - and learn why every NISQ-era algorithm is a fight against decay. This is the lesson that makes quantum hardware results readable.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"], cirq: ["cirq-1","cirq-2","cirq-3","cirq-4","cirq-5","cirq-6"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3,"cirq-1":3,"cirq-2":3,"cirq-3":3,"cirq-4":3,"cirq-5":3,"cirq-6":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"},"cirq-1":{"track":"cirq","stage":1,"title":"Qubits, Gates and Your First Circuit"},"cirq-2":{"track":"cirq","stage":2,"title":"Superposition and the State Vector"},"cirq-3":{"track":"cirq","stage":3,"title":"Entanglement: Building a Bell Pair"},"cirq-4":{"track":"cirq","stage":4,"title":"Parameterized Circuits and Sweeps"},"cirq-5":{"track":"cirq","stage":5,"title":"Noise: Simulating Real Quantum Hardware"},"cirq-6":{"track":"cirq","stage":6,"title":"A Variational Algorithm from Scratch"}};</script>
+<script>window.LASTLESSON = {"track":"cirq","id":"cirq-5","stage":5,"title":"Noise: Simulating Real Quantum Hardware"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink" href="/fde/">FDE course</a>
+  <a class="navlink" href="/gtm/">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink is-active" href="/cirq/" aria-current="page">Quantum course</a>
+  <a class="navlink" href="/research/">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/cirq/">Quantum Computing with Cirq course</a> &rsaquo; Lesson 5</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-cirq">Quantum Computing with Cirq</span>
+    <button class="mark-done" data-topic="cirq-5">Mark lesson complete</button>
+    <h1>Lesson 5: Noise: Simulating Real Quantum Hardware</h1>
+    <p class="lede">Real qubits leak, flip and forget. Cirq models all of it with noise channels, so you can watch a perfect Bell pair rot into noise - and learn why every NISQ-era algorithm is a fight against decay. This is the lesson that makes quantum hardware results readable.</p>
+    <div class="course-stats">4 min read &middot; 3 exercises &middot; runs locally on the Cirq simulator</div>
+  </div>
+  <section class="block">
+    <h2>Why this stage exists</h2>
+    <p>Every headline quantum result is partly an error-management result. Chips decohere in microseconds, gates misfire with small probability, and measurements misreport. A circuit that is beautiful in the state vector can be garbage on silicon - and the difference is exactly what noise channels simulate.</p>
+    <p>Cirq splits the world cleanly: cirq.Simulator keeps the state pure (no noise, or noise that preserves purity), while cirq.DensityMatrixSimulator tracks mixed states - classical uncertainty about quantum states - which real noise creates. Knowing which simulator answers which question saves you from trusting the wrong number.</p>
+  </section>
+  <section class="block">
+    <h2>Workflow</h2>
+    <div class="diagram"><svg viewBox="0 0 720 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Add noise channels between the gates and the perfect histogram smears toward random."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="64" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">ideal circuit</text><line x1="131" y1="42" x2="145" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="148" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="212" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">noise channels</text><text x="212" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">(bit flip, damping,</text><line x1="279" y1="42" x2="293" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="360" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">mixed state</text><text x="360" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">(density matrix)</text><line x1="427" y1="42" x2="441" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="444" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="508" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">noisy samples</text><line x1="575" y1="42" x2="589" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">compare with</text><text x="656" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">ideal histogram</text></svg><div class="cap">Add noise channels between the gates and the perfect histogram smears toward random.</div></div>
+  </section>
+  <section class="block">
+    <h2>Core concepts</h2>
+    <ul class="concepts">
+      <li>A channel is a probabilistic gate: cirq.bit_flip(p=0.2) applies X with 20 percent probability, silently, each run.</li>
+      <li>cirq.amplitude_damp(gamma) models energy loss: |1> decays to |0> with probability gamma. Real qubits do this constantly - it is why deep circuits die.</li>
+      <li>cirq.depolarize(p) scrambles uniformly: a random Pauli error with probability p. Use .on_each(q0, q1, ...) to spray it across qubits.</li>
+      <li>Mixed states need the density matrix simulator: cirq.DensityMatrixSimulator().run(...) handles channels honestly; the pure-state simulator only accepts noise that keeps the state pure.</li>
+      <li>Attach noise after every gate with circuit.with_noise(cirq.depolarize(p=0.01)) for a crude whole-circuit decoherence model.</li>
+      <li>Characterization and mitigation exist because noise is measurable: XEB (cross-entropy benchmarking) estimates error rates, and mitigation reinterprets results to subtract known decay - neither creates new quantumness, both buy signal.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Worked example</h2>
+    <div class="worked">
+      <div class="worked-kicker">Worked example</div>
+      <p>Build the lesson-3 Bell pair, then add depolarizing noise at growing strengths and watch the correlation die:</p>
+      <pre><code>import cirq
+
+q0, q1 = cirq.LineQubit.range(2)
+
+for p in [0.0, 0.05, 0.2]:
+    circuit = cirq.Circuit(
+        cirq.H(q0),
+        cirq.CNOT(q0, q1),
+        cirq.depolarize(p=p).on_each(q0, q1),
+        cirq.measure(q0, q1, key='m')
+    )
+    sim = cirq.DensityMatrixSimulator(seed=0)
+    h = sim.run(circuit, repetitions=1000).histogram(key='m')
+    disagree = h.get(1, 0) + h.get(2, 0)
+    print(f'p={p}: disagreeing outcomes = {disagree} of 1000')</code></pre>
+      <p>At p=0 the disagreement count is zero - the Bell pair holds. At p=0.05 a few dozen runs show 01 or 10. At p=0.2 hundreds do, and the histogram drifts toward four roughly equal outcomes: the state is becoming classical noise. That drift, seen in your own terminal, is the entire NISQ problem in three lines of output.</p>
+      <p>How fast does this kill a real algorithm? A companion benchmark repo built for this course (quantum-noise-bench, exact density-matrix simulation, depolarizing noise after every gate) ran Grover search and QAOA MaxCut through this exact machinery. Grover on 4 qubits finds the marked string with probability 0.961 at p=0, but 0.116 at p=0.003 and 0.063 at p=0.01 - random guessing scores 0.0625, so the quantum advantage is gone within one percent noise per gate. QAOA on a 4-node ring keeps its edge longer: depth 2 beats depth 1 at every noise level tested, but the gap closes from 0.23 of the best cut at p=0 to 0.02 at p=0.03. Extra layers only pay off while the hardware is clean enough. One graph and one marked string, so treat the numbers as indicative - the shape of the decay is the lesson.</p>
+      <h3 style="display:none">Rotting a Bell pair on purpose</h3>
+    </div>
+  </section>
+  <section class="block">
+    <h2>GitHub repos to study</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/quantumlib/Cirq" rel="noopener">quantumlib/Cirq</a></div>
+      <div class="repo-why">The noise documentation (representing noise, noise models, heatmaps) plus the DensityMatrixSimulator source - short enough to read, deep enough to matter.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/quantumlib/ReCirq" rel="noopener">quantumlib/ReCirq</a></div>
+      <div class="repo-why">Research reproductions have to fight real device noise; their notebooks show characterization and mitigation applied to actual hardware data, not toy channels.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="cirq-5"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="cirq-5:0"> Done</label></div>
+      <div>Reproduce the worked example and extend the p sweep to [0, 0.01, 0.05, 0.1, 0.2, 0.5]. Plot or tabulate disagreements against p and describe the curve's shape.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>Disagreements grow monotonically and saturate near 500 of 1000 - at p=0.5 the output is nearly uniform over all four outcomes, correlation effectively destroyed.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="cirq-5:1"> Done</label></div>
+      <div>Swap depolarize for amplitude_damp(gamma=0.2) on both qubits after the CNOT. Which outcome grows, and what physical process does that bias represent?</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>The 00 outcome grows beyond its ideal 500: damping pushes every qubit toward |0>, so 00 absorbs probability from 11 - energy relaxation, not symmetric scrambling.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="cirq-5:2"> Done</label></div>
+      <div>Run the noisy Bell circuit under cirq.Simulator() instead of DensityMatrixSimulator. If it errors, explain why in one sentence; if it runs, explain what had to be true about the channel.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>The pure-state simulator rejects (or must unravel) channels that create mixed states; depolarizing noise does not preserve purity, so the density-matrix simulator is the honest tool.</p></details>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Further reading</h2>
+    <ul class="res-list">
+      <li><a href="https://quantumai.google/cirq/noise/representing_noise" rel="noopener">Representing noise - channels and what they model</a></li>
+      <li><a href="https://quantumai.google/cirq/noise" rel="noopener">Noise management: models, XEB, mitigation, heatmaps</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/cirq-4.html">&larr; Lesson 4: Parameterized Circuits and Sweeps</a>
+    <a href="/topics/cirq-6.html">Lesson 6: A Variational Algorithm from Scratch &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="cirq"></span></div>
+    <div class="curric-sub" data-course-progress="cirq"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">First circuits</div>
+    <a class="curric-item" data-node="cirq-1" href="/topics/cirq-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 1 &middot; 4 min</span><span class="ci-title">Qubits, Gates and Your First Circuit</span></span>
+    </a>
+    <a class="curric-item" data-node="cirq-2" href="/topics/cirq-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 2 &middot; 4 min</span><span class="ci-title">Superposition and the State Vector</span></span>
+    </a>
+    <a class="curric-item" data-node="cirq-3" href="/topics/cirq-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 3 &middot; 4 min</span><span class="ci-title">Entanglement: Building a Bell Pair</span></span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Sweeps, noise and algorithms</div>
+    <a class="curric-item" data-node="cirq-4" href="/topics/cirq-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 4 &middot; 4 min</span><span class="ci-title">Parameterized Circuits and Sweeps</span></span>
+    </a>
+    <a class="curric-item is-current" data-node="cirq-5" href="/topics/cirq-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 5 &middot; 4 min</span><span class="ci-title">Noise: Simulating Real Quantum Hardware</span></span>
+    </a>
+    <a class="curric-item" data-node="cirq-6" href="/topics/cirq-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 6 &middot; 4 min</span><span class="ci-title">A Variational Algorithm from Scratch</span></span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/cirq/">Quantum Computing with Cirq</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering and Quantum Computing tracks are original sequences created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

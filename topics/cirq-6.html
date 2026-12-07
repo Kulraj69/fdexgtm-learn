@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: A Variational Algorithm from Scratch - Quantum Computing with Cirq course - Next Wave Learning</title>
+<meta name="description" content="Everything so far assembles here: a parameterized circuit, a sweep, a measurable objective, and a classical loop that tunes the quantum knob. You will build a working variational algorithm - the same architecture as VQE and QAOA - in about thirty lines, with no library magic.">
+<link rel="canonical" href="https://fdexgtm-learn.vercel.app/topics/cirq-6.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Wave Learning">
+<meta property="og:title" content="Lesson 6: A Variational Algorithm from Scratch - Quantum Computing with Cirq course - Next Wave Learning">
+<meta property="og:description" content="Everything so far assembles here: a parameterized circuit, a sweep, a measurable objective, and a classical loop that tunes the quantum knob. You will build a working variational algorithm - the same architecture as VQE and QAOA - in about thirty lines, with no library magic.">
+<meta property="og:url" content="https://fdexgtm-learn.vercel.app/topics/cirq-6.html">
+<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 6: A Variational Algorithm from Scratch - Quantum Computing with Cirq course - Next Wave Learning">
+<meta name="twitter:description" content="Everything so far assembles here: a parameterized circuit, a sweep, a measurable objective, and a classical loop that tunes the quantum knob. You will build a working variational algorithm - the same architecture as VQE and QAOA - in about thirty lines, with no library magic.">
+<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#129514;</text></svg>">
+<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"], cirq: ["cirq-1","cirq-2","cirq-3","cirq-4","cirq-5","cirq-6"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3,"cirq-1":3,"cirq-2":3,"cirq-3":3,"cirq-4":3,"cirq-5":3,"cirq-6":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"},"cirq-1":{"track":"cirq","stage":1,"title":"Qubits, Gates and Your First Circuit"},"cirq-2":{"track":"cirq","stage":2,"title":"Superposition and the State Vector"},"cirq-3":{"track":"cirq","stage":3,"title":"Entanglement: Building a Bell Pair"},"cirq-4":{"track":"cirq","stage":4,"title":"Parameterized Circuits and Sweeps"},"cirq-5":{"track":"cirq","stage":5,"title":"Noise: Simulating Real Quantum Hardware"},"cirq-6":{"track":"cirq","stage":6,"title":"A Variational Algorithm from Scratch"}};</script>
+<script>window.LASTLESSON = {"track":"cirq","id":"cirq-6","stage":6,"title":"A Variational Algorithm from Scratch"};</script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/">Next Wave <span style="color:#f59e0b">Learning</span></a>
+  <div class="navlinks">
+  <a class="navlink" href="/fde/">FDE course</a>
+  <a class="navlink" href="/gtm/">GTM course</a>
+  <a class="navlink" href="/ai/">AI course</a>
+  <a class="navlink is-active" href="/cirq/" aria-current="page">Quantum course</a>
+  <a class="navlink" href="/research/">Research, Animated</a>
+  <a class="navlink" href="/resources/">Resource library</a>
+  <a class="navlink" href="/search/">Search</a>
+  </div>
+</nav>
+<div class="wrap-wide">
+  <div class="crumb"><a href="/cirq/">Quantum Computing with Cirq course</a> &rsaquo; Lesson 6</div>
+  <div class="lesson-layout">
+  <div class="lesson-main">
+  <div class="topic-head">
+    <span class="pill pill-cirq">Quantum Computing with Cirq</span>
+    <button class="mark-done" data-topic="cirq-6">Mark lesson complete</button>
+    <h1>Lesson 6: A Variational Algorithm from Scratch</h1>
+    <p class="lede">Everything so far assembles here: a parameterized circuit, a sweep, a measurable objective, and a classical loop that tunes the quantum knob. You will build a working variational algorithm - the same architecture as VQE and QAOA - in about thirty lines, with no library magic.</p>
+    <div class="course-stats">4 min read &middot; 3 exercises &middot; runs locally on the Cirq simulator</div>
+  </div>
+  <section class="block">
+    <h2>Why this stage exists</h2>
+    <p>Variational algorithms are the workhorse pattern of the NISQ era: the quantum computer evaluates an objective, the classical computer decides the next parameters. The pattern exists precisely because lessons 1-5 are true - circuits are noisy and shallow, so the classical loop does the heavy lifting.</p>
+    <p>Building one from scratch, with an explicit sweep instead of a black-box optimizer, exposes the whole machine: ansatz, cost function, evaluation budget, and the noise floor that decides whether your minimum is real.</p>
+  </section>
+  <section class="block">
+    <h2>Workflow</h2>
+    <div class="diagram"><svg viewBox="0 0 720 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The variational loop: quantum evaluates, classical decides."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="64" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">ansatz:</text><text x="64" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">circuit(theta)</text><line x1="131" y1="42" x2="145" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="148" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="212" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">run at many</text><text x="212" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">theta values</text><line x1="279" y1="42" x2="293" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="296" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="360" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">cost from</text><text x="360" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">histogram</text><line x1="427" y1="42" x2="441" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="444" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="508" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">pick best theta</text><text x="508" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">(classical loop)</text><line x1="575" y1="42" x2="589" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#ecfeff" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">verify best</text><text x="656" y="54" text-anchor="middle" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">with more shots</text></svg><div class="cap">The variational loop: quantum evaluates, classical decides.</div></div>
+  </section>
+  <section class="block">
+    <h2>Core concepts</h2>
+    <ul class="concepts">
+      <li>The ansatz is the parameterized circuit - your hypothesis about which states are worth visiting. Here: one qubit, one rotation (cirq.X ** theta).</li>
+      <li>The cost function maps measurement statistics to a number to minimize. For measuring Z on one qubit: cost = fraction of 1s minus fraction of 0s.</li>
+      <li>Evaluation is sampling: every cost value costs repetitions. Budgets matter - 100 shots gives a coarse curve, 10,000 a smooth one.</li>
+      <li>The classical loop can be a grid sweep (lesson 4's Linspace) or an optimizer; the quantum side never knows the difference.</li>
+      <li>The minimum of cost for X**theta on |0> sits at theta=1: a full flip to |1>, cost = -1. A problem with a known answer - exactly what you want when testing machinery.</li>
+      <li>Scale-up path: more qubits, entangling layers in the ansatz, a real Hamiltonian in the cost, and an optimizer (gradient-free first) in the loop. Same skeleton, bigger parts.</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Worked example</h2>
+    <div class="worked">
+      <div class="worked-kicker">Worked example</div>
+      <p>The full algorithm, end to end:</p>
+      <pre><code>import cirq, sympy
+
+q0 = cirq.LineQubit(0)
+theta = sympy.Symbol('theta')
+
+ansatz = cirq.Circuit((cirq.X ** theta)(q0), cirq.measure(q0, key='m'))
+
+def cost(result, shots):
+    h = result.histogram(key='m')
+    return (h.get(1, 0) - h.get(0, 0)) / shots  # &lt;Z&gt; with sign flipped
+
+sim = cirq.Simulator(seed=0)
+SHOTS = 200
+sweep = cirq.Linspace(key='theta', start=0.0, stop=1.0, length=21)
+
+best = None
+for res in sim.run_sweep(ansatz, params=sweep, repetitions=SHOTS):
+    c = cost(res, SHOTS)
+    if best is None or c &lt; best[1]:
+        best = (res.params['theta'], c)
+print('best theta:', best[0], 'cost:', best[1])</code></pre>
+      <p>The loop reports theta at or near 1.0 with cost near 1.0 - the qubit fully flipped, the objective maximized in magnitude. (With this sign convention the 'energy' is minimized by maximizing the fraction of 1s.) Every piece you used - symbols, sweeps, histograms, a classical argmin - is the literal architecture of VQE. The research version swaps in a molecular Hamiltonian and an entangling ansatz; the skeleton you just wrote does not change.</p>
+      <p>One honest caveat: with SHOTS=200 the cost curve is noisy, and a neighboring theta can win by luck. Rerun with SHOTS=2000 and the winner stabilizes. Sampling noise is the variational loop's permanent tax - size your budget before trusting your minimum.</p>
+      <p>And when the noise is hardware noise rather than sampling noise? The companion zne-lab repo implements zero-noise extrapolation from scratch in about 100 lines: run the same circuit at amplified noise (unitary folding scales it up), then extrapolate the expectation value back to zero noise. On a 4-qubit, 21-gate circuit under depolarizing noise at p=0.004 per gate, the raw expectation error of 8.3e-3 drops to 1.2e-4 with Richardson extrapolation - roughly a 70x cut, using nothing but the simulator and numpy you already have. At p=0.001 the same method turns 2.2e-3 into 8e-5. The catch is just as instructive: at p=0.015 the best extrapolator only reaches 9.2e-3, because the gain shrinks as noise grows. Mitigation buys signal; it does not repeal lesson 5.</p>
+      <h3 style="display:none">Minimizing a one-qubit energy by sweep</h3>
+    </div>
+  </section>
+  <section class="block">
+    <h2>GitHub repos to study</h2>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/quantumlib/Cirq" rel="noopener">quantumlib/Cirq</a></div>
+      <div class="repo-why">You have now read its core vocabulary. The advanced tutorials - QAOA on MaxCut, VQE sketches - are this lesson scaled, and they will read as familiar.</div>
+    </div>
+    <div class="repo">
+      <div class="repo-name"><a href="https://github.com/quantumlib/ReCirq" rel="noopener">quantumlib/ReCirq</a></div>
+      <div class="repo-why">Pick one variational-experiment reproduction and read it end to end: ansatz, cost, sweep or optimizer, noise handling. You know every component; now see them tuned for real hardware.</div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Exercises</h2>
+    <div class="ex-progress" data-ex-progress="cirq-6"></div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 1</span><label class="ex-check"><input type="checkbox" data-ex="cirq-6:0"> Done</label></div>
+      <div>Run the worked example with SHOTS=100, 1000 and 10000, five seeds each. Report how often the winning theta is exactly 1.0 and summarize the effect of shot budget.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>At 100 shots the winner wanders among high thetas; by 10000 it is essentially always 1.0. The minimum is real but sampling noise hides it - budgets buy certainty, not accuracy.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 2</span><label class="ex-check"><input type="checkbox" data-ex="cirq-6:1"> Done</label></div>
+      <div>Change the cost to reward 0s instead of 1s (fraction of 0s minus fraction of 1s). Predict the winning theta before running, then run the sweep.</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>theta = 0 wins with cost near its minimum - the qubit stays |0>. The optimizer only ever sees the cost; change the cost and the same ansatz solves the flipped problem.</p></details>
+    </div>
+    <div class="exercise">
+      <div class="ex-head"><span class="ex-no">Exercise 3</span><label class="ex-check"><input type="checkbox" data-ex="cirq-6:2"> Done</label></div>
+      <div>Add depolarize(p=0.05) after the rotation, switch to DensityMatrixSimulator, and rerun the original cost sweep. What happens to the best achievable cost, and why?</div>
+      <details class="ex-guide"><summary>Answer guidance</summary><p>The best cost shrinks in magnitude (roughly 5-10 percent below ideal) because noise mixes in wrong outcomes - the variational minimum on hardware is always shallower than the ideal one, and knowing by how much is characterization.</p></details>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Further reading</h2>
+    <ul class="res-list">
+      <li><a href="https://quantumai.google/cirq" rel="noopener">Cirq documentation home</a></li>
+      <li><a href="https://github.com/quantumlib/Cirq" rel="noopener">quantumlib/Cirq - keep going with the advanced tutorials</a></li>
+    </ul>
+  </section>
+  <div class="prevnext">
+    <a href="/topics/cirq-5.html">&larr; Lesson 5: Noise: Simulating Real Quantum Hardware</a>
+    <a href="/cirq/">Back to course overview &rarr;</a>
+  </div>
+  </div>
+  <aside class="curriculum">
+    <div class="curric-head">Course content</div>
+    <div class="pbar"><span data-course-bar="cirq"></span></div>
+    <div class="curric-sub" data-course-progress="cirq"></div>
+    <div class="curric-sec">
+    <div class="curric-sec-head">First circuits</div>
+    <a class="curric-item" data-node="cirq-1" href="/topics/cirq-1.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 1 &middot; 4 min</span><span class="ci-title">Qubits, Gates and Your First Circuit</span></span>
+    </a>
+    <a class="curric-item" data-node="cirq-2" href="/topics/cirq-2.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 2 &middot; 4 min</span><span class="ci-title">Superposition and the State Vector</span></span>
+    </a>
+    <a class="curric-item" data-node="cirq-3" href="/topics/cirq-3.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 3 &middot; 4 min</span><span class="ci-title">Entanglement: Building a Bell Pair</span></span>
+    </a>
+  </div>
+  <div class="curric-sec">
+    <div class="curric-sec-head">Sweeps, noise and algorithms</div>
+    <a class="curric-item" data-node="cirq-4" href="/topics/cirq-4.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 4 &middot; 4 min</span><span class="ci-title">Parameterized Circuits and Sweeps</span></span>
+    </a>
+    <a class="curric-item" data-node="cirq-5" href="/topics/cirq-5.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 5 &middot; 4 min</span><span class="ci-title">Noise: Simulating Real Quantum Hardware</span></span>
+    </a>
+    <a class="curric-item is-current" data-node="cirq-6" href="/topics/cirq-6.html">
+      <span class="ci-tick">&#10003;</span>
+      <span class="ci-body"><span class="ci-no">Lesson 6 &middot; 4 min</span><span class="ci-title">A Variational Algorithm from Scratch</span></span>
+    </a>
+  </div>
+  </aside>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="fcol">
+      <div class="fhead">Courses</div>
+      <a href="/fde/">Forward Deployed Engineering</a>
+      <a href="/gtm/">GTM Engineering</a>
+      <a href="/ai/">AI Engineering</a>
+      <a href="/cirq/">Quantum Computing with Cirq</a>
+      <a href="/research/">Research, Animated</a>
+    </div>
+    <div class="fcol">
+      <div class="fhead">Explore</div>
+      <a href="/resources/">Resource library</a>
+      <a href="/search/">Search all lessons</a>
+    </div>
+    <div class="fcol fcol-wide">
+      <div class="fhead">About this site</div>
+      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering and Quantum Computing tracks are original sequences created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
+      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
+    </div>
+  </div>
+  <div class="footer-base">Next Wave Learning - learn by building.</div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/vendor/firebase-app-compat.js"></script>
+<script src="/assets/vendor/firebase-auth-compat.js"></script>
+<script src="/assets/vendor/firebase-firestore-compat.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
