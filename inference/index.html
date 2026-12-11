@@ -244,31 +244,59 @@
 </footer>
 <script>
 (function(){
-  var KEY='ff.inference.done';
-  var done={};
-  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){done={};}
-  var boxes=[].slice.call(document.querySelectorAll('[data-stage]'));
+  // Progress is stored in the same keys the rest of the site reads, so this
+  // course shows up in "Continue where you left off" and in the home page
+  // progress bars. The old per-page key is migrated once.
+  var PROG='learninglab-progress', LAST='learninglab-last', OLD='ff.inference.done';
+  var prog={}, last={};
+  try{prog=JSON.parse(localStorage.getItem(PROG)||'{}')||{};}catch(e){prog={};}
+  try{last=JSON.parse(localStorage.getItem(LAST)||'{}')||{};}catch(e){last={};}
+  try{
+    var old=JSON.parse(localStorage.getItem(OLD)||'{}')||{};
+    Object.keys(old).forEach(function(k){ if(old[k] && !prog['inf-'+k]) prog['inf-'+k]=true; });
+    localStorage.setItem(PROG,JSON.stringify(prog));
+    localStorage.removeItem(OLD);
+  }catch(e){}
+  var cards=[].slice.call(document.querySelectorAll('.inf-stage'));
+  function num(card){ return card.id.replace(/^s/,''); }
+  function titleOf(card){ var h=card.querySelector('h3'); return h?h.textContent.trim():''; }
+  function remember(card){
+    var n=num(card);
+    last.inf={track:'inf',id:'inf-'+n,stage:parseInt(n,10),title:titleOf(card),url:'/inference/#s'+n};
+    try{localStorage.setItem(LAST,JSON.stringify(last));}catch(e){}
+  }
   function paint(){
     var n=0;
-    boxes.forEach(function(b){
-      var on=!!done[b.getAttribute('data-stage')];
-      b.checked=on;
-      var card=b.closest('.inf-stage');
-      if(card) card.classList.toggle('done',on);
+    cards.forEach(function(card){
+      var on=!!prog['inf-'+num(card)];
+      var box=card.querySelector('input[data-stage]');
+      if(box) box.checked=on;
+      card.classList.toggle('done',on);
       if(on) n++;
     });
     var c=document.getElementById('inf-count'), f=document.getElementById('inf-fill');
-    if(c) c.textContent=n+' of 12 stages done';
-    if(f) f.style.width=(n/12*100)+'%';
+    if(c) c.textContent=n+' of '+cards.length+' stages done';
+    if(f) f.style.width=(cards.length?(n/cards.length*100):0)+'%';
   }
-  boxes.forEach(function(b){
-    b.addEventListener('change',function(){
-      done[b.getAttribute('data-stage')]=b.checked;
-      try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+  cards.forEach(function(card){
+    var box=card.querySelector('input[data-stage]');
+    if(!box) return;
+    box.addEventListener('change',function(){
+      var k='inf-'+num(card);
+      if(box.checked) prog[k]=true; else delete prog[k];
+      try{localStorage.setItem(PROG,JSON.stringify(prog));}catch(e){}
+      remember(card);
       paint();
     });
   });
   paint();
+  // Where they left off: the first stage not yet done, so the home page can
+  // offer to continue this course.
+  var first=null;
+  cards.forEach(function(card){ if(!first && !prog['inf-'+num(card)]) first=card; });
+  if(first) remember(first);
+  var m=(location.hash||'').match(/^#s(\d+)$/);
+  if(m){ var t=document.getElementById('s'+m[1]); if(t) t.scrollIntoView(); }
 })();
 </script>
 </body>
