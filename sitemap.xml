@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fdexgtm-learn.vercel.app/</loc></url>
+  <url><loc>https://fdexgtm-learn.vercel.app/inference/</loc></url>
   <url><loc>https://fdexgtm-learn.vercel.app/fde/</loc></url>
   <url><loc>https://fdexgtm-learn.vercel.app/gtm/</loc></url>
   <url><loc>https://fdexgtm-learn.vercel.app/ai/</loc></url>
@@ -51,4 +52,3 @@
   <url><loc>https://fdexgtm-learn.vercel.app/topics/cirq-5.html</loc></url>
   <url><loc>https://fdexgtm-learn.vercel.app/topics/cirq-6.html</loc></url>
 </urlset>
-
