@@ -290,11 +290,12 @@
     });
   });
   paint();
-  // Where they left off: the first stage not yet done, so the home page can
-  // offer to continue this course.
+  // Where they left off. Keep an existing marker unless that stage is now done,
+  // so revisiting the page does not drag the home page back to stage 1.
   var first=null;
   cards.forEach(function(card){ if(!first && !prog['inf-'+num(card)]) first=card; });
-  if(first) remember(first);
+  var cur=last.inf;
+  if(first && (!cur || prog['inf-'+cur.stage])) remember(first);
   var m=(location.hash||'').match(/^#s(\d+)$/);
   if(m){ var t=document.getElementById('s'+m[1]); if(t) t.scrollIntoView(); }
 })();
