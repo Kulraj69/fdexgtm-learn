@@ -106,7 +106,7 @@
       if (done === ids.length) return;
       cards.push(
         '<a class="continue-card" href="/topics/' + l.id + '.html">' +
-        '<span class="cc-k">Continue ' + ({fde: 'FDE', gtm: 'GTM', ai: 'AI', research: 'Research'})[c] + '</span>' +
+        '<span class="cc-k">Continue ' + ({fde:'FDE',gtm:'GTM',ai:'AI',research:'Research',cirq:'Cirq'})[c] + '</span>' +
         '<span class="cc-t">Lesson ' + l.stage + ': ' + escHtml(l.title) + '</span>' +
         '<span class="cc-p">' + done + ' of ' + ids.length + ' lessons complete</span></a>'
       );
