@@ -31,6 +31,17 @@
   var EXERCISES = window.EXERCISES || {};
   var META = window.LESSON_META || {};
 
+  // Course display names. A track that is not listed here still gets a readable
+  // label, so a missing key can never print the string "undefined".
+  var COURSE_NAMES = window.COURSE_NAMES || {};
+  var COURSE_LABELS = { fde: 'FDE', gtm: 'GTM', ai: 'AI', research: 'Research', cirq: 'Cirq', inf: 'Inference' };
+  var COURSE_NOUNS = { inf: 'stages' };
+  function courseLabel(c) {
+    var l = COURSE_LABELS[c] || COURSE_NAMES[c] || String(c).replace(/[-_]+/g, ' ');
+    return l.charAt(0).toUpperCase() + l.slice(1);
+  }
+  function courseNoun(c) { return COURSE_NOUNS[c] || 'lessons'; }
+
   function paintNodes() {
     document.querySelectorAll('[data-node]').forEach(function (n) {
       if (progress[n.getAttribute('data-node')]) n.classList.add('is-done');
@@ -47,9 +58,9 @@
         b.style.width = pct + '%';
       });
       document.querySelectorAll('[data-course-progress="' + c + '"]').forEach(function (el) {
-        el.textContent = done === 0 ? 'Not started - ' + ids.length + ' lessons'
-          : done === ids.length ? 'Course complete - ' + done + ' of ' + ids.length + ' lessons'
-          : done + ' of ' + ids.length + ' lessons complete (' + pct + '%)';
+        el.textContent = done === 0 ? 'Not started - ' + ids.length + ' ' + courseNoun(c)
+          : done === ids.length ? 'Course complete - ' + done + ' of ' + ids.length + ' ' + courseNoun(c)
+          : done + ' of ' + ids.length + ' ' + courseNoun(c) + ' complete (' + pct + '%)';
       });
     });
   }
@@ -104,11 +115,12 @@
       var ids = COURSES[c];
       var done = ids.filter(function (id) { return progress[id]; }).length;
       if (done === ids.length) return;
+      var href = l.url || ('/topics/' + l.id + '.html');
       cards.push(
-        '<a class="continue-card" href="/topics/' + l.id + '.html">' +
-        '<span class="cc-k">Continue ' + ({fde:'FDE',gtm:'GTM',ai:'AI',research:'Research',cirq:'Cirq'})[c] + '</span>' +
-        '<span class="cc-t">Lesson ' + l.stage + ': ' + escHtml(l.title) + '</span>' +
-        '<span class="cc-p">' + done + ' of ' + ids.length + ' lessons complete</span></a>'
+        '<a class="continue-card" href="' + escHtml(href) + '">' +
+        '<span class="cc-k">Continue ' + escHtml(courseLabel(c)) + '</span>' +
+        '<span class="cc-t">' + (courseNoun(c) === 'lessons' ? 'Lesson ' : 'Stage ') + l.stage + ': ' + escHtml(l.title) + '</span>' +
+        '<span class="cc-p">' + done + ' of ' + ids.length + ' ' + courseNoun(c) + ' complete</span></a>'
       );
     });
     if (cards.length) {
