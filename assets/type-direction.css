@@ -41,3 +41,13 @@ a { color: inherit; }
 /* no gradient wash anywhere */
 .hero { background: none !important; margin-bottom: 4px; }
 .wrap { padding-top: 26px; }
+
+/* Keep the nav on one row on a phone: brand, the three links, then Sign in. */
+@media (max-width: 480px) {
+  .topnav { flex-wrap: nowrap; align-items: center; gap: 0 6px; padding: 8px 10px; min-height: 48px; }
+  .topnav .brand { width: auto; margin-right: auto; margin-bottom: 0; font-size: 15px; white-space: nowrap; }
+  .topnav .navlinks { flex-wrap: nowrap; overflow-x: visible; gap: 0; }
+  .topnav a.navlink { font-size: 11px; padding: 4px 5px; white-space: nowrap; }
+  .topnav .auth-slot { margin-left: 2px; }
+  .topnav .auth-btn, .topnav .auth-chip { font-size: 11px; padding: 4px 8px; }
+}
