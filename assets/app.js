@@ -114,6 +114,7 @@
       if (!l) return;
       var ids = COURSES[c];
       var done = ids.filter(function (id) { return progress[id]; }).length;
+      if (done === 0) return; // nothing started in this track yet: it is not "where you left off"
       if (done === ids.length) return;
       var href = l.url || ('/topics/' + l.id + '.html');
       cards.push(
@@ -125,6 +126,9 @@
     });
     if (cards.length) {
       cont.innerHTML = '<h2 class="catalog-h">Continue where you left off</h2><div class="continue-cards">' + cards.join('') + '</div>';
+    } else {
+      var contWrap = cont.closest('.continue-wrap');
+      if (contWrap) contWrap.hidden = true;
     }
   }
 
