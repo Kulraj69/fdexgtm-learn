@@ -1,0 +1,43 @@
+/* Direction A - Editorial. Instrument Serif display + Inter text. Hairline rows, no chrome. */
+body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #1c1917; line-height: 1.65; }
+a { color: inherit; }
+.topnav { background: #fff; color: #1c1917; border-bottom: 1px solid #e7e5e4; padding: 14px 20px; }
+.topnav .brand { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 22px; letter-spacing: 0; color: #1c1917; }
+.topnav .brand span { color: #1c1917 !important; }
+.topnav a.navlink { color: #57534e; font-size: 14px; }
+.topnav a.navlink:hover { color: #1c1917; }
+.hero { padding: 40px 20px 10px; text-align: left; }
+.hero .eyebrow { display: block; background: none; padding: 0; border-radius: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a8a29e; font-weight: 500; }
+.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.02; letter-spacing: -0.015em; margin: 12px 0 16px; max-width: none; color: #1c1917; }
+.hero p.sub { font-size: 16px; line-height: 1.62; color: #57534e; max-width: none; margin: 0 0 26px; }
+.hero-search { display: flex; gap: 8px; max-width: none; background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; }
+.hero-search input { flex: 1; height: 46px; border: 1px solid #d6d3d1; border-radius: 0; padding: 0 12px; font-size: 15px; background: #fff; }
+.hero-search button { height: 46px; border: 0; border-radius: 0; background: #1c1917; color: #fff; font-size: 14px; font-weight: 500; padding: 0 18px; }
+.wrap { max-width: 680px; padding: 34px 20px 56px; }
+.catalog-h { font-family: "Instrument Serif", Georgia, serif; font-size: 28px; font-weight: 400; letter-spacing: -0.01em; border: 0; padding: 0; margin: 0 0 2px; }
+.track-cards { display: block; grid-template-columns: none; gap: 0; margin: 0; }
+.track-card { display: block; position: static; min-height: 0; border: 0; border-top: 1px solid #e7e5e4; border-radius: 0; box-shadow: none; background: #fff; padding: 24px 0 26px; margin: 0; }
+.track-card::before, .track-card::after { content: none !important; display: none !important; }
+.track-card:hover { transform: none; box-shadow: none; border-color: #e7e5e4; }
+.track-card .pill, .track-card .pbar { display: none; }
+.track-card h2 { font-family: "Instrument Serif", Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 8px; }
+.track-card p { font-size: 15px; line-height: 1.62; color: #57534e; margin: 0; }
+.track-meta { display: block; margin: 14px 0 0; padding: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #a8a29e; }
+.track-meta span { display: inline; }
+.track-meta span::before { content: none; }
+.track-meta span + span::before { content: " / "; color: #d6d3d1; }
+.track-card .go { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 400; color: #1c1917; text-decoration: underline; text-underline-offset: 3px; }
+.track-card:hover .go { color: #1c1917; }
+.curric-sub { font-size: 12px; color: #a8a29e; margin-top: 8px; }
+
+/* empty continue wrapper must not hold space */
+.continue-wrap:has([data-continue]:empty) { display: none; }
+.continue-wrap { padding-top: 0; padding-bottom: 0; }
+/* the separator must not inherit the dot box from the base sheet */
+.track-meta span + span::before { background: none; width: auto; height: auto; border-radius: 0; }
+.topnav { align-items: baseline; gap: 8px 20px; }
+.topnav .navlinks { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+
+/* no gradient wash anywhere */
+.hero { background: none !important; margin-bottom: 4px; }
+.wrap { padding-top: 26px; }
