@@ -18,7 +18,7 @@ h2{font-size:34px;font-weight:500;margin:8px 0 8px}.sub{color:var(--mut);max-wid
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
 button{font:13px ui-monospace,monospace;padding:8px 14px;border:1px solid var(--ink);background:transparent;border-radius:999px;cursor:pointer}
 button.on{background:var(--ink);color:var(--paper)}
-.course{display:grid;grid-template-columns:64px 1fr 180px 120px;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.course{display:grid;grid-template-columns:44px minmax(0,1fr) 180px max-content;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
 .num{font:13px ui-monospace,monospace;color:var(--acc);padding-top:6px}
 .course h3{margin:0 0 6px;font-size:24px;font-weight:500}.course p{margin:0;color:var(--mut);max-width:620px}
 .meta{font:12px ui-monospace,monospace;color:var(--mut);line-height:1.9}.open{font:13px ui-monospace,monospace;text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
@@ -39,18 +39,16 @@ header{transition:box-shadow .3s,background .3s}header.scrolled{box-shadow:0 8px
 .hero{position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(179,71,0,.16),transparent 65%);top:-220px;right:-120px;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
 .hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(23,107,58,.12),transparent 65%);bottom:-200px;left:-80px;animation:drift 11s ease-in-out infinite alternate-reverse;pointer-events:none}
 @keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
-h1 .word{display:inline-block;opacity:0;transform:translateY(24px) rotate(1deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+/* Keep text readable during startup, including long sections that never reach 10% visibility. */
+h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere }
+.hero h1 { line-height: 1.07 }
+section[id] { scroll-margin-top: 76px }
 .loop div{transition:transform .35s,background .35s;position:relative;z-index:1}.loop div:hover{transform:translateY(-5px);background:#fff;box-shadow:0 14px 30px rgba(22,21,15,.08)}
 button{transition:all .25s}button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(22,21,15,.12)}button:active{transform:scale(.97)}
 button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.course{transition:background .3s,padding .3s;animation:courseIn .5s both}
-@keyframes courseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.course:hover{background:rgba(255,253,248,.85);padding-left:14px;padding-right:14px}
-.course h3{transition:color .25s,transform .25s}.course:hover h3{color:var(--acc);transform:translateX(4px)}
-.open{transition:letter-spacing .25s,color .25s}.open:hover{letter-spacing:.03em;color:var(--acc)}
+.course { transition: background .2s }
+.course:hover, .course:focus-within { background:var(--card) }
+.course:hover h3, .course:focus-within h3, .open:hover { color:var(--acc) }
 .step{transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
 .step:before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .45s}
 .step:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(22,21,15,.1);border-color:#c9bda3}.step:hover:before{transform:scaleX(1)}
@@ -63,7 +61,7 @@ textarea{transition:border-color .25s,box-shadow .25s}textarea:focus{border-colo
 .ticker span{display:inline-block;animation:tick 28s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal,h1 .word{opacity:1;transform:none}}
-@media(max-width:800px){.loop,.seq,.grid{grid-template-columns:1fr}.course{grid-template-columns:40px 1fr}.meta,.open{grid-column:2}.links{display:none}}
+@media(max-width:800px){.loop,.seq,.grid{grid-template-columns:1fr}.course{grid-template-columns:28px minmax(0,1fr)}.meta,.open{grid-column:2;justify-self:start}.links{display:none}}
 
 .breadcrumb{font:12px ui-monospace,monospace;color:var(--mut);padding:18px 0 0}.breadcrumb a{text-decoration:none}
 .answer{border-left:3px solid var(--acc);padding:4px 0 4px 18px;font-size:19px;max-width:760px}
@@ -118,3 +116,47 @@ header.ff-header nav.ff-nav{position:relative}
 @media(max-width:480px){.loop{grid-template-columns:1fr}.loop div{border-right:0}.course h3{font-size:22px}}
 
 .link-list .cta{color:var(--card);background:var(--ink)}
+
+/* Course directory */
+header.ff-header nav.ff-nav { padding-inline:max(24px, (100% - 1072px)/2) }
+.home .hero { display:grid; grid-template-columns: 1.42fr 1fr; gap:5%; align-items:center; overflow:visible }
+.home .hero::before, .home .hero::after { content:none }
+.home h1 { max-width:16ch; margin:18px 0 }
+.home .lede { font-size:clamp(1rem,1.5vw,1.125rem); max-width:54ch; margin:0 0 24px; color:#504a40 }
+.home .link-list { align-items:center; gap:12px 24px; font:14px/1.5 var(--ff-mono) }
+.home .cta { padding:15px 22px }
+.home .cta:hover { background:var(--acc) }
+.method { list-style:none; margin:0; padding:4px 24px; background:var(--card); border:1px solid var(--line); border-radius:12px; counter-reset:phase }
+.method li { position:relative; padding:16px 0 16px 48px; color:var(--mut); font-size:15px; line-height:1.45; counter-increment:phase }
+.method li + li { border-top:1px solid var(--line) }
+.method li::before { content:counter(phase,decimal-leading-zero); position:absolute; left:0; top:18px; background:var(--ff-soft); color:var(--acc); border-radius:50%; text-align:center; width:34px; font:13px/34px var(--ff-mono) }
+.method b { display:block; color:var(--ink); font:500 23px/1.2 var(--ff-display); margin-bottom:3px }
+.home section { padding:36px 0 }
+.home h2 { line-height:1.15; font-size:clamp(30px,4vw,44px) }
+.home .sub { margin:8px 0 22px }
+.home .course { align-items:center }
+.home .course h3 { line-height:1.2; font-size:clamp(23px,2.1vw,28px) }
+.home .course p { font-size:15px; line-height:1.55 }
+.home .open { padding:10px 12px; color:var(--acc); border:1px solid var(--line); border-radius:6px }
+.home .open:hover { background:var(--ff-soft); border-color:var(--acc) }
+@media(max-width:800px) {
+  header.ff-header nav.ff-nav { padding-inline:16px }
+  header.ff-header nav.ff-nav .navlinks { display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 6px }
+  header.ff-header nav.ff-nav .navlink { text-align:center; padding:11px 0 }
+  .home .hero { grid-template-columns:minmax(0,1fr); gap:28px; padding:32px 0 }
+  .hero h1 { font-size:clamp(2.125rem,9vw,3.5rem) }
+  .method { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; padding:4px 16px }
+  .method li:nth-child(2) { border:0 }
+  .home .course { align-items:start; gap:10px }
+  .home .course .num { padding-top:2px }
+  .home .open { padding:12px 14px }
+}
+@media(max-width:560px) {
+  .method { display:block }
+  .method li:nth-child(2) { border-top:1px solid var(--line) }
+  .method li { padding-block:12px }
+  .home .link-list a { padding-block:13px }
+  .home .link-list { gap:4px 18px }
+  .home .course { grid-template-columns:minmax(0,1fr) }
+  .home .course .meta, .home .course .open { grid-column:1 }
+}
