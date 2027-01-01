@@ -32,9 +32,41 @@ button.on{background:var(--ink);color:var(--paper)}
 .progress{height:8px;background:#e9e2d2;margin:12px 0}.bar{height:100%;background:var(--acc);width:0;transition:.3s}
 .check{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 footer{padding:36px 0 56px;color:var(--mut);font-size:14px}
+
+html{scroll-behavior:smooth}::selection{background:#b34700;color:#fff}
+#scrollbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#b34700,#e07a2f,#176b3a);width:0;z-index:50}
+header{transition:box-shadow .3s,background .3s}header.scrolled{box-shadow:0 8px 30px rgba(22,21,15,.08);background:rgba(250,248,242,.92);backdrop-filter:blur(10px)}
+.links a{position:relative;padding:4px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--acc);transition:width .3s}.links a:hover:after{width:100%}
+.hero{position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(179,71,0,.16),transparent 65%);top:-220px;right:-120px;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(23,107,58,.12),transparent 65%);bottom:-200px;left:-80px;animation:drift 11s ease-in-out infinite alternate-reverse;pointer-events:none}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+h1 .word{display:inline-block;opacity:0;transform:translateY(24px) rotate(1deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.loop div{transition:transform .35s,background .35s;position:relative;z-index:1}.loop div:hover{transform:translateY(-5px);background:#fff;box-shadow:0 14px 30px rgba(22,21,15,.08)}
+button{transition:all .25s}button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(22,21,15,.12)}button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.course{transition:background .3s,padding .3s;animation:courseIn .5s both}
+@keyframes courseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.course:hover{background:rgba(255,253,248,.85);padding-left:14px;padding-right:14px}
+.course h3{transition:color .25s,transform .25s}.course:hover h3{color:var(--acc);transform:translateX(4px)}
+.open{transition:letter-spacing .25s,color .25s}.open:hover{letter-spacing:.03em;color:var(--acc)}
+.step{transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
+.step:before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.step:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(22,21,15,.1);border-color:#c9bda3}.step:hover:before{transform:scaleX(1)}
+.panel{transition:transform .35s,box-shadow .35s}.panel:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(22,21,15,.09)}
+textarea{transition:border-color .25s,box-shadow .25s}textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(179,71,0,.12);outline:none}
+.bar{transition:width .6s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#b34700,#e07a2f)}
+.check{transition:opacity .3s,transform .3s;cursor:pointer}.check:hover{transform:translateX(4px)}
+.check.done{opacity:.55;text-decoration:line-through}
+#verdict{transition:opacity .3s}.ticker{overflow:hidden;border-bottom:1px solid var(--line);padding:10px 0;font:12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.ticker span{display:inline-block;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal,h1 .word{opacity:1;transform:none}}
 @media(max-width:800px){.loop,.seq,.grid{grid-template-columns:1fr}.course{grid-template-columns:40px 1fr}.meta,.open{grid-column:2}.links{display:none}}
-</style></head><body>
-<header><div class="wrap"><nav><b>frontier·fieldwork</b><div class="links"><a href="#courses">Courses</a><a href="#roadmap">Roadmaps</a><a href="#playground">Playground</a><a href="#notes">Field notes</a></div><span id="pct">0% complete</span></nav></div></header>
+</style></head><body><div id="scrollbar"></div>
+<header><div class="wrap"><nav><b>frontier·fieldwork</b><div class="links"><a href="#courses">Courses</a><a href="#roadmap">Roadmaps</a><a href="#playground">Playground</a><a href="#notes">Field notes</a></div><span id="pct">0% complete</span></nav></div></header><div class="ticker"><span>Watch → Try → Note → Build &nbsp;·&nbsp; FDE &nbsp;·&nbsp; GTM Engineering &nbsp;·&nbsp; AI Engineering &nbsp;·&nbsp; Inference &nbsp;·&nbsp; Research, Animated &nbsp;·&nbsp; Quantum &nbsp;·&nbsp; Watch → Try → Note → Build &nbsp;·&nbsp; FDE &nbsp;·&nbsp; GTM Engineering &nbsp;·&nbsp; AI Engineering &nbsp;·&nbsp; Inference &nbsp;·&nbsp; Research, Animated &nbsp;·&nbsp; Quantum &nbsp;·&nbsp;</span></div>
 <main class="wrap">
 <div class="hero"><div class="kick">Sequenced courses · FDE / GTM / AI engineering</div>
 <h1>Learn by building real things, in the right order.</h1>
@@ -87,4 +119,13 @@ const control=/permission|access|acl|filter|tenant|auth/.test(v),proof=/test|eva
 document.getElementById('verdict').textContent=control&&proof?"✓ Control + proof both present. That is a shippable first step.":
 control?"Half there: you named a control. Now add how you would prove it — a test, eval or audit log.":
 "Start with the control: who may see what, enforced where? Then name the proof."};
+
+// UI v2 animation polish
+const h1=document.querySelector('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="word" style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
+document.querySelectorAll('section,.loop,.panel,.step,.hero .lede,.hero .sub').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4*70)+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const d=document.documentElement;const p=d.scrollTop/(d.scrollHeight-innerHeight)*100;document.getElementById('scrollbar').style.width=p+'%';document.querySelector('header').classList.toggle('scrolled',d.scrollTop>10)},{passive:true});
+const _render=render;render=function(k){_render(k);document.querySelectorAll('.course').forEach((c,i)=>c.style.animationDelay=(i*70)+'ms')};
+checksEl.addEventListener('change',e=>e.target.closest('.check').classList.toggle('done',e.target.checked));
 </script></body></html>
