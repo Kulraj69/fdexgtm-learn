@@ -1,3 +1,4 @@
+@import url('/assets/chrome.css');
 
 :root{--paper:#faf8f2;--ink:#16150f;--mut:#6b675c;--line:#ddd6c7;--acc:#b34700;--card:#fffdf8;--ok:#176b3a}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,serif}
@@ -101,3 +102,19 @@ textarea{transition:border-color .25s,box-shadow .25s}textarea:focus{border-colo
 .rm-detail{position:sticky;top:96px}
 .rm-status{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:900px){.rm-grid,.rm-wrap{grid-template-columns:1fr}.rm-tree:before{left:14px}.rm-row{grid-template-columns:1fr;margin-left:34px}.rm-branch{align-items:flex-start!important;order:2}.rm-spacer{display:none}.node.main{min-width:0;width:100%}.rm-detail{position:static}}
+
+/* Match the course, lesson and resource system; keep the editorial homepage. */
+:root{--paper:var(--ff-paper);--ink:var(--ff-ink);--mut:var(--ff-muted);--line:var(--ff-line);--acc:var(--ff-accent);--card:var(--ff-card);--ok:var(--ff-ok)}
+body{font-family:var(--ff-body);line-height:1.65}
+h1,h2,h3{font-family:var(--ff-display);letter-spacing:-.025em}
+.hero h1{font-size:clamp(2.7rem,6vw,4.5rem)}
+.hero{padding:clamp(32px,6vw,72px) 0 42px}
+header.ff-header{position:sticky;top:0;z-index:30;border:0}header.ff-header>.wrap{max-width:none;padding:0}
+header.ff-header nav.ff-nav{position:relative}
+.link-list{display:flex;gap:.8rem;flex-wrap:wrap}.link-list a,.resource-feature a{color:var(--ff-accent);text-underline-offset:3px}
+.resource-feature{border:1px solid var(--line);background:var(--card);padding:20px;border-radius:8px;margin:20px 0}
+.resource-feature h3{margin:.2rem 0;font-size:1.5rem}
+@media(max-width:800px){header.ff-header{position:relative}.wrap{padding:0 16px}.links{display:flex;flex-wrap:wrap;gap:8px 16px}nav{flex-wrap:wrap}.course{gap:8px 15px}.course:hover{padding-left:0;padding-right:0}.loop{grid-template-columns:1fr 1fr}.loop div{border-bottom:1px solid var(--line)}}
+@media(max-width:480px){.loop{grid-template-columns:1fr}.loop div{border-right:0}.course h3{font-size:22px}}
+
+.link-list .cta{color:var(--card);background:var(--ink)}

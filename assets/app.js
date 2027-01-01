@@ -1,6 +1,7 @@
 // Frontier Fieldwork: progress, exercise check-offs, continue-learning, search, resource filter, gamification.
 // All state lives in this browser's localStorage only. No account, no tracking.
 (function () {
+  var shell = document.createElement("script"); shell.src = "/assets/chrome.js"; document.head.appendChild(shell);
   var KEY = 'learninglab-progress';
   var OLD_KEY = 'fdexgtm-progress';
   var EXKEY = 'learninglab-exercises';
