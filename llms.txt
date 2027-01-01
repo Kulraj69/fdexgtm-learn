@@ -15,3 +15,11 @@
 - [FDE roadmap](https://www.frontierfield.cv/roadmap/): identity, private deployment, messy data, permissioned retrieval, legacy integration, guardrails.
 - [FAQ](https://www.frontierfield.cv/faq/): direct definitions of FDE, GTM engineering, AI engineering and inference engineering.
 - [About](https://www.frontierfield.cv/about/)
+
+## Roadmaps (visual, interactive, progress tracked in-browser)
+- [Forward Deployed Engineering Roadmap](https://www.frontierfield.cv/roadmap/forward-deployed-engineering/): Deploy software inside a customer's real environment. Stages: Identity & access, Private deployment, Messy customer data, Permissioned retrieval, Legacy integration, Guardrails & evals
+- [GTM Engineering Roadmap](https://www.frontierfield.cv/roadmap/gtm-engineering/): Build the systems that find, convert and keep customers. Stages: Warehouse foundations, Signals & enrichment, Personalization, PQLs & routing, Metering & pricing, Attribution & retention
+- [Research, Animated Roadmap](https://www.frontierfield.cv/roadmap/research-animated/): Read AI research and know what it actually shows. Stages: Read the claim, Find the evidence, Toy experiment, Limits & failure modes, Reproduce a slice, Explain it plainly
+- [AI Engineering Roadmap](https://www.frontierfield.cv/roadmap/ai-engineering/): Ship AI features that survive production. Stages: Structured output, RAG with citations, Agents with boundaries, Evals that catch regressions, Fine-tuning decisions, Safe rollouts
+- [Inference Engineering Roadmap](https://www.frontierfield.cv/roadmap/inference-engineering/): Make models fast and cheap to serve. Stages: GPU foundations, KV cache, Quantization, Serving engines, Speculative decoding, Cost-per-token FinOps
+- [Quantum Computing with Cirq Roadmap](https://www.frontierfield.cv/roadmap/quantum-computing-cirq/): Learn quantum circuits by building them. Stages: Qubits & gates, Superposition, Entanglement, Parameter sweeps, Hardware noise, Variational algorithm

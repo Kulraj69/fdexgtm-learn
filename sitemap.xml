@@ -1,2 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.frontierfield.cv/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/forward-deployed-engineering/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/gtm-engineering/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/research-animated/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/ai-engineering/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/inference-engineering/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/courses/quantum-computing-cirq/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/roadmap/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/playground/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/faq/</loc><changefreq>weekly</changefreq></url><url><loc>https://www.frontierfield.cv/about/</loc><changefreq>weekly</changefreq></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.frontierfield.cv/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/forward-deployed-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/gtm-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/research-animated/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/ai-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/inference-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/courses/quantum-computing-cirq/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/forward-deployed-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/gtm-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/research-animated/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/ai-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/inference-engineering/</loc></url>
+<url><loc>https://www.frontierfield.cv/roadmap/quantum-computing-cirq/</loc></url>
+<url><loc>https://www.frontierfield.cv/playground/</loc></url>
+<url><loc>https://www.frontierfield.cv/faq/</loc></url>
+<url><loc>https://www.frontierfield.cv/about/</loc></url>
+</urlset>
