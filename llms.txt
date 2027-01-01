@@ -1,0 +1,17 @@
+# Frontier Fieldwork
+
+> Sequenced courses in forward deployed engineering (FDE), GTM engineering, AI engineering, inference engineering, AI research and quantum computing. Method: watch, try, note, build. Not a certification.
+
+## Courses
+- [Forward Deployed Engineering](https://www.frontierfield.cv/courses/forward-deployed-engineering/): Learn forward deployed engineering: identity, private deployments, messy customer data, permissioned retrieval, legacy integration, guardrails and evals. Outcome: Deploy AI software inside a customer environment without leaking data or losing control.
+- [GTM Engineering](https://www.frontierfield.cv/courses/gtm-engineering/): Learn GTM engineering: warehouse foundations, buying signals, personalization, product-qualified leads, metering, attribution and retention. Outcome: Build the data and automation systems that turn product usage into qualified pipeline.
+- [Research, Animated](https://www.frontierfield.cv/courses/research-animated/): Understand recent AI research papers in plain words, with analogies, toy experiments, preprint labels and what each paper does not show. Outcome: Read an AI paper and state its claim, evidence, limits and a test you can run.
+- [AI Engineering](https://www.frontierfield.cv/courses/ai-engineering/): Learn AI engineering: structured output, RAG with citations, agents with boundaries, evals, fine-tuning, inference economics and safe rollouts. Outcome: Ship an AI feature with citations, boundaries, evals and a rollback plan.
+- [Inference Engineering](https://www.frontierfield.cv/courses/inference-engineering/): Learn inference engineering from GPU foundations to cost-per-token: KV cache, quantization, serving engines, speculative decoding, kernels and FinOps. Outcome: Explain and reduce cost-per-token without hiding latency or quality trade-offs.
+- [Quantum Computing with Cirq](https://www.frontierfield.cv/courses/quantum-computing-cirq/): Learn quantum computing with Cirq: qubits, gates, superposition, entanglement, parameter sweeps, hardware noise and a variational algorithm from scratch. Outcome: Build and explain a small variational quantum circuit in Cirq, noise included.
+
+## Key pages
+- [All courses](https://www.frontierfield.cv/courses/)
+- [FDE roadmap](https://www.frontierfield.cv/roadmap/): identity, private deployment, messy data, permissioned retrieval, legacy integration, guardrails.
+- [FAQ](https://www.frontierfield.cv/faq/): direct definitions of FDE, GTM engineering, AI engineering and inference engineering.
+- [About](https://www.frontierfield.cv/about/)
