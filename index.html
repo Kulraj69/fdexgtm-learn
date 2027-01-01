@@ -1,150 +1,90 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frontier Fieldwork - learn by building</title>
-<meta name="description" content="Interactive courses with workflow diagrams, real GitHub repositories explained, hands-on exercises and video lessons. FDE, GTM, AI and inference engineering tracks.">
-<link rel="canonical" href="https://fdexgtm-learn.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Frontier Fieldwork">
-<meta property="og:title" content="Frontier Fieldwork - learn by building">
-<meta property="og:description" content="Interactive courses with workflow diagrams, real GitHub repositories explained, hands-on exercises and video lessons. FDE, GTM, AI and inference engineering tracks.">
-<meta property="og:url" content="https://fdexgtm-learn.vercel.app/">
-<meta property="og:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Frontier Fieldwork - learn by building">
-<meta name="twitter:description" content="Interactive courses with workflow diagrams, real GitHub repositories explained, hands-on exercises and video lessons. FDE, GTM, AI and inference engineering tracks.">
-<meta name="twitter:image" content="https://fdexgtm-learn.vercel.app/assets/videos/fde-0-intro.png">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/type-direction.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23161e2e'/><path d='M38 72 L58 28 L68 28 L48 72 Z' fill='%23e2a034'/></svg>">
-<script>window.COURSES = { fde: ["fde-1","fde-2","fde-3","fde-4","fde-5","fde-6"], gtm: ["gtm-1","gtm-2","gtm-3","gtm-4","gtm-5","gtm-6","gtm-7","gtm-8","gtm-9","gtm-10","gtm-11","gtm-12"], ai: ["ai-1","ai-2","ai-3","ai-4","ai-5","ai-6","ai-7","ai-8"], research: ["rs-1","rs-2","rs-3","rs-4","rs-5","rs-6","rs-7","rs-8","rs-9","rs-10"], cirq: ["cirq-1","cirq-2","cirq-3","cirq-4","cirq-5","cirq-6"], inf: ["inf-1","inf-2","inf-3","inf-4","inf-5","inf-6","inf-7","inf-8","inf-9","inf-10","inf-11","inf-12"] }; window.EXERCISES = {"fde-1":3,"fde-2":3,"fde-3":3,"fde-4":3,"fde-5":3,"fde-6":3,"gtm-1":3,"gtm-2":3,"gtm-3":3,"gtm-4":3,"gtm-5":3,"gtm-6":3,"gtm-7":3,"gtm-8":3,"gtm-9":3,"gtm-10":3,"gtm-11":3,"gtm-12":3,"ai-1":3,"ai-2":3,"ai-3":3,"ai-4":3,"ai-5":3,"ai-6":3,"ai-7":3,"ai-8":3,"rs-1":3,"rs-2":3,"rs-3":3,"rs-4":3,"rs-5":3,"rs-6":3,"rs-7":3,"rs-8":3,"rs-9":3,"rs-10":3,"cirq-1":3,"cirq-2":3,"cirq-3":3,"cirq-4":3,"cirq-5":3,"cirq-6":3}; window.LESSON_META = {"fde-1":{"track":"fde","stage":1,"title":"Enterprise Identity and Agent RBAC"},"fde-2":{"track":"fde","stage":2,"title":"Air-Gapped and VPC Inference Deployments"},"fde-3":{"track":"fde","stage":3,"title":"Legacy Data Extraction and ETL"},"fde-4":{"track":"fde","stage":4,"title":"Permission-Filtered RAG and GraphRAG"},"fde-5":{"track":"fde","stage":5,"title":"MCP and Legacy System Integration"},"fde-6":{"track":"fde","stage":6,"title":"PII Redaction and Guardrails"},"gtm-1":{"track":"gtm","stage":1,"title":"Data Infrastructure and Reverse ETL"},"gtm-2":{"track":"gtm","stage":2,"title":"Signal and Intent Routing"},"gtm-3":{"track":"gtm","stage":3,"title":"AI SDRs and Hyper-Personalization"},"gtm-4":{"track":"gtm","stage":4,"title":"PLG Telemetry and PQL Scoring"},"gtm-5":{"track":"gtm","stage":5,"title":"Usage-Based Pricing and Monetization"},"gtm-6":{"track":"gtm","stage":6,"title":"Multi-Touch Attribution and RevOps"},"gtm-7":{"track":"gtm","stage":7,"title":"AI Sales Enablement and Coaching"},"gtm-8":{"track":"gtm","stage":8,"title":"Predictive Churn and Net Revenue Retention"},"gtm-9":{"track":"gtm","stage":9,"title":"Integration-Led Growth and Ecosystem GTM"},"gtm-10":{"track":"gtm","stage":10,"title":"Automated Quarterly Business Reviews"},"gtm-11":{"track":"gtm","stage":11,"title":"Dark Social and Community Attribution"},"gtm-12":{"track":"gtm","stage":12,"title":"Public Teardowns and the Revenue Portfolio"},"ai-1":{"track":"ai","stage":1,"title":"Model APIs and Structured Output"},"ai-2":{"track":"ai","stage":2,"title":"Prompt Engineering as an Engineering Discipline"},"ai-3":{"track":"ai","stage":3,"title":"Retrieval-Augmented Generation in Production"},"ai-4":{"track":"ai","stage":4,"title":"Agents and Tool Use"},"ai-5":{"track":"ai","stage":5,"title":"Evaluation and Observability"},"ai-6":{"track":"ai","stage":6,"title":"Fine-Tuning and Adaptation"},"ai-7":{"track":"ai","stage":7,"title":"Inference Economics and Optimization"},"ai-8":{"track":"ai","stage":8,"title":"Shipping and Operating LLM Features"},"rs-1":{"track":"research","stage":1,"title":"A theory of why RL-trained reasoners win at pass@1 and lose at pass@k"},"rs-2":{"track":"research","stage":2,"title":"Diffusion language models that think twice before committing"},"rs-3":{"track":"research","stage":3,"title":"Running big mixture-of-experts models on a workstation"},"rs-4":{"track":"research","stage":4,"title":"Sparse autoencoders that stop doing two jobs at once"},"rs-5":{"track":"research","stage":5,"title":"When a benchmark score is really a memory test"},"rs-6":{"track":"research","stage":6,"title":"Choosing which 2 percent of a long document to remember"},"rs-7":{"track":"research","stage":7,"title":"Many small AI teams versus one giant team or many loners"},"rs-8":{"track":"research","stage":8,"title":"Giving chat agents two kinds of memory"},"rs-9":{"track":"research","stage":9,"title":"One robot brain for many robot bodies"},"rs-10":{"track":"research","stage":10,"title":"Steerable video generation, streamed frame by frame"},"cirq-1":{"track":"cirq","stage":1,"title":"Qubits, Gates and Your First Circuit"},"cirq-2":{"track":"cirq","stage":2,"title":"Superposition and the State Vector"},"cirq-3":{"track":"cirq","stage":3,"title":"Entanglement: Building a Bell Pair"},"cirq-4":{"track":"cirq","stage":4,"title":"Parameterized Circuits and Sweeps"},"cirq-5":{"track":"cirq","stage":5,"title":"Noise: Simulating Real Quantum Hardware"},"cirq-6":{"track":"cirq","stage":6,"title":"A Variational Algorithm from Scratch"}};</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Fieldwork — Sequenced courses in FDE, GTM & AI Engineering</title>
+<style>
+:root{--paper:#faf8f2;--ink:#16150f;--mut:#6b675c;--line:#ddd6c7;--acc:#b34700;--card:#fffdf8;--ok:#176b3a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,serif}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font:13px ui-monospace,monospace;letter-spacing:.04em}
+nav b{font-size:15px}.links{display:flex;gap:22px}.links a{text-decoration:none;color:var(--mut)}
+.hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.kick{font:12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;font-weight:500;margin:16px 0;max-width:900px}
+.lede{font-size:20px;color:#3d3a31;max-width:720px}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin:36px 0;background:var(--card)}
+.loop div{padding:18px;border-right:1px solid var(--line)}.loop div:last-child{border:0}
+.loop b{font:12px ui-monospace,monospace;color:var(--acc);display:block;margin-bottom:6px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+h2{font-size:34px;font-weight:500;margin:8px 0 8px}.sub{color:var(--mut);max-width:680px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+button{font:13px ui-monospace,monospace;padding:8px 14px;border:1px solid var(--ink);background:transparent;border-radius:999px;cursor:pointer}
+button.on{background:var(--ink);color:var(--paper)}
+.course{display:grid;grid-template-columns:64px 1fr 180px 120px;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.num{font:13px ui-monospace,monospace;color:var(--acc);padding-top:6px}
+.course h3{margin:0 0 6px;font-size:24px;font-weight:500}.course p{margin:0;color:var(--mut);max-width:620px}
+.meta{font:12px ui-monospace,monospace;color:var(--mut);line-height:1.9}.open{font:13px ui-monospace,monospace;text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
+.seq{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px}
+.step{border:1px solid var(--line);background:var(--card);padding:16px;min-height:132px}
+.step b{font:11px ui-monospace,monospace;color:var(--acc);display:block}.step span{font-size:15px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:28px}
+.panel{border:1px solid var(--line);background:var(--card);padding:22px}
+.panel h3{margin-top:0;font-weight:500}textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--line);background:#fff;font:14px ui-monospace,monospace}
+.progress{height:8px;background:#e9e2d2;margin:12px 0}.bar{height:100%;background:var(--acc);width:0;transition:.3s}
+.check{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+footer{padding:36px 0 56px;color:var(--mut);font-size:14px}
+@media(max-width:800px){.loop,.seq,.grid{grid-template-columns:1fr}.course{grid-template-columns:40px 1fr}.meta,.open{grid-column:2}.links{display:none}}
+</style></head><body>
+<header><div class="wrap"><nav><b>frontier·fieldwork</b><div class="links"><a href="#courses">Courses</a><a href="#roadmap">Roadmaps</a><a href="#playground">Playground</a><a href="#notes">Field notes</a></div><span id="pct">0% complete</span></nav></div></header>
+<main class="wrap">
+<div class="hero"><div class="kick">Sequenced courses · FDE / GTM / AI engineering</div>
+<h1>Learn by building real things, in the right order.</h1>
+<p class="lede">Short lessons with workflow diagrams, real GitHub repos explained, hands-on exercises and a video for every lesson. Material that usually takes years to discover, filter and connect — sequenced.</p>
+<div class="loop"><div><b>01 · WATCH</b>The lesson, with the workflow drawn.</div><div><b>02 · TRY</b>An exercise that breaks if you only skimmed.</div><div><b>03 · NOTE</b>Timestamped notes against the transcript.</div><div><b>04 · BUILD</b>Practice it in the playground, keep the receipt.</div></div>
+<p class="sub">Not a certification. Not another ed-tech catalog. A living archive, updated as the field moves.</p></div>
 
-</head>
-<body>
-<nav class="topnav">
-  <a class="brand" href="/">Frontier <span style="color:#f59e0b">Fieldwork</span></a>
-  <div class="navlinks">
-  <a class="navlink" href="/research/">Research</a>
-  <a class="navlink" href="/resources/">Resource library</a>
-  <a class="navlink" href="/search/">Search</a>
-  </div>
-</nav>
-<div class="hero">
-  <span class="eyebrow">Free, hands-on courses</span>
-  <h1>Learn by building real things</h1>
-  <p class="sub">Short lessons with workflow diagrams, real GitHub repos explained, hands-on exercises and a video for every lesson. Forward deployed engineering, go-to-market engineering, AI engineering, inference engineering and recent research.</p>
-  <form class="hero-search" action="/search/" onsubmit="event.preventDefault();var v=this.q.value.trim();location.href='/search/'+(v?'#q='+encodeURIComponent(v):'');">
-    <input type="search" name="q" placeholder="Search all lessons, e.g. RAG, evals, MCP" aria-label="Search lessons">
-    <button type="submit">Search</button>
-  </form>
-</div>
-<div class="wrap continue-wrap"><div data-continue></div></div>
-<div class="wrap">
-  <h2 class="catalog-h">Course catalog</h2>
-  <div class="track-cards">
-    <a class="track-card cc-fde" href="/fde/">
-      <h2>Forward Deployed Engineering</h2>
-      <p>Make software actually work inside a customer's real environment: identity, private deployments, messy data, permissioned retrieval, legacy integration, guardrails.</p>
-      <div class="track-meta"><span>6 lessons</span><span>18 exercises</span></div>
-      <div class="pbar"><span data-course-bar="fde"></span></div>
-      <span class="go">Open course &rarr;</span>
-      <div class="curric-sub" data-course-progress="fde"></div>
-    </a>
-    <a class="track-card cc-gtm" href="/gtm/">
-      <h2>GTM Engineering</h2>
-      <p>Build the data and automation layer behind go-to-market: warehouse foundations, signals, personalization, PQLs, metering, attribution, retention.</p>
-      <div class="track-meta"><span>12 lessons</span><span>36 exercises</span></div>
-      <div class="pbar"><span data-course-bar="gtm"></span></div>
-      <span class="go">Open course &rarr;</span>
-      <div class="curric-sub" data-course-progress="gtm"></div>
-    </a>
-    <a class="track-card cc-research" href="/research/">
-      <h2>Research, Animated</h2>
-      <p>Ten recent AI research papers explained in plain words, with analogies, animated videos as they are produced, and toy experiments you can run. Preprints labeled as preprints, with what each paper does not show.</p>
-      <div class="track-meta"><span>10 lessons</span><span>30 exercises</span></div>
-      <div class="pbar"><span data-course-bar="research"></span></div>
-      <span class="go">Open course &rarr;</span>
-      <div class="curric-sub" data-course-progress="research"></div>
-    </a>
-    <a class="track-card cc-ai" href="/ai/">
-      <h2>AI Engineering</h2>
-      <p>Turn a model API into a product people can rely on: structured output, RAG with citations, agents with boundaries, evals, fine-tuning, inference economics, safe rollouts.</p>
-      <div class="track-meta"><span>8 lessons</span><span>24 exercises</span></div>
-      <div class="pbar"><span data-course-bar="ai"></span></div>
-      <span class="go">Open course &rarr;</span>
-      <div class="curric-sub" data-course-progress="ai"></div>
-    </a>
-    <a class="track-card cc-ai" href="/inference/">
-      <h2>Inference Engineering</h2>
-      <p>Twelve stages from GPU foundations to cost-per-token: KV cache and memory, quantization, serving engines, speculative decoding, kernels, distributed serving, FinOps, gateways, edge. Every stage ends with something you build and measure.</p>
-      <div class="track-meta"><span>12 stages</span><span>12 builds</span></div>
-      <div class="pbar"><span data-course-bar="inf"></span></div>
-      <span class="go">Open course &rarr;</span>
-      <div class="curric-sub" data-course-progress="inf"></div>
-    </a>
-    <a class="track-card cc-cirq" href="/cirq/">
-      <h2>Quantum Computing with Cirq</h2>
-      <p>Run your first quantum circuit today: qubits and gates, superposition, entanglement, parameter sweeps, hardware noise, and a variational algorithm built from scratch on Google's open-source Cirq framework.</p>
-      <div class="track-meta"><span>6 lessons</span><span>18 exercises</span></div>
-      <div class="pbar"><span data-course-bar="cirq"></span></div>
-      <span class="go">Open course &rarr;</span>
-      <div class="curric-sub" data-course-progress="cirq"></div>
-    </a>
-  </div>
-  <h2 class="catalog-h">Your progress</h2>
-  <div data-journey></div>
-  <section class="block">
-    <h2>How a lesson works</h2>
-    <div class="diagram"><svg viewBox="0 0 720 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Every lesson follows the same loop. Marking complete means you can explain what breaks, not that you opened the links."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/></marker></defs><rect x="0" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="64" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Read the concept</text><line x1="133" y1="42" x2="192.33333333333331" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="197.33333333333331" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="261.3333333333333" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Study a real repo</text><line x1="330.3333333333333" y1="42" x2="389.66666666666663" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="394.66666666666663" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="458.66666666666663" y="46" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Run the exercise</text><line x1="527.6666666666666" y1="42" x2="587" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/><rect x="592" y="14" width="128" height="56" rx="9" fill="#fef9c3" stroke="#1f2937" stroke-width="2"/><text x="656" y="38" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">Explain failure</text><text x="656" y="54" text-anchor="middle" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" fill="#0f172a">modes</text></svg><div class="cap">Every lesson follows the same loop. Marking complete means you can explain what breaks, not that you opened the links.</div></div>
-  </section>
-  <div class="note"><strong>Honest scope:</strong> these courses organize learning; they are not a certification and finishing them does not by itself make anyone job-ready. What counts is working, explainable builds - the exercises here are designed to produce exactly those.</div>
-</div>
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="fcol">
-      <div class="fhead">Courses</div>
-      <a href="/fde/">Forward Deployed Engineering</a>
-      <a href="/gtm/">GTM Engineering</a>
-      <a href="/ai/">AI Engineering</a>
-      <a href="/cirq/">Quantum Computing with Cirq</a>
-      <a href="/inference/">Inference Engineering</a>
-      <a href="/research/">Research, Animated</a>
-    </div>
-    <div class="fcol">
-      <div class="fhead">Explore</div>
-      <a href="/resources/">Resource library</a>
-      <a href="/search/">Search all lessons</a>
-    </div>
-    <div class="fcol fcol-wide">
-      <div class="fhead">About this site</div>
-      <p>Personal learning resource. Roadmap stages come from publicly shared roadmap posts the site owner saved: the FDE stages and GTM stages 1-7 are from the original posts; GTM stages 8-12 continue from a secondary mirror and are marked as such on their pages. The AI Engineering track is an original sequence created for this site. Every linked repository is a real, public open-source project. Examples and exercises are synthetic teaching material.</p>
-      <p>Progress ticks and exercise check-offs are stored in this browser (localStorage). Optional email sign-in saves your progress and badges to your account; no tracking pixels, no ads.</p>
-    </div>
-  </div>
-  <div class="footer-base">Frontier Fieldwork - learn by building.</div>
-</footer>
-<script src="/assets/config.js"></script>
-<script src="/assets/app.js"></script>
+<section id="courses"><div class="kick">Course catalog</div><h2>Six paths. One sequence each.</h2>
+<p class="sub">Every path is ordered: foundations first, judgment later, a build at the end of every stage.</p>
+<div class="filters" id="filters"></div><div id="list"></div></section>
+
+<section id="roadmap"><div class="kick">Roadmap</div><h2>Forward Deployed Engineering, sequenced</h2>
+<p class="sub">Make software actually work inside a customer's real environment.</p>
+<div class="seq" id="seq"></div></section>
+
+<section id="playground"><div class="grid">
+<div class="panel"><div class="kick">Playground</div><h3>Try what you just learned</h3>
+<p>Lesson check: a customer's agent answers from documents it should never see. Write the first control you would ship, and how you would prove it works.</p>
+<textarea id="ans" placeholder="Control: …  Proof: …"></textarea><p><button id="checkBtn">Check my answer</button></p><p id="verdict" aria-live="polite"></p></div>
+<div class="panel" id="notes"><div class="kick">Your progress</div><h3>Marking complete means you can explain what breaks</h3>
+<div class="progress"><div class="bar" id="bar"></div></div><div id="checks"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><b>Honest scope:</b> these courses organize learning; they are not a certification and finishing them does not by itself make anyone job-ready. What counts is working, explainable builds.<br><br>Frontier Fieldwork · fdexgtm-learn · design study inspired by sequenced-course platforms, original styling and copy.</div></footer>
 <script>
-/* Sign-in and progress sync need Firebase, but reading the site does not.
-   Load it after first paint so ~450KB of vendor JS never blocks rendering. */
-(function(){
-  function load(list){
-    if(!list.length) return;
-    var s=document.createElement('script');
-    s.src=list[0];
-    s.onload=function(){load(list.slice(1));};
-    s.onerror=function(){};
-    document.body.appendChild(s);
-  }
-  function start(){load(['/assets/vendor/firebase-app-compat.js','/assets/vendor/firebase-auth-compat.js','/assets/vendor/firebase-firestore-compat.js','/assets/auth.js']);}
-  if(document.readyState==='complete'){setTimeout(start,0);}else{window.addEventListener('load',function(){setTimeout(start,0);});}
-})();
-</script>
-</body>
-</html>
+const courses=[
+["01","Forward Deployed Engineering","Identity, private deployments, messy data, permissioned retrieval, legacy integration, guardrails.","6 lessons · 18 exercises","deploy"],
+["02","GTM Engineering","Warehouse foundations, signals, personalization, PQLs, metering, attribution, retention.","12 lessons · 36 exercises","gtm"],
+["03","Research, Animated","Ten recent AI papers in plain words, analogies, toy experiments. Preprints labeled, with what each paper does not show.","10 lessons · 30 exercises","research"],
+["04","AI Engineering","Structured output, RAG with citations, agents with boundaries, evals, fine-tuning, inference economics, safe rollouts.","8 lessons · 24 exercises","ai"],
+["05","Inference Engineering","GPU foundations to cost-per-token: KV cache, quantization, serving engines, speculative decoding, kernels, FinOps, edge.","12 stages · 12 builds","ai"],
+["06","Quantum Computing with Cirq","Qubits and gates, superposition, entanglement, parameter sweeps, hardware noise, a variational algorithm from scratch.","6 lessons · 18 exercises","research"]];
+const list=document.getElementById('list'),filters=document.getElementById('filters');
+const cats=[["all","All paths"],["deploy","Deployment"],["gtm","GTM"],["ai","AI / Inference"],["research","Research"]];
+cats.forEach(([k,label],i)=>{const b=document.createElement('button');b.textContent=label;if(!i)b.className='on';
+b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(k)};filters.appendChild(b)});
+function render(k){list.innerHTML=courses.filter(c=>k==='all'||c[4]===k).map(c=>
+`<article class="course"><div class="num">${c[0]}</div><div><h3>${c[1]}</h3><p>${c[2]}</p></div><div class="meta">${c[3]}<br>video every lesson<br>build to finish</div><a class="open" href="#roadmap">Open course →</a></article>`).join('')}
+render('all');
+const steps=["Identity & access","Private deployment","Messy customer data","Permissioned retrieval","Legacy integration","Guardrails & evals"];
+document.getElementById('seq').innerHTML=steps.map((s,i)=>`<div class="step"><b>STAGE ${i+1}</b><span>${s}</span></div>`).join('');
+const checksEl=document.getElementById('checks');
+checksEl.innerHTML=steps.map((s,i)=>`<label class="check"><input type="checkbox" data-i="${i}"> ${s} — I can explain what breaks</label>`).join('');
+function upd(){const boxes=[...document.querySelectorAll('#checks input')];const done=boxes.filter(b=>b.checked).length;
+const p=Math.round(done/boxes.length*100);document.getElementById('bar').style.width=p+'%';
+document.getElementById('pct').textContent=p+'% complete'}
+checksEl.addEventListener('change',upd);
+document.getElementById('checkBtn').onclick=()=>{const v=document.getElementById('ans').value.toLowerCase();
+const control=/permission|access|acl|filter|tenant|auth/.test(v),proof=/test|eval|log|audit|prove|check|red.team/.test(v);
+document.getElementById('verdict').textContent=control&&proof?"✓ Control + proof both present. That is a shippable first step.":
+control?"Half there: you named a control. Now add how you would prove it — a test, eval or audit log.":
+"Start with the control: who may see what, enforced where? Then name the proof."};
+</script></body></html>
