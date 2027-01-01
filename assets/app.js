@@ -384,12 +384,12 @@
         if (ok) hits.push({ e: e, score: score });
       });
       hits.sort(function (a, b) { return b.score - a.score; });
-      countEl.textContent = hits.length ? hits.length + ' lesson' + (hits.length === 1 ? '' : 's') + ' matched' : '';
+      countEl.textContent = hits.length ? hits.length + ' result' + (hits.length === 1 ? '' : 's') + ' matched' : '';
       resultsEl.innerHTML = hits.length ? hits.slice(0, 20).map(function (h) {
         var e = h.e;
         return '<a class="search-result" href="' + e.url + '">' +
           '<span class="sr-head"><span class="sr-title">' + escHtml(e.title) + '</span>' +
-          '<span class="sr-meta">' + e.track.toUpperCase() + ' \u00b7 Lesson ' + e.stage + ' \u00b7 ' + e.min + ' min' + (e.vid ? ' \u00b7 video' : '') + '</span></span>' +
+          '<span class="sr-meta">' + e.track.toUpperCase() + ' \u00b7 ' + (e.type === 'resource' ? 'Resource' : 'Lesson ' + e.stage) + ' \u00b7 ' + e.min + ' min' + (e.vid ? ' \u00b7 video' : '') + '</span></span>' +
           '<span class="sr-snip">' + snippet(e.text, terms) + '</span></a>';
       }).join('') : emptyState(q);
     }
